@@ -1,4 +1,4 @@
-=BIDMach Machine Learning Library Documentation=
+=BIDMach Library Documentation=
 ==Overview==
 BIDMach is a very fast tool for machine learning, from small problems to terabyte scale. 
 
