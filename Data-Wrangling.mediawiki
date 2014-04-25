@@ -13,4 +13,5 @@ Assuming this is a regular table (same number of elements per row), you can read
 val a = loadFMat(<filename>.txt)
 </pre>
 
-Its important that the filename end in ".txt". That's the clue to the loader that this is a text file. 
+Its important that the filename ends in ".txt". That's the clue to the loader that this is a text file.
+The file should contain numerical elements only (no letters or other symbols). The elements can be separated by spaces, commas or tabs (or a combination).  
