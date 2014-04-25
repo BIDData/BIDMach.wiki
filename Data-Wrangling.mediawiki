@@ -17,3 +17,5 @@ Its important that the filename ends in ".txt". That's the clue to the loader th
 The file should contain numerical elements only (no letters or other symbols). The elements can be separated by spaces, commas or tabs (or a combination).  
 
 You can also read integer data using "loadIMat", assuming the filename ends with ".txt". 
+
+====Sparse Matrices====
