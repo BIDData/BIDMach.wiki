@@ -6,3 +6,9 @@ The goal of data wrangling is to get data from outside BIDMach into a numeric fo
 0.2 7.2 8.0 1.5 3.2
 ...
 </pre>
+
+Assuming this is a regular table (same number of elements per row), you can read it straight into BIDMach with 
+<pre>
+val a = loadFMat(<filename>.txt)
+</pre>
+its important that the filename end in ".txt". That's the clue to the loader that this is a text file. 
