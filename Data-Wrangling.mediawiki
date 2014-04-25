@@ -1,0 +1,8 @@
+===ASCII Numeric Data===
+The goal of data wrangling is to get data from outside BIDMach into a numeric form that it can process. In the simplest case, you may have some tabular numerical data in a text file that looks like this:
+
+<pre>
+1.2 4.3 5.4 0.2 0.1
+0.2 7.2 8.0 1.5 3.2
+...
+</pre>
