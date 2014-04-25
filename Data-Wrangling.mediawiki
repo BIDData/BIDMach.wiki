@@ -1,4 +1,4 @@
-===ASCII Numeric Data===
+==ASCII Numeric Data==
 The goal of data wrangling is to get data from outside BIDMach into a numeric form that it can process. In the simplest case, you may have some tabular numerical data in a text file that looks like this:
 
 <pre>
@@ -18,10 +18,10 @@ The file should contain numerical elements only (no letters or other symbols). T
 
 You can also read integer data using "loadIMat", assuming the filename ends with ".txt". 
 
-====Sparse Matrices====
+===Sparse Matrices===
 
 Sparse matrices come in a variety of forms, and loading them is not quite so easy. 
 
-===Table Parser (Tparse)===
+==Table Parser (Tparse)==
 
-===Flex Tokenizer===
+==Flex Tokenizer==
