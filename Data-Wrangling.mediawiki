@@ -25,3 +25,5 @@ Sparse matrices come in a variety of forms, and loading them is not quite so eas
 ==Table Parser (Tparse)==
 
 ==Flex Tokenizer==
+
+==Variable Types: Continuous, Discrete, Categorical==
