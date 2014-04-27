@@ -171,6 +171,8 @@ hot    or
 not
 </pre>
 
+Why is string data stored in this apparently-transposed format? It goes back to the difference between databases and scientific computing. The former typically stores instances as rows while the latter has mostly used compressed sparse column CSC format (or at least Matlab and many numerical libraries have). With CSC format, one can easily access an instance (a single column), or range of instances if the instances are stored as columns. But there is no way to access a row or range of rows without scanning the entire array. For the same reason, SBMat stores the letters of a token as a column which allows fast lookup. 
+
 ==Flex Tokenizer==
 
 ==Variable Types: Continuous, Discrete, Categorical==
