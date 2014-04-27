@@ -36,7 +36,7 @@ val a = loadDMat("<filename>")
 val s = cols2sparse(a, [fliprc], [issorted], [ibase])
 </pre> 
 
-where the arguments in [] are optional. [fliprc] is a Boolean specifying where the indices are really row, column or flipped (column, row). [issorted] is a Boolean which specifies whether the data are already sorted in column major order, i.e. lexicographically by column, row. [ibase] is an integer specifying where the input data are zero- (default) or one-based. 
+where the arguments in [] are optional. [fliprc] is a Boolean specifying where the indices are really row, column or flipped (column, row). [issorted] is a Boolean which specifies whether the data are already sorted in column major order, i.e. lexicographically by column, row. [ibase] is an integer {0,1} specifying where the input data are zero- (default) or one-based. zero-based row/column indices start at zero, while one-based start at one. 
 
 ==Table Parser (Tparse)==
 
