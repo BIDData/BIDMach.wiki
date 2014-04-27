@@ -125,7 +125,7 @@ we see
 > a.t
 0 0 1 2
 > b
-hot, hot or, not
+hot,hot or,not
 </pre>
 
 
