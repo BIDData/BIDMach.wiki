@@ -199,7 +199,16 @@ The sample tokenizers (twitter, wikipedia and TREC) use the sign bit approach. I
 
 and for a data file like:
 <pre>
-<text> the first 4 digits of pi are 3.14159 and the first 6 are 3.14159</text>
+<text> the first 3 digits of pi are 3.14 and the first 6 are 3.14159</text>
+</pre>
+
+If we load 
+
+<pre>
+> val a = loadIMat("mydata.imat")
+0 1 2 -2147483645 3 4 5 6 -1608221983 7 1 2 -2147483648 6 -1608218648 7
+> val d = loadSBMat("mydata.sbmat")
+> 
 </pre>
 
 ==Variable Types: Continuous, Discrete, Categorical==
