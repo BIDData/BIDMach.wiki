@@ -130,15 +130,35 @@ we see
 hot,hot or,not
 </pre>
 
-===String Field===
+===String Fields===
 The string field allows a field from a table to be split into individual tokens using sub-separator characters. This separator(s) must be distinct from the field separator(s). The string field separator(s) are specified in the format file, on a separate line. So to parse the above data file as string data, we create a schema file that looks like this:
 
 <pre>
 string text
 <space>
 </pre>
-Where the space is literally a space character. You may need to use a low-level editor to make sure this whitespace isnt removed. The separator for fields can be altered with the "-d" option to tparse. It defaults to a tab character. 
+Where the space is literally a space character. You may need to use a low-level editor to make sure this whitespace isnt removed. The separator for fields can be altered with the "-d" option to tparse. It defaults to a tab character. In this example there is only one field so the main separator isn't needed.
 
+Running tparse on the new schema and the old input file produces two output files: 
+
+<pre>
+data.text.smat
+data.text.sbmat
+</pre>
+
+where the data file is now an smat. The columns of this smat correspond to rows of the input file, and each row entry is a token from that row. If you like, this file is a transpose of the input file. The value of each entry is the dictionary position of that token, <b>as a one-based index</b>. This is so we can use the zero value as the absence of a token to keep the matrix sparse. Thus if we do:
+
+<pre>
+> val a=loadSMat("data.text.smat")
+> val b=loadSBMat("data.text.sbmat")
+> full(a)
+1 1 3
+0 2 0
+> b
+hot,or,not
+</pre>
+
+from which we can see that column 0 contains token "hot", col 1 contains tokens "hot" and "or", and column 2 contains "not". It follows that the number of rows in a is the maximum length of any of the strings. 
 
 ==Flex Tokenizer==
 
