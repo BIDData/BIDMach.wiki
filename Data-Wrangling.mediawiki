@@ -130,6 +130,14 @@ we see
 hot,hot or,not
 </pre>
 
+===String Field===
+The string field allows a field from a table to be split into individual tokens using sub-separator characters. This separator(s) must be distinct from the field separator(s). The string field separator(s) are specified in the format file, on a separate line. So to parse the above data file as string data, we create a schema file that looks like this:
+
+<pre>
+string text
+<space>
+</pre>
+
 
 ==Flex Tokenizer==
 
