@@ -45,6 +45,13 @@ val s = cols2sparse(a)
 
 since the parameters default to fliprc=false, issorted=true, ibase=0. 
 
+===Checking Sparse Matrices===
+The complexities of generating large data often lead to "glitches". e.g. indices that are apparently sorted may contain out-of-order elements, or indices may be negative or otherwise out-of-range. You can check the integrity of a sparse matrix with 
+
+<pre> 
+s.check
+</pre>
+
 ==Table Parser (Tparse)==
 
 ==Flex Tokenizer==
