@@ -160,6 +160,17 @@ hot,or,not
 
 from which we can see that column 0 contains token "hot", col 1 contains tokens "hot" and "or", and column 2 contains "not". It follows that the number of rows in a is the maximum length of any of the strings. 
 
+If we want to reconstruct the input, we can't directly use SBMat, which can only represent a linear array of strings (since rows encode chars within strings). But there is a related type called CSMat (C-string matrix) which can hold 2D arrays with string values. If we construct a CSMat from b, prefaced by an empty value "", the indices of a will directly index it, with zeros indexing a null string. In other words
+
+<pre>
+> val cs = csrow("") \ CSMat(b)
+,hot,or,not
+> cs(full(a)).t
+hot
+hot    or
+not
+</pre>
+
 ==Flex Tokenizer==
 
 ==Variable Types: Continuous, Discrete, Categorical==
