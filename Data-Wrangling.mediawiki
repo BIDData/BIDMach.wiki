@@ -56,6 +56,14 @@ which checks index order and range. It will throw an exception if any problem is
 
 ==Table Parser (Tparse)==
 
+BIDMach includes a parser for common tabular data formats (tab- or comma-separated). The data should be in ASCII format, divided into rows, and with the same number and types of elements in each row. Empty fields are fine, but there should be exactly k-1 separators on each line of a k-column table. The data format is specified in a schema file. The schema file for the sparse data file from the last section looks like this:
+
+<pre>
+int rows
+int cols
+float values
+</pre>
+
 ==Flex Tokenizer==
 
 ==Variable Types: Continuous, Discrete, Categorical==
