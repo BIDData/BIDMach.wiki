@@ -52,6 +52,8 @@ The complexities of generating large data often lead to "glitches". e.g. indices
 s.check
 </pre>
 
+which checks index order and range. It will throw an exception if any problem is found, so that it can be used in the middle of an application program.  
+
 ==Table Parser (Tparse)==
 
 ==Flex Tokenizer==
