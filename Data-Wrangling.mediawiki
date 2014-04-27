@@ -72,11 +72,11 @@ tparse -i <infile> -f <format_file> -o <output_prefix>
 
 where <output_prefix> is a partial file name for the collection of output files. The actual file names will be appended to the field names and field types. e.g. if the prefix is "c:/data/nytimes." with the above schema, the output files will be:
 
-<pre>
+<code>
 c&#58;/data/nytimes.rows.imat
 c:/data/nytimes.cols.imat
 c:/data/nytimes.values.fmat
-</pre>
+</code>
 
 ==Flex Tokenizer==
 
