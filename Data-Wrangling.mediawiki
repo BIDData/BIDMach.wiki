@@ -1,4 +1,5 @@
 ==ASCII Numeric Data==
+===Dense Data===
 The goal of data wrangling is to get data from outside BIDMach into a numeric form that it can process. In the simplest case, you may have some tabular numerical data in a text file that looks like this:
 
 <pre>
