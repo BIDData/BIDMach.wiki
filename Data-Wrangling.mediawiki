@@ -137,6 +137,7 @@ The string field allows a field from a table to be split into individual tokens 
 string text
 <space>
 </pre>
+Where the space is literally a space character. You may need to use a low-level editor to make sure this whitespace isnt removed. The separator for fields can be altered with the "-d" option to tparse. It defaults to a tab character. 
 
 
 ==Flex Tokenizer==
