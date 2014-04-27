@@ -86,7 +86,48 @@ c:/data/nytimes.cols.imat.gz
 c:/data/nytimes.values.fmat.gz
 </pre>
 
-Both the compressed and uncompressed files are in BIDMat's binary format and can be loaded with "loadIMat" and "loadFMat". These loads are much faster (at least an order of magnitude) than loading the ascii data. 
+Both the compressed and uncompressed files are in BIDMat's binary format and can be loaded with "loadIMat" and "loadFMat". These loads are much faster (at least an order of magnitude) than loading the ascii data.
+
+===String Fields===
+There are two fields types for string data. The first is "word" and the second is "string". The word field type produces a single numeric token for each field, using a dictionary. e.g. "the white house" encodes as the literal string "the white house". The word type produces two output matrices, an IMat containing the indices of the tokens, and an SBMat (sparse Byte matrix) which is the dictionary. SBMat's are a fast way to encode a lot of string data. An SBMat does not have explicit row indices. Its elements are implicitly packed to the lowest row indices. i.e. the j^th element in a column is in row j. Each column encodes a single string token, and the column number is the index of the token.
+
+Let's look at an example. Here is the schema:
+
+<pre> 
+word sometext
+</pre>
+
+and here is a datafile:
+
+<pre>
+hot
+hot 
+hot or
+not
+</pre>
+
+running tparse on this data/format file produces two matrices:
+
+<pre>
+data.sometext.imat
+data.sometext.sbmat
+</pre>
+
+and if we load them:
+
+<pre>
+val a = loadIMat("data.sometext.imat")
+val b = loadSBMat("data.sometext.sbmat")
+</pre>
+
+we see
+<pre>
+> a.t
+0 0 1 2
+> b
+hot, hot or, not
+</pre>
+
 
 ==Flex Tokenizer==
 
