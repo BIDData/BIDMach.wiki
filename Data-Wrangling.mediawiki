@@ -64,6 +64,13 @@ int cols
 float values
 </pre>
 
+To parse this file, we use the "tparse" binary which will be in BIDMach/bin. tparse is invoked like this:
+
+<pre>
+tparse -i <infile> -f <format_file> -o <output_prefix>
+</pre>
+
+
 ==Flex Tokenizer==
 
 ==Variable Types: Continuous, Discrete, Categorical==
