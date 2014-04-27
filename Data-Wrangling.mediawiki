@@ -176,4 +176,30 @@ Why is string data stored in this apparently-transposed format? It goes back to 
 
 ==Flex Tokenizer==
 
+Many data sources produce semi-structured data such as HTML, XML or JSON. Its possible to use parsers for each of these, but this is often challenging because of
+* The need for accurate schema specifying the types of objects.
+* The difficulty of recovering from format errors in badly-formed inputs.
+* The need to know and extract the data fields of interest at parse time.
+Most of the datasets we have worked with use "shallow" formats, e.g. wikipedia, TREC, twitter etc., and it turns out to be very burdensome to use schema with these sources. They also have a lot of non-compliant data, and its easy to spend most of your time dealing trying to recover from problems. 
+
+Instead we have come to rely on separate tokenization functions in C++ which produce binary files, followed by "extraction" from the binary data in BIDMach. This workflow is quite effective even for very large datasets. i.e. we manage about 10TB of Twitter data on a single machine this way. The tokenizers use Flex, the Fast Lexical Analyzer, to break the data into tokens, build a dictionary from them, and create an output file containing binary indices for tokens into the dictionary. Each tokenizer produces just two output files, such as:
+
+<pre>
+twitter.imat
+twitter.sbmat
+</pre>
+
+The tokenizers include an individual flex source file for that particular data format (such as twitter.flex), and common driver code in newparse.cpp and utils.cpp. As well as splitting the input into tokens which reference dictionary entries, the tokenizer recognizes and decodes common entities such as integers, floating point numbers and dates. Each non-entity token appears in the output as a positive 31-bit integer, which is its index into the dictionary. Entity tokens are truncated to 31 bits and stored with sign bit set (i.e. as negative integers). Actually the representation is up to the user. You can store non-entity and entity objects with 32 bits if you are confident of being able to differentiate them from context. Or you could add a special integer (which could not be a dictionary index) before each non-entity token. 
+
+The sample tokenizers (twitter, wikipedia and TREC) use the sign bit approach. Integer and date entities lose their leading bit, while floating point numbers lose their trailing bit. This is a compromize which works well with a pretty wide variety of input data, but obviously has limitations. A tokenizer can be run like this:
+
+<pre>
+> xmlwiki -i data.txt -o mydata.
+</pre>
+
+and for a data file like:
+<pre>
+<text> the first 4 digits of pi are 3.14159 and the first 6 are 3.14159</text>
+</pre>
+
 ==Variable Types: Continuous, Discrete, Categorical==
