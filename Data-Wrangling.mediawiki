@@ -78,6 +78,16 @@ c:/data/nytimes.cols.imat
 c:/data/nytimes.values.fmat
 </pre>
 
+Adding a "-c" option causes the output files to be compressed using gzip, and generating files:
+
+<pre>
+c:/data/nytimes.rows.imat.gz
+c:/data/nytimes.cols.imat.gz
+c:/data/nytimes.values.fmat.gz
+</pre>
+
+Both the compressed and uncompressed files are in BIDMat's binary format and can be loaded with "loadIMat" and "loadFMat". These loads are much faster (at least an order of magnitude) than loading the ascii data. 
+
 ==Flex Tokenizer==
 
 ==Variable Types: Continuous, Discrete, Categorical==
