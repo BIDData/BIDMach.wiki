@@ -20,7 +20,7 @@ You can also read integer data using "loadIMat", assuming the filename ends with
 
 ===Sparse Matrices===
 
-Sparse matrices come in a variety of forms, which will often require some custom code. One common format is row/column/value triples, which will look like this:
+Sparse matrices come in a variety of forms, which will often require some custom code. But one common format is row/column/value triples, which will look like this:
 
 <pre>
 1 1 0.33
