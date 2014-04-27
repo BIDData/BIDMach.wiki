@@ -16,11 +16,27 @@ val a = loadFMat(<filename>.txt)
 Its important that the filename ends in ".txt". That's the clue to the loader that this is a text file.
 The file should contain numerical elements only (no letters or other symbols). The elements can be separated by spaces, commas or tabs (or a combination).  
 
-You can also read integer data using "loadIMat", assuming the filename ends with ".txt". 
+You can also read integer data using "loadIMat", assuming the filename ends with ".txt". For double precision data the function is "loadDMat". 
 
 ===Sparse Matrices===
 
-Sparse matrices come in a variety of forms, and loading them is not quite so easy. 
+Sparse matrices come in a variety of forms, which will often require some custom code. One common format is row/column/value triples, which will look like this:
+
+<pre>
+1 1 0.33
+2 1 1.57
+5 1 0.02
+...
+</pre>
+
+The data are of mixed types: two integers and one float or double per line. But the double reader can handle all of them, so you can load this with "loadDMat". Note that loadFMat will sometimes work, but the float type can only hold 24 bits of integer precision. This wont work if the indices are bigger than 16 million.  After loading the triples with loadDMat, you can convert to a sparse matrix using "cols2sparse" like this:
+
+<pre>
+val a = loadDMat("<filename>")
+val s = cols2sparse(a, [fliprc], [issorted], [ibase])
+</pre> 
+
+where the arguments in [] are optional. [fliprc] is a Boolean specifying where the indices are really row, column or flipped (column, row). [issorted] is a Boolean which specifies whether the data are already sorted in column major order, i.e. lexicographically by column, row. [ibase] is an integer specifying where the input data are zero- (default) or one-based. 
 
 ==Table Parser (Tparse)==
 
