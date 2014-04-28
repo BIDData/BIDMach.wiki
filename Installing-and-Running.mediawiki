@@ -8,7 +8,7 @@ The executable bundles for BIDMach are available from the main project Blog site
 To install, unzip the bundle (on windows) or unpack on Linux (use tar xvzf <from_file>). The main directory contains an executable called "bidmach", which can be run from either a native shell on linux, or a cygwin shell on windows. If you dont have cygwin installed, you can still call ".\bidmach" from a windows command shell and it will invoke a windows command script: bidmach.cmd.
 
 ===Using (or Disabling) Multiple GPUs===
-BIDMach is designed to use coarse parallelism over multiple GPUs when they are available. The various flavors of the "learnPar" method in the BIDMach.Learner class take care of the book-keeping. You can also control which GPU is used by default to run application code with 
+BIDMach is designed to use coarse parallelism over multiple GPUs when they are available. The various flavors of the "learnPar" method in the BIDMach.Learner class take care of the book-keeping. You can also control which GPU is used by default to run non-parallel application code with 
 <pre>
 setGPU(i)
 </pre>
