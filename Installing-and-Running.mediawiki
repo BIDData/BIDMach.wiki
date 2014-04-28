@@ -1,5 +1,5 @@
 ===Prerequisites===
 
 The executable bundles for BIDMach are available from the main project Blog site
-[http://bid2.berkeley.edu/bid-data-project/download/|Here]
+[Here|http://bid2.berkeley.edu/bid-data-project/download/]
 
