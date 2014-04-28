@@ -12,7 +12,9 @@ BIDMach is designed to use coarse parallelism over multiple GPUs when they are a
 <pre>
 setGPU(i)
 </pre>
-where i is an integer index for the GPU you want to use. CUDA numbers the available GPUs from 0,...,k. It does not distinguish them based on performance. This causes problems e.g. if you have installed a high-end GPU for compute work, but still have a CUDA-capable low-end graphics card in the computer. You can however control which GPUs are available to use within CUDA with the <b>shell</b> command:
+where i is an integer index for the GPU you want to use. 
+
+CUDA numbers the available GPUs from 0,...,k. It does not distinguish them based on performance. This causes problems e.g. if you have installed a high-end GPU for compute work, but still have a CUDA-capable low-end graphics card in the computer. You can however control which GPUs are available to use within CUDA with the <b>shell</b> command:
 <pre>
 export CUDA_VISIBLE_DEVICES=1,2
 </pre>
