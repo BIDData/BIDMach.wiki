@@ -229,12 +229,12 @@ Categorical data include many types of unordered labels, e.g. document topic lab
 > val a = irow(0, 2, 5, 2, 1, 3)
 0,2,5,2,1,5,3
 > val b = cat2sparse(a, 6)
-1 0 0 0 0 0 0
-0 0 0 0 1 0 0
-0 1 0 1 0 0 0
-0 0 0 0 0 0 1
-0 0 0 0 0 0 0
-0 0 1 0 0 1 0
+1   0   0   0   0   0   0
+0   0   0   0   1   0   0
+0   1   0   1   0   0   0
+0   0   0   0   0   0   1
+0   0   0   0   0   0   0
+0   0   1   0   0   1   0
 </pre>
 
 where cat2sparse accepts the matrix to convert and an integer which specifies how many rows to use for the output. 
