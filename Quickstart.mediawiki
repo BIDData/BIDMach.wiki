@@ -3,4 +3,4 @@ The BIDMach bundle includes some scripts for loading medium-sized datasets for e
 <pre>
 <BIDMach_dir>/scripts/getdata.sh
 </pre>
-will start loading and converting these datasets into binary files. 
+will start loading and converting these datasets into binary files. The data include a derivative of the Reuters news dataset (RCV1), and two text datasets from the UC Irvine ML repository. 
