@@ -18,7 +18,7 @@ CUDA numbers the available GPUs from 0,...,k. It does not distinguish them based
 <pre>
 export CUDA_VISIBLE_DEVICES=1,2
 </pre>
-which specifies that CUDA should only use GPU numbers 1 and 2 (not zero). Do this before you start BIDMach. You will have to determine which GPU is which. If you have an up-to-date NVIDIA driver installed, you can query the devices with the &lt;NVIDIA_DRIVER_LIB&gt;\NVSMI\nvidia-smi command (Windows) or nvida-smi (should be in /usr/bin in Linux). 
+which specifies that CUDA should only use GPU numbers 1 and 2 (not zero). Do this before you start BIDMach. You will have to determine which GPU is which. If you have an up-to-date NVIDIA driver installed, you can query the devices with the &lt;NVIDIA_DRIVER_DIR&gt;\NVSMI\nvidia-smi command (Windows) or nvida-smi (should be in /usr/bin in Linux). 
 
 ===Running Remotely in Windows===
 
