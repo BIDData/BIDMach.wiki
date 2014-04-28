@@ -217,7 +217,9 @@ we see that all the positive indices are one-based indices into the dictionary, 
 ==Variable Types: Continuous, Discrete, Categorical==
 
 ===Continuous Data===
-Continuous (real-valued) data usually require minimal pre-processing. It may be valuable to normalize the data, i.e. subtract the population mean for that feature and divide by its standard deviation. But regression, SVM and random forests are insensitive to feature offset and (relatively) insensitive to scale. 
+Continuous (real-valued) data usually require minimal pre-processing. It may be valuable to normalize the data, i.e. subtract the population mean for that feature and divide by its standard deviation. But regression, SVM and random forests are insensitive to feature offset and (relatively) insensitive to scale. If the input data is sparse, its important to make sure any  value transformation preserves sparseness. Offsets by the mean don't do this, but division by standard deviation does. 
 
 ===Discrete Data===
-Discrete data often derive from counts (e.g. word instances in a document), and can benefit from a few transformations. e.g. one of the best transformations for count data used for SVM inference is a square root, which normalizes the relative error of the counts. 
+Discrete data often derive from counts (e.g. word instances in a document), and can benefit from a few transformations. e.g. one of the best transformations for count data used for SVM inference is a square root, which normalizes the relative error of the counts. log transformations, e.g. tfidf, may also help. 
+
+===Categorical Data===
