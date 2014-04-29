@@ -4,4 +4,32 @@ The BIDMach bundle includes some scripts for loading medium-sized datasets for e
 <BIDMach_dir>/scripts/getdata.sh
 </pre>
 
-will start loading and converting these datasets into binary files in &lt;BIDMach_dir&gt;/data/. The data include a derivative of the Reuters news dataset (RCV1), two text datasets from the UC Irvine Data repository (NIP, NYTIMES and PUBMED) and a digit recognition dataset. 
+will start loading and converting these datasets into binary files in &lt;BIDMach_dir&gt;/data/. The data include the Reuters news dataset (RCV1), three text datasets from the UC Irvine Data repository (NIP, NYTIMES and PUBMED) and a digit recognition dataset from UCI. 
+
+===Creating and Running Learners===
+
+Most text data are stored as sparse, single-precision matrices. RCV1 includes a category assignment matrix, stored as an FMat with 0,1 values for each combination of input instance/category indicating whether that instance belongs in the category. Category assignments in RCV1 are one-to-many, i.e. each document may be assigned to multiple categories, although single category assignments are common. 
+
+For each major class of model (e.g. Generalized Linear Models, Latent Dirichlet Allocation, etc.), there is a simple learner which use a matrix as input. To perform logistic regression on Reuters data, you can start by loading the matrices:
+
+<pre>
+val a = loadSMat("<BIDMach_dir>/data/rcv1/docs.smat.lz4")
+val c = loadFMat("<BIDMach_dir>/data/rcv1/cats.fmat.lz4")
+</pre>
+
+which loads the documents in RCV1 into a as a sparse matrix, and the category assignments into c. Then doing:
+
+<pre>
+val (mm, mopts) = GLM.learner(a, c, 1)
+</pre>
+
+creates a learner which will build multiple binary predictors (an OAA or One-Against-All multiclass classifier) using logistic regression. Logistic regression is one of several GLM (Generalized Linear Model) models. Linear regression is also a GLM model. Support vector machines (SVM) are not GLM models, but the code for the SVM loss function is similar enough that they are included in the GLM package. 
+
+The choice of GLM model is set by the third argument. Currently:
+
+<pre>
+0 = linear regression
+1 = logistic regression
+2 = logistic regression predictor with likelihood (not log likelihood) loss
+3 = Support Vector Machine
+</pre>
