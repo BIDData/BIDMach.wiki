@@ -1,13 +1,18 @@
-We support two classes of models for machine learning: regression-based models for supervised learning and factor models for unsupervised learning.
-==Supervised Learning==
-# Generalized Linear Model (GLM) 
-## Linear Regression
-## Logistic Regression
-## Support Vector Machine (SVM)
-# Factorization Machine 
-==Unsupervised Learning==
-# Factor Model. A factor model takes a sparse matrix (m-by-n) as input and decompose the input matrix into two low dimension matrices (m-by-k and k-by-n). k is usually much smaller than m and n. The model is usually used for dimension reduction.
-## Latent Dirichlet Allocation (LDA)
-## Alternating Least Square (ALS)
-## Non-negative Matrix Factorization (NMF)
-# K-Mean
+We support two main classes of models for machine learning: regression models (<code> BIDMach.models.Regression </code>) for supervised learning and factor models (<code> BIDMach.models.FactorModel </code>) for unsupervised learning. We also implemented random forest and k-mean under separate classes.
+
+Regression model includes Generalized Linear Model (GLM) and Factorization Machine. Linear Regression, Logistic Regression and Support Vector Machines are implemented under GLM with different link functions and loss gradients. Factorization Machine models interaction between features. 
+
+Factor models includes Latent Dirichlet Allocation (LDA), Alternating Least Square (ALS) and Non-negative Matrix Factorization (NMF). A factor model takes a sparse matrix (m-by-n) as input and decompose it into two low dimension matrices (m-by-k and k-by-n). k is usually much smaller than m and n. The models are usually used for dimension reduction. Two notable examples are topic modeling with LDA and collaborative filtering with ALS.
+
+Usage of the models are described below. Import the following package before using the models:
+<pre>
+import BIDMach.models._
+</pre>
+
+==Generalized Linear Model==
+==Factorization Machine==
+==Random Forest==
+==Latent Dirichlet Allocation (LDA)==
+==Alternating Least Square==
+==Non-negative Matrix Factorization==
+==K-Mean==
