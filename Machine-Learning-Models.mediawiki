@@ -1,12 +1,12 @@
 We support two classes of model for machine learn: regression-based models for supervised learning and factor models for unsupervised learning.
 
-# Supervised Learning
+==Supervised Learning==
 ## Generalized Linear Model (GLM)
 ### Linear Regression
 ### Logistic Regression
 ### Support Vector Machine (SVM)
 
-## Factorization Machine 
+==Factorization Machine== 
 
 # Unsupervised Learning
 ## Latent Dirichlet Allocation (LDA)
