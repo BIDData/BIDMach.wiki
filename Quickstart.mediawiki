@@ -118,4 +118,4 @@ You can review the convergence of the algorithm by plotting the log likelihood o
 
 which puts up a plot of the first row of the results array. 
 
-[[images/convergence.png]]
+[[images/convergence.png|50pct]]
