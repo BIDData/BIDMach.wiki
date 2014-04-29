@@ -40,7 +40,7 @@ Two objects are returned by the call to GLM.learner. The first "mm" is the learn
 <pre>
 > mopts.what
 Option Name       Type          Value
-&eq;===========       ====          =====
+ ==========       ====          =====
 addConstFeat      boolean       false
 alpha             FMat          1
 batchSize         int           10000
