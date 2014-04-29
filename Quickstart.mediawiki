@@ -6,7 +6,7 @@ The BIDMach bundle includes some scripts for loading medium-sized datasets for e
 
 will start loading and converting these datasets into binary files in &lt;BIDMach_dir&gt;/data/. The data include the Reuters news dataset (RCV1), three text datasets from the UC Irvine Data repository (NIP, NYTIMES and PUBMED) and a digit recognition dataset from UCI. 
 
-===Creating and Running Learners===
+===Creating Learners===
 
 Most text data are stored as sparse, single-precision matrices. RCV1 includes a category assignment matrix, stored as an FMat with 0,1 values for each combination of input instance/category indicating whether that instance belongs in the category. Category assignments in RCV1 are one-to-many, i.e. each document may be assigned to multiple categories, although single category assignments are common. 
 
@@ -32,4 +32,40 @@ The choice of GLM model is set by the third argument. Currently:
 1 = logistic regression
 2 = logistic regression predictor with likelihood (not log likelihood) loss
 3 = Support Vector Machine
+</pre>
+
+===Tuning and Training===
+Two objects are returned by the call to GLM.learner. The first "mm" is the learner instance itself, which holds the model, datasource etc. An options object "mopts" is returned separately. The options object is a custom class which holds all of the options for this particular combination of model, mixins, datasource and updater. You can inspect and change any of the options in this instance. To see what they are, do:
+
+<pre>
+mopts.what
+Option Name       Type          Value
+===========       ====          =====
+addConstFeat      boolean       false
+alpha             FMat          1
+batchSize         int           10000
+dim               int           256
+doubleScore       boolean       false
+epsilon           float         1.0E-5
+evalStep          int           11
+featType          int           1
+initsumsq         float         1.0E-5
+links             IMat          1,1,1,1,1,1,1,1,1,1,...
+mask              FMat          null
+npasses           int           1
+nzPerColumn       int           0
+pstep             float         0.01
+putBack           int           -1
+regweight         FMat          1.0000e-07
+resFile           String        null
+rmask             FMat          null
+sample            float         1.0
+sizeMargin        float         3.0
+startBlock        int           8000
+targets           FMat          null
+targmap           FMat          null
+texp              FMat          0.50000
+useGPU            boolean       true
+vexp              FMat          0.50000
+waitsteps         int           2
 </pre>
