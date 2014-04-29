@@ -119,3 +119,25 @@ You can review the convergence of the algorithm by plotting the log likelihood o
 which puts up a plot of the first row of the results array, showing the likelihood on each held-out minibatch. 
 
 [[images/convergence2.png]]
+
+===Prediction===
+Given a model that has been trained, you can make new predictions with it by creating a predictor. To make this realistic, we should first partition the data matrix into training and test instance subsets. We can do this with:
+
+<pre>
+val inds = randperm(a.ncols)
+val atest = a(?, inds(0->100000))
+val atrain = a(?, inds(100000->a.ncols))
+val ctest = c(?, inds(0->100000))
+val ctrain = c(?, inds(100000->a.ncols))
+</pre>
+
+which uses a random permutation to split the matrices a and c into training and test subsets. We will build the model from the training subset and use it to predict values for the test data. First we need to create a container "cx" for the predicted values. Then we create a learner and predictor for the data:
+
+<pre>
+val cx = zeros(ctest.nrows, ctest.ncols)
+val (mm, mopts, nn, nopts) = GLM.learner(atrain, ctrain, atest, cx, 1)
+</pre>
+
+the leaner mm is identical with the learner we ran earlier. There is another learning object nn, with options nopts returned by this function. This is the predictor. A predictor shares virtually all the functionality as a learner, but is customized for prediction. As such it includes a data source, but normally does not include an updater and usually does not include any mixins. 
+
+
