@@ -9,10 +9,16 @@ Usage of the models are described below. Import the following package before usi
 import BIDMach.models._
 </pre>
 
-==Generalized Linear Model==
+==Supervised Learning==
+===Generalized Linear Model===
+===Linear Regression===
+===Logistic Regression===
+===Support Vector Machine (SVM)===
 ==Factorization Machine==
 ==Random Forest==
+
+=Unsupervised Learning=
 ==Latent Dirichlet Allocation (LDA)==
-==Alternating Least Square==
-==Non-negative Matrix Factorization==
+==Alternating Least Square (ALS)==
+==Non-negative Matrix Factorization (NMF)==
 ==K-Mean==
