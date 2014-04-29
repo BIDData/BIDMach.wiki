@@ -11,14 +11,14 @@ import BIDMach.models._
 
 ==Supervised Learning==
 ===Generalized Linear Model===
-===Linear Regression===
-===Logistic Regression===
-===Support Vector Machine (SVM)===
-==Factorization Machine==
-==Random Forest==
+====Linear Regression====
+====Logistic Regression====
+====Support Vector Machine (SVM)====
+===Factorization Machine===
+===Random Forest===
 
-=Unsupervised Learning=
-==Latent Dirichlet Allocation (LDA)==
-==Alternating Least Square (ALS)==
-==Non-negative Matrix Factorization (NMF)==
-==K-Mean==
+==Unsupervised Learning==
+===Latent Dirichlet Allocation (LDA)===
+===Alternating Least Square (ALS)===
+===Non-negative Matrix Factorization (NMF)===
+===K-Mean===
