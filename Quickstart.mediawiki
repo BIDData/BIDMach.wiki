@@ -38,7 +38,7 @@ The choice of GLM model is set by the third argument. Currently:
 Two objects are returned by the call to GLM.learner. The first "mm" is the learner instance itself, which holds the model, datasource etc. An options object "mopts" is returned separately. The options object is a custom class which holds all of the options for this particular combination of model, mixins, datasource and updater. You can inspect and change any of the options in this instance. To see what they are, do:
 
 <pre>
-mopts.what
+> mopts.what
 Option Name       Type          Value
 ===========       ====          =====
 addConstFeat      boolean       false
@@ -67,5 +67,5 @@ targmap           FMat          null
 texp              FMat          0.50000
 useGPU            boolean       true
 vexp              FMat          0.50000
-waitsteps         int           2
+waitsteps         int           2<>
 </pre>
