@@ -69,3 +69,11 @@ useGPU            boolean       true
 vexp              FMat          0.50000
 waitsteps         int           2
 </pre>
+
+most of these are for advanced use only, but here are some basic ones:
+
+<pre>
+npasses: number of passes over the dataset
+batchSize: size (in instances) in each minibatch
+lrate: the Learning rate
+</pre>
