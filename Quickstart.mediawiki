@@ -108,3 +108,14 @@ Time=5.1970 secs, gflops=11.78
 The learner reports on each line: the percentage of data processed, the log likelihood, net gigaflops so far, seconds so far, Gigabytes processed, Megabytes/second achieved, and (if a GPU is being used) GPU memory used so far. 
 
 To avoid overfitting models, BIDMach always holds out a fixed set of miniBatches on each pass to use for scoring. Those "test" minibatches are never used for model training. The log likelihoods it reports come from those test minibatches. This is controlled by the "evalStep" parameter, which defaults to 11. It causes every nth minibatch to be a test minibatch,  so the test minibatches are 0, 11, 22, 33,... All other minibatches are used for training.  
+
+You can review the convergence of the algorithm by plotting the log likelihood over time. Its tracked in an FMat array in mm.results. So you can do
+
+<pre>
+> val r = mm.results
+> plot(r(0,?))
+</pre>
+
+which puts up a plot of the first row of the results array. 
+
+[[File:images/convergence.png]]
