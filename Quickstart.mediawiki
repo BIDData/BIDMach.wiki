@@ -42,7 +42,7 @@ Two objects are returned by the call to GLM.learner. The first "mm" is the learn
 Option Name       Type          Value
  ==========       ====          =====
 addConstFeat      boolean       false
-alpha             FMat          1
+lrate             FMat          1
 batchSize         int           10000
 dim               int           256
 doubleScore       boolean       false
@@ -73,7 +73,7 @@ waitsteps         int           2
 most of these are for advanced use only, but here are some basic ones:
 
 <pre>
-npasses: number of passes over the dataset
-batchSize: size (in instances) in each minibatch
-lrate: the Learning rate
+npasses:     number of passes over the dataset
+batchSize:   size (in instances) in each minibatch
+lrate:       the Learning rate
 </pre>
