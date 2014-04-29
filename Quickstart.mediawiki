@@ -116,6 +116,6 @@ You can review the convergence of the algorithm by plotting the log likelihood o
 > plot(r(0,?))
 </pre>
 
-which puts up a plot of the first row of the results array. 
+which puts up a plot of the first row of the results array, showing the likelihood on each held-out minibatch. 
 
 [[images/convergence2.png]]
