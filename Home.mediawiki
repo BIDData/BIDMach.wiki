@@ -20,7 +20,7 @@ BIDMach is a very fast tool for machine learning, from small problems to terabyt
 
 [[Updaters]]
 
-[[Rolling Your Own]]
+[[Rolling Your Own Models]]
 
 [[Interactive Machine Learning]]
 
