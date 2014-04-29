@@ -1,4 +1,4 @@
-===Retrieving Sample Data===
+==Retrieving Sample Data==
 The BIDMach bundle includes some scripts for loading medium-sized datasets for experimentation. These are written in bash script (for Linux, Mac or Cygwin). Typing:
 <pre>
 <BIDMach_dir>/scripts/getdata.sh
@@ -6,7 +6,7 @@ The BIDMach bundle includes some scripts for loading medium-sized datasets for e
 
 will start loading and converting these datasets into binary files in &lt;BIDMach_dir&gt;/data/. The data include the Reuters news dataset (RCV1), three text datasets from the UC Irvine Data repository (NIP, NYTIMES and PUBMED) and a digit recognition dataset from UCI. 
 
-===Creating Learners===
+==Creating Learners==
 
 Most text data are stored as sparse, single-precision matrices. RCV1 includes a category assignment matrix, stored as an FMat with 0,1 values for each combination of input instance/category indicating whether that instance belongs in the category. Category assignments in RCV1 are one-to-many, i.e. each document may be assigned to multiple categories, although single category assignments are common. 
 
@@ -34,7 +34,7 @@ The choice of GLM model is set by the third argument. Currently:
 3 = Support Vector Machine
 </pre>
 
-===Tuning===
+==Tuning==
 Two objects are returned by the call to GLM.learner. The first "mm" is the learner instance itself, which holds the model, datasource etc. An options object "mopts" is returned separately. The options object is a custom class which holds all of the options for this particular combination of model, mixins, datasource and updater. You can inspect and change any of the options in this instance. To see what they are, do:
 
 <pre>
@@ -86,7 +86,7 @@ lrate (Learning Rate) is the basic scaling constant for the gradient. Small valu
 
 BIDMach will typically run well with the default parameters, but as you use it and get a feel for their effects, you will probably get a lot of value from systematically tuning them. 
 
-===Training=== 
+==Training==
 
 You start a learning session by calling a learner's "train" method like this:
 
@@ -120,7 +120,7 @@ which puts up a plot of the first row of the results array, showing the likeliho
 
 [[images/convergence2.png]]
 
-===Prediction===
+==Prediction==
 Given a model that has been trained, you can make new predictions with it by creating a predictor. To make this realistic, we should first partition the data matrix into training and test instance subsets. We can do this with:
 
 <pre>
