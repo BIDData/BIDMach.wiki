@@ -175,4 +175,11 @@ which indicates a relatively large negative likelihood. This is misleading, and 
 
 These are the accuracies for each target (each category for RCV1).
 
+If you already have a GLM model, you can construct a predictor for it like this:
+
+<pre>
+> val model = mm.model
+> val (nn, opts) = GLM.predictor(model, atest, cx, 1)
+</pre>
+
 
