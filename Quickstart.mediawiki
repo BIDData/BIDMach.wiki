@@ -23,7 +23,7 @@ which loads the documents in RCV1 into a as a sparse matrix, and the category as
 val (mm, mopts) = GLM.learner(a, c, 1)
 </pre>
 
-creates a learner which will build multiple binary predictors (an OAA or One-Against-All multiclass classifier) using logistic regression. Logistic regression is one of several GLM (Generalized Linear Model) models. Linear regression is also a GLM model. Support vector machines (SVM) are not GLM models, but the code for the SVM loss function is similar enough that they are included in the GLM package. 
+creates a learner which will build multiple binary predictors (an OAA or One-Against-All multiclass classifier) for the 110 categories in RCV1 using logistic regression. Logistic regression is one of several GLM (Generalized Linear Model) models. Linear regression is also a GLM model. Support vector machines (SVM) are not GLM models, but the code for the SVM loss function is similar enough that they are included in the GLM package. 
 
 The choice of GLM model is set by the third argument. Currently:
 
