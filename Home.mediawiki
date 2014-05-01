@@ -14,7 +14,7 @@ BIDMach is a very fast tool for machine learning, from small problems to terabyt
 
 [[Data Wrangling]]
 
-[[Creating Data Sources]]
+[[Data Sources]]
 
 [[Mixins]]
 
