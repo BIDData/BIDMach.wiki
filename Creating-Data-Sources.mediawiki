@@ -29,6 +29,8 @@ The <code>batchSize</code> is the size of the minibatch (number of instances and
 
 <code>featType</code> can be either 0 (binary features) or 1 (linear features). When this flag is 0, all non-zero output values are set to 1's. If this flag is 1, the output values are exactly the same as in the input matrices. 
 
+===putBack Option===
+
 <code>putBack</code> is an integer which specifies the index of the matrix returned by <code>next()</code> which is "put Back" into the datasource on the next call to <code>next()</code>. That is, <code>putBack</code> turns the datasource into a data source/sink. For instance:
 
 <pre>
@@ -41,3 +43,5 @@ The <code>batchSize</code> is the size of the minibatch (number of instances and
 > ...                              // Modify pblock
 > val y = m.next                   // pblock contents are save into "predmat"
 </pre>
+
+putBack is a scalable approach to prediction and factor models. The size of a matrix of predictions grows with the size of the data source that provides the data. For factor models which approximate a data matrix M as X * Y, the number of columns of Y match the columns of M which can be very large. Its natural to support an update method which pushes those values into the datasource from which data instances are being pulled. 
