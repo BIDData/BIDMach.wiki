@@ -45,3 +45,5 @@ The <code>batchSize</code> is the size of the minibatch (number of instances and
 </pre>
 
 putBack is a scalable approach to prediction and factor models. The size of a matrix of predictions grows with the size of the data source that provides the data. For factor models which approximate a data matrix M as X * Y, the number of columns of Y match the columns of M which can be very large. Its natural to support an update method which pushes those values into the datasource from which data instances are being pulled. For matrix data sources, this simply means that the predictions can be taken from the second matrix argument to the MatDS constructor. For File data sources, that means predictions will be saved to the filesystem. 
+
+==Files Data Source==
