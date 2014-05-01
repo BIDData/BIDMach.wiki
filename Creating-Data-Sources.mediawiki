@@ -25,3 +25,19 @@ The <code>batchSize</code> is the size of the minibatch (number of instances and
 
 <code>sample</code> is a parameter which determines whether the input is sampled (i.e. whether every input instance is used, or a random subset). This parameter specifies the random fraction in the later case. Sampling is done without replacement.  
 
+<code>addConstFeat</code> is true adds an extra row with all 1's to each block of the first output matrix when <code>next()</code> is called. This adds a constant term that is useful in many algorithms (regression, collaborative filtering).
+
+<code>featType</code> can be either 0 (binary features) or 1 (linear features). When this flag is 0, all non-zero output values are set to 1's. If this flag is 1, the output values are exactly the same as in the input matrices. 
+
+<code>putBack</code> is an integer which specifies the index of the matrix returned by <code>next()</code> which is "put Back" into the datasource on the next call to <code>next()</code>. That is, <code>putBack</code> turns the datasource into a data source/sink. For instance:
+
+<pre>
+> dopts.putBack = 1                // matrix number 1 is the putback matrix
+> val m = new MatDS(Array(datamat, predsmat), dopts)
+> m.init
+> val x = m.next                   // X is an array of two matrix blocks
+> val dblock = x(0)
+> val pblock = x(1)                // Contents of this matrix will be put back in the DS
+> ...                              // Modify pblock
+> val y = m.next                   // pblock contents are save into "predmat"
+</pre>
