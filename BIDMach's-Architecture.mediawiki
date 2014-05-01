@@ -14,4 +14,4 @@ The elements of the architecture are:
 
 * <b>Mixins</b> are additional terms in the loss function that the learner minimizes. Mixins include  L1 and L2 regularizers, but also richer terms like within-topic entropy, cross-topic divergence, distributional skew (borrowed from ICA and used to improve topic independence). Any number of mixins may be used with a particular learner. Mixins also include an individual loss term that is evaluated and save during learning. They are natural "KPIs" (Key Performance Indicators), and are very useful for model tuning. 
 
-* <b>Updaters</b>
+* <b>Updaters</b> implement particular optimization strategies. They include simple batch updates and many kinds of minibatch update. Minibatch updaters use dynamic windows and decreasing weights to integrate gradient updates with an evolving model. 
