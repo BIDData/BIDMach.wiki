@@ -1,7 +1,7 @@
 ===Prerequisites===
 
 The executable bundles for BIDMach are available from the main project Blog site
-[http://bid2.berkeley.edu/bid-data-project/download/ here]. The only prerequisites for the executable bundles are a Java 7 runtime.  CPU native libraries were built for 64-bit IA (Intel Architecture) machines. To use GPU acceleration you need an NVIDIA Fermi or later architecture (GTX 600 or higher) that supports CUDA. All the runtime libraries you need are in the bundle. We have tested BIDMach on 
+[http://bid2.berkeley.edu/bid-data-project/download/ here]. The only prerequisites for the full executable bundles are a Java 7 runtime.  CPU native libraries were built for 64-bit IA (Intel Architecture) machines. To use GPU acceleration you need an NVIDIA Fermi or later architecture (GTX 600 or higher) that supports CUDA. All the runtime libraries you need are in the bundle. We have tested BIDMach on 
 * Windows 7, 8 and 8.1 64-bit
 * Linux Redhat Enterprise 6.2 and Amazon Linux
 
