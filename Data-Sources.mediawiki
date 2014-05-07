@@ -65,7 +65,7 @@ Files data sources work very well with non-RAID disk arrays, and generally give 
 
 ===Date Functions===
 
-Files DataSource often hold data that is organized by time (e.g. log files, tweets, emails etc). There are convenience functions:
+Files DataSources often hold data that is organized by time (e.g. log files, tweets, emails etc). There are convenience functions:
 
 <pre>
 encodeDate(year:Int, month:Int, day:Int, hour:Int)
@@ -112,3 +112,5 @@ def twitterNgrams(
     new SFilesDS(opts)
   }
 </pre>
+
+Several more examples of the use of SFilesDS are in BIDMach.Experiments
