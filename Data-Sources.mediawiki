@@ -132,3 +132,26 @@ samp2(1f): sampling rate for first input DS
 
 The sampling rates for the two streams allows multiple streams to be roughly synchronized. e.g. Evenly sampling (afrac = 0.5) from streams A and B where size(A) ~ 10x size(B) will cause A to be consumed much faster than B and lead to temporal misalignment. Sampling B at 0.1 will restore approximate synchronization.
 
+===Example===
+
+<pre>
+def twitterWordBlend(
+  nstart0:Int = FilesDS.encodeDate(2012,3,1,0),
+  nend0:Int = FilesDS.encodeDate(2013,7,1,0),
+  n:Int = 1,
+  i:Int = 0,
+  nfeats:Int = 10000) = {  
+  val ds1 = twitterWords(nstart0, nend0, n, i, nfeats)
+  val ds2 = twitterSmileyWords(nstart0, nend0, n, i, nfeats)
+  if (n > 1) {
+     ds1.opts.lookahead = 2
+     ds2.opts.lookahead = 2
+  }
+  val opts3 = new BlendedDS.Options
+  opts3.afrac = 0.5f
+  opts3.samp1 = 0.1f
+  opts3.samp2 = 1f
+  new BlendedDS(ds1, ds2, opts3)
+}
+</pre>
+
