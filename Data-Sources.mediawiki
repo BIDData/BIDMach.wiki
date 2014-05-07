@@ -66,8 +66,9 @@ Files data sources work very well with non-RAID disk arrays, and generally give 
 ===Date Functions===
 
 ==SFiles Data Sources==
-The SFiles Data Source extends FilesDS with features to support dynamic featurization of sparse input data. <code>SFilesDS</code> outputs SMat blocks but the data are stored on disk as 3-column tuples of <code>row,column,value</code>. SfilesDS has the options above for FilesDS, plus:
+The SFiles Data Source extends FilesDS with features to support dynamic featurization of sparse input data. <code>SFilesDS</code> outputs SMat blocks but the data are stored on disk as 3-column tuples of <code>row,column,value</code>. When using multiple file sequences, SFilesDS stacks blocks from those sequences vertically instead of returning separate matrices like FilesDS. So e.g., you can combine unigram, bigram and trigram features dynamically in blocks of various sizes with FilesDS. SfilesDS has the options above for FilesDS, plus:
 
 <pre>
-fcounts = null
-    var eltsPerSample = 0
+fcounts(null): an IMat containing the sizes of the blocks to stack vertically. 
+eltsPerSample: number of non-zeros per input sample. Helps the system size the SMat output arrays. 
+</pre>
