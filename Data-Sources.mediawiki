@@ -52,7 +52,7 @@ Files data sources support much larger datasets, up to the capacity of the file 
 
 To create a FilesDS, you need to define a function <code>fnames:List[(Int)=>String]</code> that maps integers to names of files. This is the sequence of files that will be retrieved from disk. Other parameters are:
 <pre>
-lookahead(8): the number of files to prefetch, and the number of threads to use for prefetching. 
+lookahead(8): the number of files to prefetch, and the number of threads to use. 
 sampleFiles(1f): the subsampling rate.
 nstart(0): the starting file index.
 nend(0): the ending file index.
