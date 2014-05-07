@@ -63,4 +63,4 @@ order(1): randomize the file read order if (1), don't otherwise.
 Files data sources work very well with non-RAID disk arrays, and generally give higher throughput. We recorded a throughput of 1.5 GB/s on an array of 16 commodity 2TB disks. You should lower the lookahead count on smaller arrays. 
 
 ==SFiles Data Sources==
-The SFiles Data Source extends FilesDS with features to support dynamic featurization of sparse input data. <code>SFilesDS</code> outputs SMat blocks but the data are stored on disk as 3-column <code>row,column,value</code> tuples.
+The SFiles Data Source extends FilesDS with features to support dynamic featurization of sparse input data. <code>SFilesDS</code> outputs SMat blocks but the data are stored on disk as 3-column tuples of <code>row,column,value</code>.
