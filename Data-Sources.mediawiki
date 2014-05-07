@@ -136,13 +136,13 @@ The sampling rates for the two streams allows multiple streams to be roughly syn
 This example blends a stream of general tweets and a stream of tweets containing emoticons. The first stream is approximately 10x larger, and sampling is used to roughly synchronize them. 
 <pre>
 def twitterWordBlend(
-  nstart0:Int = FilesDS.encodeDate(2012,3,1,0),
-  nend0:Int = FilesDS.encodeDate(2013,7,1,0),
+  nstart:Int = FilesDS.encodeDate(2012,3,1,0),
+  nend:Int = FilesDS.encodeDate(2013,7,1,0),
   n:Int = 1,
   i:Int = 0,
   nfeats:Int = 10000) = {  
-  val ds1 = twitterWords(nstart0, nend0, n, i, nfeats)
-  val ds2 = twitterSmileyWords(nstart0, nend0, n, i, nfeats)
+  val ds1 = twitterWords(nstart, nend, n, i, nfeats)
+  val ds2 = twitterSmileyWords(nstart, nend, n, i, nfeats)
   if (n > 1) {
      ds1.opts.lookahead = 2
      ds2.opts.lookahead = 2
