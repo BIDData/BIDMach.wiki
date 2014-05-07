@@ -118,3 +118,17 @@ def twitterNgrams(
 </pre>
 
 Several more examples of the use of SFilesDS are in BIDMach/Experiments.scala
+
+==Blended DataSource==
+
+A blended DataSource combines streams from two DataSources into a single stream. Its constructor takes two DataStreams as input. It has these options:
+
+<pre>
+bBlock(1000): subBlock size to use for mixing.
+afrac(0.5f): fraction of output samples from first input DS 
+samp1(1f): sampling rate for first input DS 
+samp2(1f): sampling rate for first input DS
+</pre>
+
+The sampling rates for the two streams allows multiple streams to be roughly synchronized. e.g. Evenly sampling (afrac = 0.5) from streams A and B where size(A) ~ 10x size(B) will cause A to be consumed much faster than B and lead to temporal misalignment. Sampling B at 0.1 will restore approximate synchronization.
+
