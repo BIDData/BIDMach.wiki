@@ -129,7 +129,7 @@ afrac(0.5f): fraction of output samples from first input DS
 samp1(1f): sampling rate for first input DS 
 samp2(1f): sampling rate for first input DS
 </pre>
-
+The sampling is random, but in blocks of size bBlock. i.e. at each step, BlendedDS choose a block of size bBlock with probability afrac from source 1, else from source 2. 
 The sampling rates for the two streams allows multiple streams to be roughly synchronized. e.g. Evenly sampling (afrac = 0.5) from streams A and B where size(A) ~ 10x size(B) will cause A to be consumed much faster than B and lead to temporal misalignment. Sampling B at 0.1 will restore approximate synchronization.
 
 ===Example===
