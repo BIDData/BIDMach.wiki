@@ -70,5 +70,6 @@ The SFiles Data Source extends FilesDS with features to support dynamic featuriz
 
 <pre>
 fcounts(null): an IMat containing the sizes of the blocks to stack vertically. 
-eltsPerSample: number of non-zeros per input sample. Helps the system size the SMat output arrays. 
+eltsPerSample: number of non-zeros per input sample. 
+               Helps the system size the SMat output arrays. 
 </pre>
