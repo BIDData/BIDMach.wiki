@@ -133,7 +133,7 @@ samp2(1f): sampling rate for first input DS
 The sampling rates for the two streams allows multiple streams to be roughly synchronized. e.g. Evenly sampling (afrac = 0.5) from streams A and B where size(A) ~ 10x size(B) will cause A to be consumed much faster than B and lead to temporal misalignment. Sampling B at 0.1 will restore approximate synchronization.
 
 ===Example===
-
+This example blends a stream of general tweets and a stream of tweets containing emoticons. The first stream is approximately 10x larger, and sampling is used to roughly synchronize them. 
 <pre>
 def twitterWordBlend(
   nstart0:Int = FilesDS.encodeDate(2012,3,1,0),
