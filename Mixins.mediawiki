@@ -9,7 +9,7 @@ def score(mats:Array[Mat], step:Float):FMat
 the first computes and applies a gradient matrix which is added to the update (total gradient) for each model matrix. The second computes the score, or likelihood for that mixin. The score is broken down into k parts if there are k matrices being updated. 
 
 ==Regularizers==
-As mentioned, regularizers implement a simple additive gradient based on the current model. L1 and L2 regularizers are implemented. Each has a separate regularizer weight: reg1weight and reg2weight. 
+As mentioned, regularizers implement a simple additive gradient based on the current model. L1 and L2 regularizers are implemented. Each has a separate regularizer weight: reg1weight and reg2weight. The scores for these regularizers are the L1 and (squared) L2 norms respectively. 
 
 ==Clustering/Topic Model Mixins==
 There are three mixins designed to 
