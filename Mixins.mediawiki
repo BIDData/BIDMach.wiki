@@ -21,3 +21,5 @@ Top: an L1 norm applied to non-top features
 </pre>
 
 All of these mixins are "bad" and so updates are the negative gradients of these functions. Minimizing cosine similarity drives the factors apart. Minimizing perplexity forces topic probabilities to concentrate around fewer terms. Top applies a Lasso to most terms but leaves the strongest terms alone. This favors topics with a few dominant terms, which empirically have been found to be "good". They are also easy to label using the dominant terms. 
+
+Note that both L1 and L2 norms exert similar influences. L2 norm minimizes the sum of squares of topic weights, and favors a few dominant terms in each topic. 
