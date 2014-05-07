@@ -87,7 +87,9 @@ eltsPerSample: number of non-zeros per input sample.
 
 ===Example===
 
-This example creates an SFilesDS from raw (3-column IMat) files containing unigram, bigram and trigram data. The sizes (number of rows) for each feature group will be 50,000, 100,000 and 200,000 respectively. The output of <code>next</code> will be SMat blocks with 350,000 rows containing all the above features. The typical size of a tweet is about 9 words (and similar for the number of bigrams and trigrams per tweet), so the eltsPerSample value is set conservatively at 40. 
+This example creates an SFilesDS from raw (3-column IMat) files containing unigram, bigram and trigram data. The sizes (number of rows) for each feature group will be 50,000, 100,000 and 200,000 respectively. The output of <code>next</code> will be SMat blocks with 350,000 rows containing all the above features. 
+Typically featurization using BIDMach sorts features in decreasing order of frequency. So setting the feature counts to k above catches the most frequent k features of each type. This is one of the most common and effective ways to do feature selection. 
+The typical size of a tweet is about 9 words (and similar for the number of bigrams and trigrams per tweet), so the eltsPerSample value is set conservatively at 40. 
 <pre>
 def twitterNgrams(
   nstart0:Int = FilesDS.encodeDate(2012,3,1,0), 
