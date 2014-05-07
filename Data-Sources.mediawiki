@@ -113,4 +113,4 @@ def twitterNgrams(
   }
 </pre>
 
-Several more examples of the use of SFilesDS are in BIDMach.Experiments
+Several more examples of the use of SFilesDS are in BIDMach/Experiments.scala
