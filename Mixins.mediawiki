@@ -12,4 +12,12 @@ the first computes and applies a gradient matrix which is added to the update (t
 As mentioned, regularizers implement a simple additive gradient based on the current model. L1 and L2 regularizers are implemented. Each has a separate regularizer weight: reg1weight and reg2weight. The scores for these regularizers are the L1 and (squared) L2 norms respectively. 
 
 ==Clustering/Topic Model Mixins==
-There are three mixins designed to 
+There are three mixins designed to help tune cluster or topic models. They are:
+
+<pre> 
+CosineSim: the sum of cosine similarities between all pairs of factors/clusters.
+Perplexity: the sum of (log) perplexities for all of the topics. 
+Top: an L1 norm applied to non-top features
+</pre>
+
+All of these mixins are "bad" and so updates are the negative gradients of these functions. Minimizing cosine similarity drives the factors apart. Minimizing perplexity forces topic probabilities to concentrate around fewer terms. Top applies a Lasso to most terms but leaves the strongest terms alone. This favors topics with a few dominant terms, which empirically have been found to be "good". They are also easy to label using the dominant terms. 
