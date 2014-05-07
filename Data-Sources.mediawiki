@@ -73,3 +73,31 @@ fcounts(null): an IMat containing the sizes of the blocks to stack vertically.
 eltsPerSample: number of non-zeros per input sample. 
                Helps the system size the SMat output arrays. 
 </pre>
+
+===Example===
+
+<pre>
+def twitterNgrams(
+  nstart0:Int = FilesDS.encodeDate(2012,3,1,0), 
+  nend0:Int = FilesDS.encodeDate(2012,12,1,0), 
+  n:Int = 1, 
+  i:Int = 0, 
+  nuni0:Int = 50, 
+  nbi0:Int = 100, 
+  ntri0:Int = 200) = {
+    val opts = new SFilesDS.Options {  
+      override def fnames:List[(Int)=>String] = List(
+        FilesDS.sampleFun(twitterFeatureDir + "unifeats%02d.lz4", n, i),
+        FilesDS.sampleFun(twitterFeatureDir + "bifeats%02d.lz4", n, i),
+        FilesDS.sampleFun(twitterFeatureDir + "trifeats%02d.lz4", n, i)
+      )
+      fcounts = icol(nuni0*1000,nbi0*1000,ntri0*1000)
+      nstart = nstart0/n
+      nend = nend0/n
+      order = 1
+      batchSize = 100000
+      eltsPerSample = 40
+      lookahead = 3
+    }
+    new SFilesDS(opts)
+  }
