@@ -14,3 +14,5 @@ Used for batch mode inference in LDA, NMF and Gibbs sampling. Accumulates update
 
 ==IncNorm Updater==
 The incremental version of the Batch Norm updater. Both numerator and denominator are updated using moving averages. 
+
+<math>V^{t+1}</math>
