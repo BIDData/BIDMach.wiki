@@ -40,3 +40,17 @@ Updates using the gradient updater follow this scheme:
 where <math>\alpha</math> is defined as 
 
 <math>\alpha = lrate \left( \frac{1}{t}\right)^{texp}</math>
+
+==ADAGRAD Updater==
+
+ADAGRAD is an extremely effective scheme for updating models optimized using stochastic gradients. ADAGRAD implements both a learning rate adjustment and a gradient normalization. It is (in the form we use it) an approximate second-order normalization of the gradient by a diagonal matrix. ADAGRAD's updates can be written as:
+
+<math>M^{(t)} = \alpha U^{(t)} * D + M^{(t-1)} </math>
+
+where <math>\alpha</math> is defined as 
+
+<math>\alpha = lrate \left( \frac{1}{t}\right)^{texp}</math>
+
+and <math>D</math> is a diagonal matrix whose elements are the vector
+
+<math>\left( sum_{i=1}^t U^{(i)}^2 \right)^{vexp}</math>
