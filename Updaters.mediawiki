@@ -30,5 +30,5 @@ This updater just adds gradient updates to the model, using a decay schedule. It
 lrate:FMat(1f): the learning rate, or scale factor applied to gradients at each step.
 texp:FMat(0.5f): the decay exponent.
 waitsteps = 2: number of steps to wait before starting decay.
-mask:FMat = null: a mask used to prevent updates to some values (e.g. constants in the model).
+mask:FMat = null: a mask to stop updates to some values (e.g. constants in the model).
 </pre>
