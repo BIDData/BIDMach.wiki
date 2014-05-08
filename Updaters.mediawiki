@@ -22,3 +22,13 @@ where <math>M^{(t)}</math> is the matrix at time <math>t</math>, <math>U^{(t)}</
 <math>\alpha = \left( \frac{1}{t}\right)^p</math>
 
 A value of <math>p=1</math> (set with the <code>power</code> option to the updater) gives a uniform average of the updates up to time <math>t</math>. Smaller values of <math>p</math> weight recent data more heavily. A value of <math>p=0.5</math> mimics the temporal envelope of ADAGRAD. In practice values smaller than 0.5 often give best performance. The default value is 0.3 which works well with most of the models. 
+
+==Grad(ient) Updater==
+
+This updater just adds gradient updates to the model, using a decay schedule. It includes a few options:
+<pre> 
+lrate:FMat(1f): the learning rate, or scale factor applied to gradients at each step.
+texp:FMat(0.5f): the decay exponent.
+waitsteps = 2: number of steps to wait before starting decay.
+mask:FMat = null: a mask used to prevent updates to some values (e.g. constants in the model).
+</pre>
