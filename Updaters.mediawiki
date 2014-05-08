@@ -20,3 +20,5 @@ The incremental version of the Batch Norm updater. Both numerator and denominato
 where <math>M^{(t)}</math> is the matrix at time <math>t</math>, <math>U^{(t)}</math> is the update at time <math>t</math>, and <math>\alpha</math> is defined as
 
 <math>\alpha = \left( \frac{1}{t}\right)^p</math>
+
+A value of <math>p=1</math> gives a uniform average of the updates up to time <math>t</math>. Smaller values of <math>p</math> weight recent data more heavily. A value of <math>p=0.5</math> mimics the temporal envelope of ADAGRAD. In practice values smaller than 0.5 often give best performance. The default value is 0.3 which works well with most of the models. 
