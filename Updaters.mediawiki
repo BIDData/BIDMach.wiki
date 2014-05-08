@@ -54,3 +54,5 @@ where <math>\alpha</math> is defined as
 and <math>D</math> is a diagonal matrix whose elements are the vector
 
 <math>\left (\frac{1}{t} \sum_{i=1}^t U_i^2 \right)^{-vexp}</math>
+
+This form of update differs slightly from the original ADAGRAD, in which both <math>texp</math> and <math>vexpt</math> are set to 0.5. The choice of 0.5 allows strong proofs of convergence. It means that gradients are scaled by a cumulative 2-norm of gradients, effectively a diagonal whitening, and minimizing the variance of the gradient updates. ADAGRAD contrasts with other second order methods which attempt to minimize bias (find a steepest descent direction), and which use an exponent of 1. By separating the directional and temporal exponents, we allow tuning them separately. Using <math>texp < 0.5</math> generally improves convergence rate in practice, while <math>vexp >= 0.5</math> are best. Using larger values of <math>vexp</math> improves bias at the expense of variance during optimization. 
