@@ -120,6 +120,13 @@ which puts up a plot of the first row of the results array, showing the likeliho
 
 [[images/convergence2.png]]
 
+===Using the Model===
+The model itself is usually represented internally as a matrix. Its accessible from the learner object via its <code>modelmat</code>. Some models may comprise multiple matrices, and in that case you can extract an array of them with <code>modelmats</code>. A modelmat is necessarily generic, i.e. it has type Mat. Most of the time, it will be a dense matrix, either a CPU (FMat) or GPU (GMat) matrix. Its easiest to manipulate the model on the CPU, so its best to pull it back into a an FMat, which you can do like this:
+
+<pre>
+> val model = FMat(mm.modelmat)
+</pre>
+
 ==Prediction==
 Given a model that has been trained, you can make new predictions with it by creating a predictor. To make this realistic, we should first partition the data matrix into training and test instance subsets. We can do this with:
 
