@@ -15,7 +15,7 @@ Used for batch mode inference in LDA, NMF and Gibbs sampling. Accumulates update
 ==IncNorm Updater==
 The incremental version of the Batch Norm updater. Both numerator and denominator are updated using moving averages. 
 
-<math>M^{(t+1)} = \alpha U^{(t)} + (1-\alpha) V^{(t)} </math>
+<math>M^{(t)} = \alpha U^{(t)} + (1-\alpha) M^{(t-1)} </math>
 
 where <math>M^{(t)}</math> is the matrix at time <math>t</math>, <math>U^{(t)}</math> is the update at time <math>t</math>, and <math>\alpha</math> is defined as
 
