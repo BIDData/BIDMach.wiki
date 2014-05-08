@@ -15,9 +15,9 @@ Used for batch mode inference in LDA, NMF and Gibbs sampling. Accumulates update
 ==IncNorm Updater==
 The incremental version of the Batch Norm updater. Both numerator and denominator are updated using moving averages. 
 
-<math>M^{(t)} = \alpha U^{(t)} + (1-\alpha) M^{(t-1)} </math>
+<math>M_t} = \alpha U_t + (1-\alpha) M_{t-1} </math>
 
-where <math>M^{(t)}</math> is the matrix at time <math>t</math>, <math>U^{(t)}</math> is the update at time <math>t</math>, and <math>\alpha</math> is defined as
+where <math>M_t}</math> is the matrix at time <math>t</math>, <math>U_t</math> is the update at time <math>t</math>, and <math>\alpha</math> is defined as
 
 <math>\alpha = \left( \frac{1}{t}\right)^p</math>
 
@@ -35,7 +35,7 @@ mask:FMat = null: a mask to stop updates to some values (e.g. constants in the m
 
 Updates using the gradient updater follow this scheme:
 
-<math>M^{(t)} = \alpha U^{(t)} + M^{(t-1)} </math>
+<math>M+t = \alpha U_t + M_{t-1} </math>
 
 where <math>\alpha</math> is defined as 
 
@@ -45,7 +45,7 @@ where <math>\alpha</math> is defined as
 
 ADAGRAD is an extremely effective scheme for updating models optimized using stochastic gradients. ADAGRAD implements both a learning rate adjustment and a gradient normalization. It is (in the form we use it) an approximate second-order normalization of the gradient by a diagonal matrix. ADAGRAD's updates can be written as:
 
-<math>M^{(t)} = \alpha U^{(t)} D + M^{(t-1)} </math>
+<math>M_t = \alpha U_t D + M_{t-1} </math>
 
 where <math>\alpha</math> is defined as 
 
@@ -53,4 +53,4 @@ where <math>\alpha</math> is defined as
 
 and <math>D</math> is a diagonal matrix whose elements are the vector
 
-<math>\left(1/t \sum_{i=1}^t {U^{(i)}}^2 \right)^{-vexp}</math>
+<math>\left(1/t \sum_{i=1}^t {U_i^2 \right)^{-vexp}</math>
