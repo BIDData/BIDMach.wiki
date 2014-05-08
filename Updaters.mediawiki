@@ -8,4 +8,9 @@ updateM: an update called at the end of a pass over the dataset.
 clear: clears working storage, called at the beginning of a dataset pass.
 </pre>
 
-==Batch Updater==
+==BatchNorm Updater==
+Used for batch mode inference in LDA, NMF and Gibbs sampling. Accumulates update data into numerator and denominator "accumulator" matrices during a pass over the dataset. At the end of the pass, it updates the model by computing the ratio of the accumulators. 
+
+
+==IncNorm Updater==
+The incremental version of the Batch Norm updater. Both numerator and denominator are updated using moving averages. 
