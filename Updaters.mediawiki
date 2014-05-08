@@ -53,4 +53,4 @@ where <math>\alpha</math> is defined as
 
 and <math>D</math> is a diagonal matrix whose elements are the vector
 
-<math>\left (1/t \sum_{i=1}^t U_i^2 \right)^{-vexp}</math>
+<math>\left (\frac{1}{t} \sum_{i=1}^t U_i^2 \right)^{-vexp}</math>
