@@ -45,7 +45,7 @@ where <math>\alpha</math> is defined as
 
 ADAGRAD is an extremely effective scheme for updating models optimized using stochastic gradients. ADAGRAD implements both a learning rate adjustment and a gradient normalization. It is (in the form we use it) an approximate second-order normalization of the gradient by a diagonal matrix. ADAGRAD's updates can be written as:
 
-<math>M^{(t)} = \alpha U^{(t)} * D + M^{(t-1)} </math>
+<math>M^{(t)} = \alpha U^{(t)} D + M^{(t-1)} </math>
 
 where <math>\alpha</math> is defined as 
 
