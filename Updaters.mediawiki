@@ -6,6 +6,6 @@ init: to initialize any params and working storage for the updater.
 update: the basic update called by the learner on each minibatch. 
 updateM: an update called at the end of a pass over the dataset. 
 clear: clears working storage, called at the beginning of a dataset pass.
-
+</code>
 
 ==Batch Updater==
