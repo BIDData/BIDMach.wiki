@@ -32,3 +32,11 @@ texp:FMat(0.5f): the decay exponent.
 waitsteps = 2: number of steps to wait before starting decay.
 mask:FMat = null: a mask to stop updates to some values (e.g. constants in the model).
 </pre>
+
+Updates using the gradient updater follow this scheme:
+
+<math>M^{(t)} = \alpha U^{(t)} + M^{(t-1)} </math>
+
+where <math>\alpha</math> is defined as 
+
+<math>\alpha = lrate \left( \frac{1}{t}\right)^{texp}</math>
