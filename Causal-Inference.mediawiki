@@ -4,4 +4,4 @@ BIDMach has several basic causal estimators. IPTW stands for Inverse Probability
 However, a regression model often wont be exact, and a different kind of estimate is needed. The next approach is to simulate randomization of <math>Z</math>. If we had randomly assigned each user to classes <math>Z=0</math> and <math>Z=1</math> we could simply use the difference in responses as the causal effect. This is the approach taken in randomized trials. But given a dataset, we can't change the assignments to <math>Z</math> that were made. The actual assignment could depend in an arbitrary fashion on the other features <math>X</math> and then the difference in response will depend on the influence of those features as well as <math>Z</math>. 
 
 ==A-IPTW==
- and A-IPTW is an augmented form of IPTW which guards against errors 
+and A-IPTW is an augmented form of IPTW which guards against errors 
