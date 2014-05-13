@@ -21,3 +21,5 @@ Regression estimates will be inaccurate if the outcome <math>Y</math> is not acc
 </p>
 
 where <math>m_0(X_i)</math> and <math>m_1(X_i)</math> are derived from a regression model <math>R(X,Z)</math> for <math>Y</math> given <math>X,Z</math>. <math>m_0(X_i)= R(X_i,0)</math> and <math>m_1(X_i)=R(X_i,1)</math>.
+
+Creation of an A-IPTW model is the same as for an IPTW model. Both estimators are computed by the same IPTW class. IPTW estimates appear in modelmats(1), while the A-IPTW estimates are in modelmats(2). 
