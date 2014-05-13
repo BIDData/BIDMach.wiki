@@ -30,7 +30,14 @@ drivers and are part of the graphics system. Remote desktop disables access to t
 Finally, Commodity NVIDIA GPUs do an energy-saving shutdown if they are not connected to a monitor, independent of whether a compute process is trying to use them. This is true for Windows, Linux or MacOS. So commodity devices must always be connected to a physical monitor, or to a dummy load, to be used by CUDA. You can build dummy loads with a few pennies of hardware following [http://rumorscity.com/2013/12/06/how-to-create-dummy-plugs-for-your-graphics-cards/ these directions]
 
 ==Developing==
-BIDMach has several components with their own very different prerequisites. There is no global build command, and most users shouldn't need to compile everything. Scala and Java sources live in <code><BIDMach>/src/main/scala</code> and 
+BIDMach has several components with their own very different prerequisites. There is no global build command, and most users shouldn't need to compile everything. Scala and Java sources live in <code><BIDMach>/src/main/scala</code> and <code><BIDMach>/src/main/java</code>. BIDMach code compiles into a single <code>BIDMach.jar</code> which is stored in the root directory. It depends on a variety of jars and native shared libraries which are in <code><BIDMach>/lib</code>. You build the jar using Scala's sbt (simple build tool). There is a copy in the root directory. So you can
+
+<pre>
+> cd <BIDMach>
+> ./sbt package
+</pre>
+
+to build the jar. The jar itself will be placed in <code><BIDMach>/target/scala-2.10/bidmach-<version></code>
 
 
 
