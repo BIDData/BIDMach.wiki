@@ -12,4 +12,4 @@ There is a simple estimator for IPTW effects in the causal package. It concurren
 The output is in the learner's <code>modelmats(1)</code> field. This will be an FMat with k entries corresponding to the k effects. 
 
 ==A-IPTW==
-and A-IPTW is an augmented form of IPTW which guards against errors 
+Regression estimates will be inaccurate if the outcome <math>Y</math> is not accurately modeled as a linear or logistic function of <math>X</math>. IPTW estimates can be quite inaccurate if the model used for <math>P(Z|X)</math> is poor. <b>Doubly-Robust estimators</b> combine regression and propensity score estimators in such a way that if either estimator is accurate, the errors from the other estimator cancel out. In other words, a doubly robust estimator is accurate if either the base regression model or the propensity score are accurate. One class of these estimators are called A-IPTW for Augmented IPTW.  
