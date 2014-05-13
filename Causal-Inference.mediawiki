@@ -20,4 +20,4 @@ Regression estimates will be inaccurate if the outcome <math>Y</math> is not acc
 <math>E(Y_1)-E(Y_0) = \frac{1}{n}\sum\limits_{i=1}^n \left( \frac{Z_i Y_i}{g_1(X_i)} - \frac{(1-Z_i)Y_i}{g_0(X_i)}-  (Z_i-g_1(X_i))\left( \frac{m_1(X_i)}{g_1(X_i)} + \frac{m_0(X_i)}{g_0(X_i)}\right)\right)</math>
 </p>
 
-where
+where <math>m_0(X_i)</math> and <math>m_1(X_i)</math> are derived from a regression model <math>R(X,Z)</math> for <math>Y</math> given <math>X,Z</math>. <math>m_0(X_i)= R(X_i,0)</math> and <math>m_1(X_i)=R(X_i,1)</math>.
