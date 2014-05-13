@@ -24,6 +24,14 @@ BIDMach is a very fast tool for machine learning, from small problems to terabyt
 
 [[Rolling Your Own Models]]
 
+<!-- 
+[[Butterfly Mixing]]
+
+[[Sparse Allreduce]]
+
+[[Interactive Machine Learning]]
+-->
+
 
 
 
