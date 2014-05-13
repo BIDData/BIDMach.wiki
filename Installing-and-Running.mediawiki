@@ -40,7 +40,14 @@ BIDMach has several components with their own very different prerequisites. Ther
 to build the jar. The jar itself will be placed in <code><BIDMach>/target/scala-2.10/bidmach-<version></code>. If you want to use the command line shortcute <code>bidmach</code> to start BIDMach, you should copy the jar from <code><BIDMach>/target/scala-2.10</code> to <code><BIDMach>/BIDMach.jar</code>. 
 
 ===Using Eclipse===
-Eclipse has good scala integration and you can download a bundle with Eclipse and the scala plugin preinstalled from <a href="http://scala-ide.org/">here</a>
+Eclipse has good scala integration and you can download a bundle with Eclipse and the scala plugin preinstalled from <a href="http://scala-ide.org/">here</a>. You should receive .project and .classpath files when you fetch BIDMach from github, and these define the main project settings you need for eclipse. But you will also need to connect Eclipse to the native libraries. There are two ways to do this. First you can set the "VM arguments" in your run configuration something like this:
 
+<pre>
+-Xmx12G
+-Xms128M
+-Dfile.encoding=UTF-8
+-Djava.library.path=c:/code/BIDMach/lib;C:/PROGRA~1/NVIDIA~2/CUDA/v5.5/bin
+</pre>
 
+the library path entry should point to both the library subdirectory of BIDMach, and the CUDA shared  library path. 
 
