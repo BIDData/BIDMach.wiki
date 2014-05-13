@@ -51,3 +51,5 @@ Eclipse has good scala integration and you can download a bundle with Eclipse an
 
 the library path entry should point to both the library subdirectory of BIDMach, and the CUDA shared  library path. 
 
+Secondly you can add the shared library paths to the "Java Build Path" for the project. Under Project settings, select "Java Build Path", then "Source", and expand either the java or scala package. You will see an entry for "Native Library Location". Point it to either the BIDMach lib directory or the CUDA bin directory. Do the same for the other package so that both library path entries are in one of the packages. 
+
