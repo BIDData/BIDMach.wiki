@@ -56,5 +56,5 @@ Secondly you can add the shared library paths to the "Java Build Path" for the p
 ===UTF-8 Encoding===
 BIDMach uses UTF-8 encoding in order to be able to use math characters as operators. You have to set the UTF-8 encoding for editors in Eclipse, which is under windows->Preferences->General->Workspace->Text Encoding. You will need UTF-8 support in your sbt build files. It is already there in the build files that come with the BIDMach distribution. 
 
-Not all fonts include UTF-8 math characters, or print well in command-line windows. We have found Deja-Vu fonts to be very good in both respects, and we strongly recommend you use them. They're available <a href="http://dejavu-fonts.org/wiki/Main_Page">here</a>
+Not all fonts include UTF-8 math characters, or print well in command-line windows. We have found Deja-Vu fonts to be very good in both respects, and we strongly recommend you use them. They're available <a href="http://dejavu-fonts.org/wiki/Main_Page">here</a>. We use them in Eclipse, in Cygwin and Putty command windows, and in other editors (Emacs). 
 
