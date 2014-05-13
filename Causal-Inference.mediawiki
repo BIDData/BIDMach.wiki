@@ -14,6 +14,6 @@ The output is in the learner's <code>modelmats(1)</code> field. This will be an 
 ==A-IPTW==
 Regression estimates will be inaccurate if the outcome <math>Y</math> is not accurately modeled as a linear or logistic function of <math>X</math>. IPTW estimates can be quite inaccurate if the model used for <math>P(Z|X)</math> is poor. <b>Doubly-Robust estimators</b> combine regression and propensity score estimators in such a way that if either estimator is accurate, the errors from the other estimator cancel out. In other words, a doubly robust estimator is accurate if either the base regression model or the propensity score are accurate. One class of these estimators are called A-IPTW for Augmented IPTW.  
 
-<math>\frac{1}{n}\sum\limits_{i=1}^n \left( \frac{Z_i Y_i}{g_1(X_i)} - \frac{(1-Z_i)Y_i}{g_0(X_i)}\right)- \sum\limits_{i=1}^n (Z_i-g_1(X_i))\left( \frac{m_1(X_i)}{g_1(X_i)} + \frac{m_0(X_i)}{g_0(X_i)}\right)</math>
+<math>\frac{1}{n}\sum\limits_{i=1}^n \left( \frac{Z_i Y_i}{g_1(X_i)} - \frac{(1-Z_i)Y_i}{g_0(X_i)}-  (Z_i-g_1(X_i))\left( \frac{m_1(X_i)}{g_1(X_i)} + \frac{m_0(X_i)}{g_0(X_i)}\right)\right)</math>
 
 where
