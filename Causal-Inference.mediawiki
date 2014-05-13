@@ -5,9 +5,9 @@ However, a regression model often wont be exact, and a different kind of estimat
 
 For a regression-based estimate, we can treat the propensity score as a sampling bias. By dividing by it, we create a pseudo-sample in which units have equal (and random) probability of assignment to <math>Z=0</math> or <math>Z=1</math>. Then the IPTW estimator for the causal effect is defined as:
 
-<center>
+<p align="center">
 <math>E(Y|Z=1)-E(Y|Z=0) = \frac{1}{n}\sum\limits_{i=1}^n \left( \frac{Z_i Y_i}{g_1(X_i)} - \frac{(1-Z_i)Y_i}{g_0(X_i)}\right)</math>
-</center>
+</p>
 
 There is a simple estimator for IPTW effects in the causal package. It concurrently computes <math>P(Z|X)</math> using logistic regression and the estimator above. It expects a <code>targets</code> option which encodes both the treatment(s) <math>Z</math> and the effects <math>Y</math>. It can analyze k effects at once, and <code>targets</code> should be a 2k x nfeats matrix. The first k rows encode the k treatments, and the next k rows encode the corresponding effects. The treatment and effects should therefore be among the input features, and the <math>j^{th}</math> row of <code>targets</code> will normally be zeros with a single 1 in the position of the feature that encodes the <math>j^{th}</math> treatment. The <math>(j+k)^{th}</math> row should have a single 1 in the position that encodes the feature for the <math>j^{th}</math> effect. 
 
