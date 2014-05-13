@@ -1,4 +1,4 @@
-===Prerequisites===
+==Prerequisites==
 
 The executable bundles for BIDMach are available from the main project Blog site
 [http://bid2.berkeley.edu/bid-data-project/download/ here]. The only prerequisites for the full bundles are a Java 7 runtime. The "thin" bundles also require an installation of Scala and of the CUDA SDK.
@@ -9,7 +9,7 @@ To benefit from the native libraries you need a compatible CPU/OS and GPU. CPU n
 
 To install, unzip the bundle (on windows) or unpack on Linux (use tar xvzf &lt;from_file&gt;). The main directory contains an executable called "bidmach", which can be run from either a native shell on linux, or a cygwin shell on windows. If you dont have cygwin installed, you can still call ".\bidmach" from a windows command shell and it will invoke a windows command script: bidmach.cmd.
 
-===Using (or Disabling) Multiple GPUs===
+==Using (or Disabling) Multiple GPUs==
 BIDMach is designed to use coarse parallelism over multiple GPUs when they are available. The various flavors of the "learnPar" method in the BIDMach.Learner class take care of the book-keeping. You can also control which GPU is used by default to run non-parallel routines with 
 <pre>
 setGPU(i)
@@ -22,7 +22,7 @@ export CUDA_VISIBLE_DEVICES=1,2
 </pre>
 which specifies that CUDA should only use GPU numbers 1 and 2 (not zero). Do this before you start BIDMach. You will have to determine which GPU is which. If you have an up-to-date NVIDIA driver installed, you can query the devices with the &lt;NVIDIA_DRIVER_DIR&gt;\NVSMI\nvidia-smi command (Windows) or nvida-smi (should be in /usr/bin in Linux). 
 
-===Running Remotely in Windows===
+==Running Remotely in Windows==
 
 CUDA works seamlessly from remote machines in Linux. Using CUDA remotely with Windows can be more challenging. High-end GPUs (Tesla series) run in "TCC" mode in windows, which means that they are running outside the graphics system. Other GPUs can only run in "WDM" mode, which means that are using graphics
 drivers and are part of the graphics system. Remote desktop disables access to the graphics system on a remote machine, which means that you cannot use CUDA with a commodity GPU on a machine you are using with Remote Desktop. This is not a problem with Tesla devices. You <b>can</b> use another remote desktop technology to access a commodity GPU, and specifically most flavors of VNC (Virtual Network Computing). We use RealVNC for our own work on remote machines.
