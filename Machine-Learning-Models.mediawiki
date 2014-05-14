@@ -39,6 +39,16 @@ nn.train
 nn.modelmat: the feature-weight matrix
 </pre>
 
+If you have some data to predict, you can construct a predictor for it like this:
+
+<pre>
+val (nn, nopts) = GLM.predictor(model, atest, ctest, i)
+</pre>
+
+Here <b>model</b> is the model produced in the train step, <b>atest</b> is the test data and again <b>i</b> is the choice of GLM model. <b>ctest</b> is a matrix that holds the predictions. You can compute predictions with 
+<pre>
+nn.predict
+</pre>
 
 ====Linear Regression====
 ====Logistic Regression====
