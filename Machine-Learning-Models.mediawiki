@@ -11,6 +11,7 @@ import BIDMach.models._
 
 ==Supervised Learning==
 ===Generalized Linear Model===
+The Generalized Linear Model (GLM) is a flexible generalization of ordinary linear regression model. Linear regression, logistic regression and SVM are implemented under GLM with different link functions and likelihood functions. You should be able to deploy your own GLM models with your own link object that extends <code>BIDMach.models.GLM.GLMLink</code>.
 ====Linear Regression====
 ====Logistic Regression====
 ====Support Vector Machine (SVM)====
