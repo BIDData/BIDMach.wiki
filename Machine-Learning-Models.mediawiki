@@ -19,25 +19,32 @@ import BIDMach.models._
 
 ==Unsupervised Learning==
 ===Latent Dirichlet Allocation (LDA)===
-We currently have two implementations of LDA: <code> BIDMach.models.LDA </code> uses Variational Bayes method for model inference and parameter estimation, and <code> BIDMach.models.LDAgibbs </code> uses Gibbs sampling. The following code creates a learner and the associated option class for learning an LDA model with input data a and dimension k.
+We currently have two implementations of LDA: <code> BIDMach.models.LDA </code> uses Variational Bayes method for model inference and parameter estimation, and <code> BIDMach.models.LDAgibbs </code> uses Gibbs sampling. The usage of the two models are the same with a few exceptions in setting the model options. The following code creates a learner and the associated options for LDA. 
 <pre>
 val (nn, opts) = LDA.learner(a, k)
 or 
 val (nn, opts) = LDAgibbs.learner(a, k)
 </pre>
-Here is a list of key parameters for the model:
+The required input a is m-by-n sparse matrix (word-doc-counts). m is the dimension of features and n is the dimension of examples. For topic model, m is number of word and n is number of document. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a>. Input k is the dimension of the model. It is optional.
+Here are the key parameters for both <code>LDA</code> and <code>LDAgibbs</code>. Default values are noted in parenthesis.
 <pre>
 dim(256): Model dimension
 uiter(5): Number of iterations on one block of data
 alpha(0.001f): Dirichlet document-topic prior
-beta(0.0001f): Dirichlet word-topic prior
-exppsi(true): Apply exp(psi(X)) if true, otherwise just use X
-LDAeps(1e-9): A safety floor constant
 
 * Other key parameters inherited from the learner, datasource and updater:
 blockSize: the number of samples processed in a block
-power(0.3f): the exponent of the moving average model' = a dmodel + (1-a)*model, a = 1/nblocks^power
+power(0.3f): the exponent of the moving average of online learning
 npasses(10): number of complete passes over the dataset
+</pre>
+
+Specialized parameters for <code>LDA</code>
+<pre>
+exppsi(true): Apply exp(psi(X)) if true, otherwise just use X
+
+Specialized parameters for <code>LDAgibbs</code>
+<pre>
+beta(0.0001f): Dirichlet word-topic prior
 </pre>
 
 ===Alternating Least Square (ALS)===
