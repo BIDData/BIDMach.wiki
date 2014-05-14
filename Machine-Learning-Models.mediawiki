@@ -12,6 +12,30 @@ import BIDMach.models._
 ==Supervised Learning==
 ===Generalized Linear Model===
 The Generalized Linear Model (GLM) is a flexible generalization of ordinary linear regression model. Linear regression, logistic regression and SVM are implemented under GLM with different link functions and likelihood functions. You should be able to deploy your own GLM models with your own link object that extends <code>BIDMach.models.GLM.GLMLink</code>.
+The following code creates a learner and the associated options for GLM. 
+<pre>
+val (nn, opts) = LDA.learner(a, c, i)
+</pre>
+Input a is a m-by-n data matrix. It can be either dense or sparse. m is the dimension of features and n is the dimension of examples. b is a k-by-n matrix. k is the number of categories. b(i,j)=1 indicates that example j belongs to category i. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a>. 
+The learner builds multiple binary predictors for each category, that is, an OAA or One-Against-All multiclass classifier. The choice of GLM model is set by the third argument i. Currently:
+<pre>
+0 = linear regression
+1 = logistic regression
+2 = logistic regression predictor with likelihood (not log likelihood) loss
+3 = Support Vector Machine
+
+</pre> 
+To run the model,
+<pre>
+nn.run
+</pre>
+
+<code>GLM</code> produces the weight vectors for each of the k categories. To get the results of the model,
+<pre>
+nn.modelmat: the feature-weight matrix
+</pre>
+
+
 ====Linear Regression====
 ====Logistic Regression====
 ====Support Vector Machine (SVM)====
@@ -26,7 +50,7 @@ val (nn, opts) = LDA.learner(a, k)
 or 
 val (nn, opts) = LDAgibbs.learner(a, k)
 </pre>
-The required input a is m-by-n sparse matrix (word-doc-counts). m is the dimension of features and n is the dimension of examples. For topic model, m is number of word and n is number of document. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a>. Input k is optional and is the dimension of the model. 
+The required input a is m-by-n sparse matrix (word-doc-counts). m is the dimension of features and n is the dimension of examples. For topic model, m is number of word and n is number of document. Input k is optional and is the dimension of the model. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a>. 
 
 To run the model,
 <pre>
