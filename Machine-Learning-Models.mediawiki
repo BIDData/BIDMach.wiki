@@ -17,19 +17,24 @@ The following code creates a learner and the associated options for GLM.
 val (nn, opts) = LDA.learner(a, c, i)
 </pre>
 Input <b>a</b> is a m-by-n data matrix. It can be either dense or sparse. m is the dimension of features and n is the dimension of examples. <b>c</b> is a k-by-n matrix. k is the number of categories. <b>c</b>(i,j)=1 indicates that example j belongs to category i. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a>. 
-The learner builds multiple binary predictors for each category, that is, an OAA or One-Against-All multiclass classifier. The choice of GLM model is set by the third argument <b>i</b>. Currently:
+The choice of GLM model is set by the third argument <b>i</b>. Currently:
 <pre>
 0 = linear regression
 1 = logistic regression
 2 = logistic regression predictor with likelihood (not log likelihood) loss
 3 = Support Vector Machine
 </pre> 
-To run the model,
+The learner builds multiple binary predictors for each category, that is, an OAA or One-Against-All multiclass classifier. To see all the parameters of the learner:
 <pre>
-nn.run
+opts.what
 </pre>
 
-<code>GLM</code> produces the weight vectors for each of the k categories. To get the results of the model,
+To train the model:
+<pre>
+nn.train
+</pre>
+
+<code>GLM</code> produces the weight vectors for each of the k categories. To get the results of the model:
 <pre>
 nn.modelmat: the feature-weight matrix
 </pre>
@@ -51,12 +56,17 @@ val (nn, opts) = LDAgibbs.learner(a, k)
 </pre>
 The required input <b>a</b> is m-by-n sparse matrix (word-doc-counts). m is the dimension of features and n is the dimension of examples. For topic model, m is number of word and n is number of document. Input <b>k</b> is optional and is the dimension of the model. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a>. 
 
-To train the model,
+To see all the parameters of the learner:
+<pre>
+opts.what
+</pre>
+
+To train the model:
 <pre>
 nn.train
 </pre>
 
-To get the results of the model,
+To get the results of the model:
 <pre>
 nn.modelmat: the word-topic matrix
 nn.datamat: the factorized document matrix
