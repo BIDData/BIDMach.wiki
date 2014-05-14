@@ -34,7 +34,7 @@ To train the model:
 nn.train
 </pre>
 
-<code>GLM</code> produces the weight vectors for each of the k categories. To get the results of the model:
+<code>GLM</code> produces the weight vectors for each of the k categories. To get the results of the learner:
 <pre>
 nn.modelmat: the feature-weight matrix
 </pre>
@@ -66,7 +66,7 @@ To train the model:
 nn.train
 </pre>
 
-To get the results of the model:
+To get the results of the learner:
 <pre>
 nn.modelmat: the word-topic matrix
 nn.datamat: the factorized document matrix
