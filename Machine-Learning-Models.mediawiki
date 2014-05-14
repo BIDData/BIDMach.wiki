@@ -41,10 +41,12 @@ npasses(10): number of complete passes over the dataset
 Specialized parameters for <code>LDA</code>
 <pre>
 exppsi(true): Apply exp(psi(X)) if true, otherwise just use X
+</pre>
 
 Specialized parameters for <code>LDAgibbs</code>
 <pre>
 beta(0.0001f): Dirichlet word-topic prior
+m(100): number of samples (per word) taken for each pass through the data
 </pre>
 
 ===Alternating Least Square (ALS)===
