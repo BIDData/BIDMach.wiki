@@ -25,8 +25,20 @@ val (nn, opts) = LDA.learner(a, k)
 or 
 val (nn, opts) = LDAgibbs.learner(a, k)
 </pre>
-The required input a is m-by-n sparse matrix (word-doc-counts). m is the dimension of features and n is the dimension of examples. For topic model, m is number of word and n is number of document. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a>. Input k is the dimension of the model. It is optional.
-Here are the key parameters for both <code>LDA</code> and <code>LDAgibbs</code>. Default values are noted in parenthesis.
+The required input a is m-by-n sparse matrix (word-doc-counts). m is the dimension of features and n is the dimension of examples. For topic model, m is number of word and n is number of document. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a>. Input k is optional and is the dimension of the model. 
+
+To run the model,
+<pre>
+nn.run
+</pre>
+
+To get the results of the model,
+<pre>
+nn.modelmat: the word-topic matrix
+nn.datamat: the factorized document matrix
+</pre>
+
+Here are the key parameters for <code>LDA</code> and <code>LDAgibbs</code>. Default values are noted in parenthesis.
 <pre>
 dim(256): Model dimension
 uiter(5): Number of iterations on one block of data
