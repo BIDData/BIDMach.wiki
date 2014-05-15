@@ -38,9 +38,7 @@ nn.train
 <pre>
 nn.modelmat: the feature-weight matrix
 </pre>
-
-If you have some data to predict, you can construct a predictor for it like this:
-
+To save the model on disk, please see <a href="#Saving_your_results">Saving your results</a>. If you have some data to predict, you can construct a predictor for it like this:
 <pre>
 val (nn, nopts) = GLM.predictor(model, atest, ctest, i)
 </pre>
@@ -130,7 +128,7 @@ val (nn, opts) = KMeans.learner(a, k)
 </pre>
 Where k is the number of clusters. And if your have <b>N</b> data points in <b>D</b> dimension, then the data matrix <b>a</b> should be a <b>D</b>*<b>N</b> matrix.
 
-==Useful tips in real applications==
+==Useful Tips==
 While we try to provide as much as we can, still there will be something missing in our toolkit that you need to write it by yourselves using Scala. Here we will summarize some frequently use patterns to interact with Scala Arrays.
 
 More detailed usage of the matrix operations can always be found at <a href="https://github.com/BIDData/BIDMat/wiki">BIDMat wiki</a>. 
