@@ -158,7 +158,7 @@ scala> a.data
 res149: Array[Float] = Array(1.0, 3.0, 2.0, 4.0)
 </pre>
 
-Therefore you can use normal scala IO library to save your results into text file:
+Or you can use normal Scala/Java IO library to save your results into text file:
 <pre>
 import java.io._
 val out=new BufferedWriter(new FileWriter(filename))
