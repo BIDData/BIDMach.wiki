@@ -147,11 +147,12 @@ After that, you can use saveMat("filename",newMat) to save your results in a HDF
 Or you can access the arbitrary value as newMat(i,j). (Don't do this for GMat, that would be very slow!) Or can use newMat.data to get the whole matrix data as an Array of Float.
 
 <pre>
-val a=FMat(2,2)
+scala> val a=FMat(2,2)
 a: BIDMat.FMat = 
    0   0
    0   0
-a.data
+
+scala> a.data
 res145: Array[Float] = Array(0.0, 0.0, 0.0, 0.0)
 </pre>
 
