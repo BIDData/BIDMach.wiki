@@ -122,7 +122,7 @@ val (nn, opts) = NMF.learner(a, k)
 The results are also in the same format as in <code>LDA</code>.
 ===K-Mean===
 The usage of KMeans is the similar as <a href="#Latent_Dirichlet_Allocation_LDA">LDA</a>.
-For example, you can create a NMF learner with
+For example, you can create a KMeans learner with
 <pre>
 val (nn, opts) = KMeans.learner(a, k)
 </pre>
