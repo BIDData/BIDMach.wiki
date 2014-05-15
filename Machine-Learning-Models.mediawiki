@@ -127,3 +127,21 @@ For example, you can create a KMeans learner with
 val (nn, opts) = KMeans.learner(a, k)
 </pre>
 Where k is the number of clusters. And if your have <b>N</b> data points in <b>D</b> dimension, then the data matrix <b>a</b> should be a <b>D</b>*<b>N</b> matrix.
+
+==Useful tips in real applications==
+While detail usage of the matrix operations can always be found at <a href="https://github.com/BIDData/BIDMat/wiki">BIDMat wiki</a>. Here we will summarize some frequently use patterns.
+===Saving your results===
+Typically the result will be stored in some GMat (useGPU=true) or FMat (useGPU=false), but appears in a Mat type. Thus before saving them, it would be best to cast them into FMat by using scala <a href="http://kerflyn.wordpress.com/2011/02/14/playing-with-scalas-pattern-matching/">pattern matching</a>:
+<pre>
+val newMat=mat match {
+   case m:FMat=>m
+   case m:GMat=>{
+      val a=FMat(m.nrows,m.ncols)
+      m.copyTo(a)
+  }
+}
+</pre>
+
+After that, you can use saveMat("filename",newMat) to save your results in a HDF5 format mat file. (See <a href="https://github.com/BIDData/BIDMat/wiki/Loading-and-saving-matrices">here</a> for more details)
+
+===Creating some Mat===
