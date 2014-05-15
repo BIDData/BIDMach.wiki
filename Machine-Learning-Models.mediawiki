@@ -51,11 +51,11 @@ nn.predict
 </pre>
 
 ====Linear Regression====
-Please refer to the usage of <a href="https://github.com/BIDData/BIDMach/wiki/Machine-Learning-Models#Generalized_Linear_Model">GLM<a>, setting the third argument <b>k</b>=0.
+Please refer to the usage of <a href="https://github.com/BIDData/BIDMach/wiki/Machine-Learning-Models#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=0.
 ====Logistic Regression====
-Please refer to the usage of <a href="https://github.com/BIDData/BIDMach/wiki/Machine-Learning-Models#Generalized_Linear_Model">GLM<a>, setting the third argument <b>k</b>=1.
+Please refer to the usage of <a href="https://github.com/BIDData/BIDMach/wiki/Machine-Learning-Models#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=1.
 ====Support Vector Machine (SVM)====
-Please refer to the usage of <a href="https://github.com/BIDData/BIDMach/wiki/Machine-Learning-Models#Generalized_Linear_Model">GLM<a>, setting the third argument <b>k</b>=3.
+Please refer to the usage of <a href="https://github.com/BIDData/BIDMach/wiki/Machine-Learning-Models#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=3.
 ===Factorization Machine===
 ===Random Forest===
 
