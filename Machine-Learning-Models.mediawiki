@@ -129,7 +129,7 @@ val (nn, opts) = KMeans.learner(a, k)
 Where k is the number of clusters. And if your have <b>N</b> data points in <b>D</b> dimension, then the data matrix <b>a</b> should be a <b>D</b>*<b>N</b> matrix.
 
 ==Useful tips in real applications==
-While detail usage of the matrix operations can always be found at <a href="https://github.com/BIDData/BIDMat/wiki">BIDMat wiki</a>. Here we will summarize some frequently use patterns.
+While detailed usage of the matrix operations can always be found at <a href="https://github.com/BIDData/BIDMat/wiki">BIDMat wiki</a>. Here we will summarize some frequently use patterns.
 ===Saving your results===
 Typically the result will be stored in some GMat (useGPU=true) or FMat (useGPU=false), but appears in a Mat type. Thus before saving them, it would be best to cast them into FMat by using scala <a href="http://kerflyn.wordpress.com/2011/02/14/playing-with-scalas-pattern-matching/">pattern matching</a>:
 <pre>
@@ -142,6 +142,31 @@ val newMat=mat match {
 }
 </pre>
 
-After that, you can use saveMat("filename",newMat) to save your results in a HDF5 format mat file. (See <a href="https://github.com/BIDData/BIDMat/wiki/Loading-and-saving-matrices">here</a> for more details)
+After that, you can use saveMat("filename",newMat) to save your results in a HDF5 format mat file. (See <a href="https://github.com/BIDData/BIDMat/wiki/Loading-and-saving-matrices">here</a> for more details).
+
+Or you can access the arbitrary value as newMat(i,j). (Don't do this for GMat, that would be very slow!) Or can use newMat.data to get the whole matrix data as an Array of Float.
 
 ===Creating some Mat===
+Creating some FMat:
+<pre>
+val a=FMat(n,m)   //Filled with zeros
+val a=FMat.ones(n,m)  //Filled with ones
+
+val d=new Array[Float](n*m)
+val a=FMat(n,m,d)      //Create FMat from existing Scala array
+</pre>
+
+Creating some GMat:
+<pre>
+val a=GMat(n,m)     //Filled with zeros
+val a=GMat.ones(n,m)  //Filled with ones
+
+val a=FMat(n,m)
+val gmat=GMat(a)   //Creating GMat from FMat
+</pre>
+
+Creating some IMat:
+<pre>
+val a=izeros(n,m) 
+val a=iones(n,m)
+</pre>
