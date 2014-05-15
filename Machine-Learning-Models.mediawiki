@@ -51,7 +51,7 @@ nn.predict
 </pre>
 
 ====Linear Regression====
-Please refer to the usage of <a href="#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=0.
+Please refer to the usage of <a href="https://github.com/BIDData/BIDMach/wiki/Machine-Learning-Models#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=0.
 ====Logistic Regression====
 Please refer to the usage of <a href="https://github.com/BIDData/BIDMach/wiki/Machine-Learning-Models#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=1.
 ====Support Vector Machine (SVM)====
@@ -109,5 +109,15 @@ m(100): number of samples (per word) taken for each pass through the data
 </pre>
 
 ===Alternating Least Square (ALS)===
+The usage of ALS model is the same as <a href="https://github.com/BIDData/BIDMach/wiki/Machine-Learning-Models##Latent_Dirichlet_Allocation_LDA">LDA</a>, except that you need to replace model name <code>LDA</code> with <code>ALS</code>. For example, you can create a learner with
+<pre>
+val (nn, opts) = ALS.learner(a, k)
+</pre>
+The results are also in the same format as in <code>LDA</code>.
 ===Non-negative Matrix Factorization (NMF)===
+The usage of NMF model is the same as <a href="https://github.com/BIDData/BIDMach/wiki/Machine-Learning-Models##Latent_Dirichlet_Allocation_LDA">LDA</a>, except that you need to replace model name <code>LDA</code> with <code>NMF</code>. For example, you can create a learner with
+<pre>
+val (nn, opts) = NFM.learner(a, k)
+</pre>
+The results are also in the same format as in <code>LDA</code>.
 ===K-Mean===
