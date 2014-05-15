@@ -45,7 +45,7 @@ If you have some data to predict, you can construct a predictor for it like this
 val (nn, nopts) = GLM.predictor(model, atest, ctest, i)
 </pre>
 
-Here <b>model</b> is the model produced in the train step, <b>atest</b> is the test data and again <b>i</b> is the choice of GLM model. <b>ctest</b> is a matrix that holds the predictions. You can compute predictions with 
+Here <b>model</b> is the model produced in the train step, <b>atest</b> is the test data and again <b>i</b> is the choice of GLM model. <b>ctest</b> is a matrix that holds the predictions.(You can go to <a href="Creating some Mat">here</a> to see how to create some matrix) You can compute predictions with 
 <pre>
 nn.predict
 </pre>
@@ -67,7 +67,7 @@ val (nn, opts) = LDA.learner(a, k)
 or 
 val (nn, opts) = LDAgibbs.learner(a, k)
 </pre>
-The required input <b>a</b> is m-by-n sparse matrix (word-doc-counts). m is the dimension of features and n is the dimension of examples. For topic model, m is number of word and n is number of document. Input <b>k</b> is optional and is the dimension of the model. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a>. 
+The required input <b>a</b> is m-by-n sparse matrix (word-doc-counts). m is the dimension of features and n is the dimension of examples. For topic model, m is number of word and n is number of document. Input <b>k</b> is optional and is the dimension of the model. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a>or <a href=#Creating some Mat>Creating some Mat</a>. 
 
 To see all the parameters of the learner:
 <pre>
