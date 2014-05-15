@@ -51,7 +51,7 @@ nn.predict
 </pre>
 
 ====Linear Regression====
-Please refer to the usage of <a href="#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=0.
+Please refer to the usage of <a href="https://github.com/BIDData/BIDMach/wiki/Machine-Learning-Models#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=0.
 ====Logistic Regression====
 Please refer to the usage of <a href="https://github.com/BIDData/BIDMach/wiki/Machine-Learning-Models#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=1.
 ====Support Vector Machine (SVM)====
