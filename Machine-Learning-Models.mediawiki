@@ -144,16 +144,16 @@ val newMat=mat match {
 
 After that, you can use saveMat("filename",newMat) to save your results in a HDF5 format mat file. (See <a href="https://github.com/BIDData/BIDMat/wiki/Loading-and-saving-matrices">here</a> for more details).
 
-Or you can access the arbitrary value as newMat(i,j). (Don't do this for GMat, that would be very slow!) Or can use newMat.data to get the whole matrix data as an Array of Float.
+Or you can access the arbitrary value as newMat(i,j). (Don't do this for GMat, that would be very slow!) Or can use newMat.data to get the whole matrix data as an Array of Float (in column first order).
 
 <pre>
-scala> val a=FMat(2,2)
+scala> val a=1\2 on 3\4f
 a: BIDMat.FMat = 
-   0   0
-   0   0
+   1   2
+   3   4
 
 scala> a.data
-res145: Array[Float] = Array(0.0, 0.0, 0.0, 0.0)
+res149: Array[Float] = Array(1.0, 3.0, 2.0, 4.0)
 </pre>
 
 ===Creating some Mat===
