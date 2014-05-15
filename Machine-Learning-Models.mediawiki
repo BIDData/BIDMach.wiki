@@ -85,7 +85,7 @@ nn.modelmat(0): the word-topic matrix
 nn.datamat(1): the factorized document matrix
 </pre>
 
-You can go to <a href="#Saving_your_results"> to see how to save your results.
+You can go to <a href="#Saving_your_results">Saving your results</a> to see how to save your results.
 
 Here are the key parameters for <code>LDA</code> and <code>LDAgibbs</code>. Default values are noted in parenthesis.
 <pre>
@@ -156,6 +156,18 @@ a: BIDMat.FMat =
 
 scala> a.data
 res149: Array[Float] = Array(1.0, 3.0, 2.0, 4.0)
+</pre>
+
+Therefore you can use normal scala IO library to save your results into text file:
+<pre>
+import java.io._
+val out=new BufferedWriter(new FileWriter(filename))
+for (i<-0 to newMat.nrows-1){
+  for(j<-0 to newMat.ncols-1)
+     out.write(newMat(i,j).toString+" ")
+  out.newLine
+}   
+out.close()
 </pre>
 
 ===Creating some Mat===
