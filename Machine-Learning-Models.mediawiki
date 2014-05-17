@@ -194,7 +194,7 @@ val a=GMat(n,m)     //Filled with zeros
 val a=GMat.ones(n,m)  //Filled with ones
 
 val d=FMat(n,m)
-val a=GMat(a)   //Creating GMat from FMat
+val a=GMat(d)   //Creating GMat from FMat
 </pre>
 
 Creating some IMat:
@@ -208,6 +208,6 @@ Creating some SMat:
 val ir:Array[Int]=something of length N
 val jc:Array[Int]=something of length N
 val d:Array[Float]=something of length N
-val m=sparse(icol(ir.toList),icol(jc.toList),col(d))   //Creating SMat from ir:IMat, jc:IMat, d:FMat
+val m=sparse(icol(ir.toList),icol(jc.toList),col(d))   //Creating SMat from ir_:IMat, jc_:IMat, d_:FMat
 val m=sparse(IMat(N,1,ir),IMat(N,1,jc),FMat(N,1,d))
 </pre>
