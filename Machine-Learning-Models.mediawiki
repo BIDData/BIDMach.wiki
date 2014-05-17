@@ -129,7 +129,7 @@ val (nn, opts) = KMeans.learner(a, k)
 Where k is the number of clusters. And if your have <b>n</b> data points in <b>d</b> dimension, then the data matrix <b>a</b> should be a <b>d</b>*<b>n</b> matrix.
 
 ==Useful Tips==
-While we try to provide as much as we can, still there will be something missing in our toolkit that you need to write it by yourselves using Scala. Here we will summarize some frequently use patterns to interact with Scala Arrays.
+While we try to provide as much as we can, still there will be something missing in our toolkit that you need to write it by yourselves using Scala. Here we will summarize some frequently use patterns to interact with Scala Arrays, I/O.
 
 More detailed usage of the matrix operations can always be found at <a href="https://github.com/BIDData/BIDMat/wiki">BIDMat wiki</a>. 
 
@@ -150,13 +150,13 @@ After that, you can use saveMat("filename",newMat) to save your results in a HDF
 Or you can access the arbitrary value as newMat(i,j). (Don't do this for GMat, that would be very slow!) Or can use newMat.data to get the whole matrix data as an Array of Float (in column first order).
 
 <pre>
-scala> val a=1\2 on 3\4f
+scala> val a=1\3 on 2\4f
 a: BIDMat.FMat = 
-   1   2
-   3   4
+   1   3
+   2   4
 
 scala> a.data
-res149: Array[Float] = Array(1.0, 3.0, 2.0, 4.0)
+res149: Array[Float] = Array(1.0, 2.0, 3.0, 4.0)
 </pre>
 
 Or you can use normal Scala/Java IO library to save your results into text file:
