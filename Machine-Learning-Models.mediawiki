@@ -65,7 +65,7 @@ val (nn, opts) = LDA.learner(a, k)
 or 
 val (nn, opts) = LDAgibbs.learner(a, k)
 </pre>
-The required input <b>a</b> is m-by-n sparse matrix (word-doc-counts). m is the dimension of features and n is the dimension of examples. For topic model, m is number of word and n is number of document. Input <b>k</b> is optional and is the dimension of the model. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a> or <a href=#Creating_some_Mat>Creating some Mat</a>. 
+The required input <b>a</b> is m-by-n sparse matrix (word-doc-counts). m is the dimension of features and n is the dimension of examples. For topic model, m is number of word and n is number of document. Input <b>k</b> is optional and is the dimension of the model. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a> (Directly create sparse matrix from a structured file) or <a href=#Creating_some_Mat>Creating some Mat</a> (manually create it from Scala arrays). 
 
 To see all the parameters of the learner:
 <pre>
