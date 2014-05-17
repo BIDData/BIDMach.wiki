@@ -79,9 +79,10 @@ nn.train
 
 To get the results of the learner:
 <pre>
-nn.modelmat(0): the word-topic matrix
-nn.datamat(1): the factorized document matrix
+nn.modelmats(0): the topic-word matrix, one topic per row.
+nn.datamats(1): the factorized topic-document matrix, one document per column.
 </pre>
+Hint: Make sure that opts.putBack is set to 1 if you want to store the topic-document matrix in nn.datamats(1). Since for large scale dataset, this is not always the default option.
 
 You can go to <a href="#Saving_your_results">Saving your results</a> to see how to save your results.
 
