@@ -72,11 +72,11 @@ and in addition, the GLM model has an option:
 var links:IMat = null
 </pre>
 
-which specifies the link (0 for linear, 1 for logistic etc) number for each target. 
+which specifies the link (0 for linear, 1 for logistic etc) number for each target. The link argument must be set. The others are optional. They are not needed if the input is two datasources (as in <code>GLM.learner(dat,cats,1)</code> since the targets are given explicitly. 
  
 A GLM learner will also typically inherit options from a Learner object (e.g. number of passes over the dataset, regularizers (L1 and possibly L2), and options such as learning rate from an updater such as ADAGRAD. Those options are described in detail in those sections of the Docs. Regularization weights, learning rate, number of passes over the data are all settable in the <code>opts</code> object. 
 
-Back to the Regression-specific fields, <code>targets</code> is used to define targets for datasets from which they have not been extracted as separate datasource. For instance, from a set of log files for social media data, you might define targets such as emoticons (:-) which exist as features in the dataset. <code>targets</code> is a <code>k x n</code> matrix where k is the number of targets, and n is the number of features. <code>targets</code> will a a zero-one-valued matrix with ones in position <code>(i,j)</code> where <code>j</code> is a feature which defines target <code>i</code>.
+Back to the Regression-specific fields, <code>targets</code> is used to define targets for datasets from which they have not been extracted as separate datasources. For instance, from a set of log files for social media data, you might define targets such as emoticons (:-) which exist as features in the dataset. <code>targets</code> is a <code>k x n</code> matrix where k is the number of targets, and n is the number of features. <code>targets</code> will a a zero-one-valued matrix with ones in position <code>(i,j)</code> where <code>j</code> is a feature which defines target <code>i</code>.
 
 <code>targmap</code> supports multimodel inference over the same set of targets. It will typically be a stack of identity matrices replicated <code>p</code> times, where the learner trains <code>p</code> models per target with different parameters. See the BIDMach/Experiments.scala examples of its usage. For simple cases, you can leave it null. 
 
@@ -134,7 +134,7 @@ val (nn, opts) = LDA.learner(a, k)
 or 
 val (nn, opts) = LDAgibbs.learner(a, k)
 </pre>
-The required input <b>a</b> is m-by-n sparse matrix (word-doc-counts). m is the dimension of features and n is the dimension of examples. For topic model, m is number of word and n is number of document. Input <b>k</b> is optional and is the dimension of the model. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a> (Directly create sparse matrix from a structured file) or <a href=#Creating_some_Mat>Creating some Mat</a> (manually create it from Scala arrays). 
+The required input <b>a</b> is m-by-n sparse matrix (word-doc-counts). m is the dimension of features and n is the dimension of examples. For topic model, m is number of word and n is number of document. Input <b>k</b> is optional and is the dimension of the model. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a> (Directly create sparse matrix from a structured file) or <a href=#Creating_some_Mat>Creating some Matrices</a> (manually create it from Scala arrays). 
 
 To see all the parameters of the learner:
 <pre>
