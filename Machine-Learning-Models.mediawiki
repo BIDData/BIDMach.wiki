@@ -88,7 +88,7 @@ You can see a full list of a GLM learner options with the <code>what</code> meth
 > val (mm,opts) = GLM.learner(dat,cats,1)
 > opts.what
 Option Name       Type          Value
-===========       ====          =====
+-----------       ----          -----
 addConstFeat      boolean       false
 batchSize         int           10000
 dim               int           256
