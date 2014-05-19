@@ -1,8 +1,8 @@
-We support two main classes of models for machine learning: regression models (<code> BIDMach.models.Regression </code>) for supervised learning and factor models (<code> BIDMach.models.FactorModel </code>) for unsupervised learning. We also implemented random forest and k-mean under separate classes.
+BIDMach supports supervised and unsupervised models. It includes a general regression class with linear, logistic and SVM subclasses, and a factor model class with LDA, NMF and SFA (often implemented with ALS or Alternating Least Squares). There are also random forest and k-means. We have started a group of causal estimators in a separate package. Most models can be combined with (e.g. L1 and L2 regularization) mixins. There are typically several options for updaters, although several models use multiplicative updates and require matching updaters. 
 
 Regression model includes Generalized Linear Model (GLM) and Factorization Machine. Linear Regression, Logistic Regression and Support Vector Machines are implemented under GLM with different link functions and loss gradients. Factorization Machine models interaction between features. 
 
-Factor models includes Latent Dirichlet Allocation (LDA), Alternating Least Square (ALS) and Non-negative Matrix Factorization (NMF). A factor model takes a sparse matrix (m-by-n) as input and decompose it into two low dimension matrices (m-by-k and k-by-n). k is usually much smaller than m and n. The models are usually used for dimension reduction. Two notable examples are topic modeling with LDA and collaborative filtering with ALS.
+Factor models includes Latent Dirichlet Allocation (LDA), Alternating Least Square (ALS) and Non-negative Matrix Factorization (NMF). A factor model takes a sparse matrix (m-by-n) as input and decompose it into two low dimension matrices (m-by-k and k-by-n). k is usually much smaller than m and n. Dimension reduction is typically used to improve prediction, but may also use the factors to capture topic or cluster structure in the dataset. 
 
 Usage of the models are described below. Import the following package before using the models:
 <pre>
@@ -11,7 +11,7 @@ import BIDMach.models._
 
 ==Supervised Learning==
 ===Generalized Linear Model===
-The Generalized Linear Model (GLM) is a flexible generalization of ordinary linear regression model. Linear regression, logistic regression and SVM are implemented under GLM with different link functions and likelihood functions. You should be able to deploy your own GLM models with your own link object that extends <code>BIDMach.models.GLM.GLMLink</code>.
+The Generalized Linear Model (GLM) is a generalization of linear regression. Linear regression, logistic regression and SVM are implemented under GLM with different link functions and likelihood functions. We will be adding other standard GLM models soon. You should be able to deploy your own GLM models with your own link object that extends <code>BIDMach.models.GLM.GLMLink</code>.
 The following code creates a learner and the associated options for GLM. 
 <pre>
 val (nn, opts) = LDA.learner(a, c, i)
