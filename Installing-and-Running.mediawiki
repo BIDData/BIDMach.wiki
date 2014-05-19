@@ -50,6 +50,8 @@ make install
 
 make install simply places a shared library in the <code>lib</code> subdirectory of your BIDMach tree. If this doesnt work, check the configure script for a missing or erroneous shell variable. 
 
+We cant provide much support for developing your own GPU code, but it is not difficult. You can see from BIDMach's own kernels it involves a CUDA __global__ main C function in a .cu file, a JNI wrapper in BIDMACH_CUMACH.cpp, and a native function declaration in Java in <code>BIDMach/src/main/java/edu/berkeley/bid/CUMACH.java</code>.
+
 ===Compiling CPU code===
 
 ===Using Eclipse===
