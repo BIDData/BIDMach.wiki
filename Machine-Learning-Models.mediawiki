@@ -147,65 +147,43 @@ After that, you can use saveAs("filename.mat",m,"model") to save your results in
 
 Or you can access the arbitrary value as newMat(i,j). (Don't do this for GMat, that would be very slow!) Or can use newMat.data to get the whole matrix data as an Array of Float (in column first order).
 
-<pre>
-scala> val a=1\3 on 2\4f
-a: BIDMat.FMat = 
-   1   3
-   2   4
-
-scala> a.data
-res149: Array[Float] = Array(1.0, 2.0, 3.0, 4.0)
-</pre>
-
-Or you can use normal Scala/Java IO library to save your results into text file:
-<pre>
-import java.io._
-val out=new BufferedWriter(new FileWriter(filename))
-for (i<-0 to newMat.nrows-1){
-  for(j<-0 to newMat.ncols-1)
-     out.write(newMat(i,j).toString+" ")
-  out.newLine
-}   
-out.close()
-</pre>
-
-===Creating some Mat===
-Creating some random matrix:
+===Creating some Matrices===
+Creating random matrices:
 <pre>
 val a=rand(n,m)    //Creating a random FMat
 val a=grand(n,m)   //Creating a random GMat
 val a=sprand(n,m,0.2)   //Creating a random SMat with 20% non-zero values
 </pre>
 
-Creating some FMat:
+Creating FMats:
 <pre>
-val a=FMat(n,m)   //Filled with zeros
-val a=FMat.ones(n,m)  //Filled with ones
+val a=zeros(n,m)   //Filled with zeros
+val a=ones(n,m)  //Filled with ones
 
 val d=new Array[Float](n*m)
-val a=FMat(n,m,d)      //Create FMat from existing Scala array
+val a=new FMat(n,m,d)      //Create FMat from existing Scala array
 </pre>
 
-Creating some GMat:
+Creating GMats:
 <pre>
-val a=GMat(n,m)     //Filled with zeros
-val a=GMat.ones(n,m)  //Filled with ones
+val a=gzeros(n,m)     //Filled with zeros
+val a=gones(n,m)      //Filled with ones
 
-val d=FMat(n,m)
+val d=zeros(n,m)
 val a=GMat(d)   //Creating GMat from FMat
 </pre>
 
-Creating some IMat:
+Creating IMats:
 <pre>
 val a=izeros(n,m) 
 val a=iones(n,m)
 </pre>
 
-Creating some SMat:
+Creating SMats:
 <pre>
-val ir:Array[Int]=something of length N
-val jc:Array[Int]=something of length N
-val d:Array[Float]=something of length N
-val m=sparse(icol(ir.toList),icol(jc.toList),col(d))   //Creating SMat from ir_:IMat, jc_:IMat, d_:FMat
-val m=sparse(IMat(N,1,ir),IMat(N,1,jc),FMat(N,1,d))
+val rows = izeros(nnz,1)
+val cols = izeros(nnz,1)
+val dat = zeros(nnz,1)
+// Set row and column indices (zero-based) and fill data matrix.
+val m=sparse(rows,cols,dat) 
 </pre>
