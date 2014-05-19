@@ -9,7 +9,7 @@ Usage of the models are described below. Import the following package before usi
 import BIDMach.models._
 </pre>
 
-==Supervised Learning==
+==Regression Models==
 ===Generalized Linear Model===
 The Generalized Linear Model (GLM) is a generalization of linear regression. Linear regression, logistic regression and SVM are implemented under GLM with different link functions and likelihood functions. We will be adding other standard GLM models soon. You should be able to deploy your own GLM models with your own link object that extends <code>BIDMach.models.GLM.GLMLink</code>.
 The following code creates a learner and the associated options for GLM. 
@@ -57,7 +57,7 @@ Please refer to the usage of <a href="#Generalized_Linear_Model">GLM</a>, settin
 ===Factorization Machine===
 ===Random Forest===
 
-==Unsupervised Learning==
+==Factor Models==
 ===Latent Dirichlet Allocation (LDA)===
 We currently have two implementations of LDA: <code> BIDMach.models.LDA </code> uses Variational Bayes method for model inference and parameter estimation, and <code> BIDMach.models.LDAgibbs </code> uses Gibbs sampling. The usage of the two models are the same with a few exceptions in setting the model options. The following code creates a learner and the associated options for LDA. 
 <pre>
