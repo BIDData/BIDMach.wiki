@@ -109,9 +109,10 @@ m(100): number of samples (per word) taken for each pass through the data
 </pre>
 
 ===SFA: Sparse Factor Analysis (similar to ALS)===
-ALS is a popular model for collaborative filtering. The usage of ALS model is the same as <a href="#Latent_Dirichlet_Allocation_LDA">LDA</a>, except that you need to replace model name <code>LDA</code> with <code>ALS</code>. For example, you can create a ALS learner with
+Sparse Factor Analysis is a popular model for collaborative filtering. It is often referred to as ALS (Alternating Least Squares) which is an algorithm rather than a model. ALS is actually a very slow way to implement SFA. We use instead a gradient method with CG solver (should be preconditioned CG soon). 
+Construction of SFA models is similar to <a href="#Latent_Dirichlet_Allocation_LDA">LDA</a>. For example, you can create a SFA learner with
 <pre>
-val (nn, opts) = ALS.learner(a, k)
+val (nn, opts) = SFA.learner(a, k)
 </pre>
 The results are also in the same format as in <code>LDA</code>.
 ===Non-negative Matrix Factorization (NMF)===
