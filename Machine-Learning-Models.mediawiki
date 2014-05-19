@@ -65,6 +65,14 @@ var targets:FMat = null
 var targmap:FMat = null
 var rmask:FMat = null
 </pre>
+
+and in addition, the GLM model has an option:
+
+<pre>
+var links:IMat = null
+</pre>
+
+which specifies the link (0 for linear, 1 for logistic etc) number for each target. 
  
 A GLM learner will also typically inherit options from a Learner object (e.g. number of passes over the dataset, regularizers (L1 and possibly L2), and options such as learning rate from an updater such as ADAGRAD. Those options are described in detail in those sections of the Docs. Regularization weights, learning rate, number of passes over the data are all settable in the <code>opts</code> object. 
 
