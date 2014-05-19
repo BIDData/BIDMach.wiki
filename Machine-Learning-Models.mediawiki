@@ -108,7 +108,7 @@ beta(0.0001f): Dirichlet word-topic prior
 m(100): number of samples (per word) taken for each pass through the data
 </pre>
 
-===Alternating Least Square (ALS)===
+===SFA: Sparse Factor Analysis (similar to ALS)===
 ALS is a popular model for collaborative filtering. The usage of ALS model is the same as <a href="#Latent_Dirichlet_Allocation_LDA">LDA</a>, except that you need to replace model name <code>LDA</code> with <code>ALS</code>. For example, you can create a ALS learner with
 <pre>
 val (nn, opts) = ALS.learner(a, k)
