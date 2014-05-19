@@ -131,24 +131,18 @@ val (nn, opts) = KMeans.learner(a, k)
 </pre>
 Where k is the number of clusters. And if your have <b>n</b> data points in <b>d</b> dimension, then the data matrix <b>a</b> should be a <b>d</b>*<b>n</b> matrix.
 
-==Useful Tips==
-While we try to provide as much as we can, still there will be something missing in our toolkit that you need to write it by yourselves using Scala. Here we will summarize some frequently use patterns to interact with Scala Arrays, I/O.
-
-More detailed usage of the matrix operations can always be found at <a href="https://github.com/BIDData/BIDMat/wiki">BIDMat wiki</a>. 
+==Tips==
 
 ===Saving your results===
-Typically the result will be stored in some GMat (useGPU=true) or FMat (useGPU=false), but appears in a Mat type. Thus before saving them, it would be best to cast them into FMat by using scala <a href="http://kerflyn.wordpress.com/2011/02/14/playing-with-scalas-pattern-matching/">pattern matching</a>:
+Result matrices are almost always stored as GMat (useGPU=true) or FMat (useGPU=false), and have general (Mat) type. Its easier to work with them as FMats (and this facilitates saving). The result of a training session is stored in the Learner's <code>modelmat</code> or <code>modelmats</code> field (for models with several components). You can extract and convert them to FMat like this:
+
 <pre>
-val newMat=mat match {
-   case m:FMat=>m
-   case m:GMat=>{
-      val a=FMat(m.nrows,m.ncols)
-      m.copyTo(a)
-  }
-}
+> val (nn,opts) = LDA.learner(a,256)
+> nn.train
+> val m = FMat(nn.modelmat)
 </pre>
 
-After that, you can use saveMat("filename",newMat) to save your results in a HDF5 format mat file. (See <a href="https://github.com/BIDData/BIDMat/wiki/Loading-and-saving-matrices">here</a> for more details).
+After that, you can use saveAs("filename.mat",m,"model") to save your results in a Matlab-compatible HDF5 format mat file, or use saveFMat("filename.fmat.lz4",m) to save in BIDMat's own format using lz4 compression. You will find the latter to be significantly faster. We strongly recommend you use a similar file naming convention (".mat" suffix for matlab-compatible files, and "name.mattype.compresstype" for BIDMat-format files. HDF5 can store multiple arrays in each file, and requires a string name for each (in this case, we named <code>m</code> as "model" in the HDF5 file). BIDMat requires matrices to each be saved in their own file. There is type meta-data in the file but it is easier to track matrix types and contents using filenames. (See <a href="https://github.com/BIDData/BIDMat/wiki/Loading-and-saving-matrices">here</a> for more details).
 
 Or you can access the arbitrary value as newMat(i,j). (Don't do this for GMat, that would be very slow!) Or can use newMat.data to get the whole matrix data as an Array of Float (in column first order).
 
