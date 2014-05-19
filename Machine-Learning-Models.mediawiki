@@ -139,6 +139,7 @@ Result matrices are almost always stored as GMat (useGPU=true) or FMat (useGPU=f
 <pre>
 > val (nn,opts) = LDA.learner(a,256)
 > nn.train
+> ...
 > val m = FMat(nn.modelmat)
 </pre>
 
