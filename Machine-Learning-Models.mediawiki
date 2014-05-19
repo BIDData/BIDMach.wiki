@@ -66,9 +66,9 @@ var targmap:FMat = null
 var rmask:FMat = null
 </pre>
  
-A GLM learner will also typically inherit options from a Learner object (e.g. number of passes over the dataset, regularizers (L1 and possibly L2), and from an updater such as ADAGRAD. Those options are described in detail in those sections of the Docs. Regularization weights, learning rate, number of passes over the data are all settable in the <code>opts</code> object. 
+A GLM learner will also typically inherit options from a Learner object (e.g. number of passes over the dataset, regularizers (L1 and possibly L2), and options such as learning rate from an updater such as ADAGRAD. Those options are described in detail in those sections of the Docs. Regularization weights, learning rate, number of passes over the data are all settable in the <code>opts</code> object. 
 
-Back to the Regression-specific fields, <code>targets</code> is used to define targets for datasets from which they have not been extracted as separate datasource. For instance, from a set of log files for social media data, you might define targets such as emoticons (:-) which exist as features in the dataset. <code>targets</code> is a <code>k x n</code> matrix where k is the number of targets, and n is the number of features. 
+Back to the Regression-specific fields, <code>targets</code> is used to define targets for datasets from which they have not been extracted as separate datasource. For instance, from a set of log files for social media data, you might define targets such as emoticons (:-) which exist as features in the dataset. <code>targets</code> is a <code>k x n</code> matrix where k is the number of targets, and n is the number of features. <code>targets</code> would a a zero-one valued matrix with ones in position <code>(i,j)</code> where <code>j</code> is a feature which defines target <code>i</code>
 
 ===Factorization Machine===
 
