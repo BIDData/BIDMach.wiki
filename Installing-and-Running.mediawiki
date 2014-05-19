@@ -40,6 +40,7 @@ BIDMach has several components with their own very different prerequisites. Ther
 to build the jar. The jar itself will be placed in <code><BIDMach>/target/scala-2.10/bidmach-<version></code>. If you want to use the command line shortcute <code>bidmach</code> to start BIDMach, you should copy the jar from <code><BIDMach>/target/scala-2.10</code> to <code><BIDMach>/BIDMach.jar</code>. 
 
 ===Compiling GPU Code===
+BIDMach includes some native GPU code in <code>/BIDMach/jni/src</code>
 
 ===Compiling CPU code===
 
