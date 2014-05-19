@@ -119,7 +119,7 @@ vexp              FMat          0.50000
 waitsteps         int           2
 </pre>
 
-we wont go over all the options here. There are many, but typically tuning a model will focus on a few: <code>lrate</code> which is the learning rate, the regularizer weights (<code>reg1weight</code> and <code>reg2weight</code>), and the updater parameters <code>texp</code> and <code>vexp</code> which are discussed in those respective sections. 
+we wont go over all the options here, and they are discussed in the sections on DataSource, Learner, Mixins and Updaters. There are many, but typically tuning a model will focus on a few: <code>lrate</code> which is the learning rate, the regularizer weights (<code>reg1weight</code> and <code>reg2weight</code>), and the updater parameters <code>texp</code> and <code>vexp</code> which are discussed in those respective sections. 
 
 Many of the parameters above have FMat type but a single value. That means all models share the same parameters. But you can tailor the parameters for each target (and use multiple models per target using <code>targmap</code>) by passing in a k-element FMat for any parameter, where k is the total number of targets. Thus you can tune parameters in parallel with a single (or few) passes over a large dataset. 
 
