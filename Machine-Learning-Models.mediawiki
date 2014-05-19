@@ -55,7 +55,6 @@ Please refer to the usage of <a href="#Generalized_Linear_Model">GLM</a>, settin
 ====Support Vector Machine (SVM)====
 Please refer to the usage of <a href="#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=3.
 ===Factorization Machine===
-===Random Forest===
 
 ==Factor Models==
 ===Latent Dirichlet Allocation (LDA)===
@@ -121,7 +120,9 @@ The usage of NMF model is the same as <a href="#Latent_Dirichlet_Allocation_LDA"
 val (nn, opts) = NMF.learner(a, k)
 </pre>
 The results are also in the same format as in <code>LDA</code>.
-===K-Mean===
+
+==Random Forest==
+==K-Means==
 The usage of KMeans is the similar as <a href="#Latent_Dirichlet_Allocation_LDA">LDA</a>.
 For example, you can create a KMeans learner with
 <pre>
