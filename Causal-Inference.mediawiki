@@ -24,7 +24,7 @@ where <math>m_0(X_i)</math> and <math>m_1(X_i)</math> are derived from a regress
 
 Creation of an A-IPTW model is the same as for an IPTW model. Both estimators are computed by the same IPTW class. IPTW estimates appear in modelmats(1), while the A-IPTW estimates are in modelmats(2). 
 
-===Data Preparation===
+==Data Preparation==
 We assume that there is a data matrix <code>dat</code> which is nfeatures x nsamples, and which holds the vectors <math>X</math> above. We further assume that the treatment and outcome are encoded as features in <code>dat</code> as well, and that there are maps <math>Z = AX</math> and <math>Y= BX</math> that select <math>Z</math> and <math>Y</math>. So <math>A</math> and <math>B</math> should be zero-one-valued matrices. <math>A_{i,j}=1</math> when feature <math>j</math> encodes <math>Z_i</math> and <math>B_{i,j}=1</math> when feature <math>j</math> encodes <math>Y_i</math>. Thus <math>A</math> and <math>B</math> should have the same size. For efficiency the are combined into a single target matrix. Thus preparing a causal estimation run should look like this:
 
 <pre>
