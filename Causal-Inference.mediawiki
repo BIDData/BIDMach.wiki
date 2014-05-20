@@ -35,7 +35,8 @@ We assume that there is a data matrix <code>dat</code> which is nfeatures x nsam
 As with regression modeling, its essential to mask out these features so that they are not allowed to predict themselves. Thus the <code>rmask</code> matrix should have the same size as <code>opts.targets</code>, and (at least) zeros wherever <code>opts.targets</code> has ones. Furthermore, we dont now allow outcome features (Y) to be used to predict treatment (X), so the corresponding values in rmask should also be set to zero. Then
 
 <pre>
-> opts.rmask = mask
+> opts.rmask = 1 - opts.targets
+> // Zero Y --> Z terms as well
 > nn.train
 ...
 </pre>
