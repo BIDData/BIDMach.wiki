@@ -41,4 +41,9 @@ As with regression modeling, its essential to mask out these features so that th
 ...
 </pre>
 
-By default, the IPTW class trains logistic models for Z and Y. You can change that by setting <code>opts.links</code> which has the same behavior as for the GLM class. 
+By default, the IPTW class trains logistic models for Z and Y. You can change that by setting <code>opts.links</code> which has the same behavior as for the GLM class. When training is done, <code>nn.modelmats(1)</code> and <code>nn.modelmats(2)</code> contain vectors (GMat or FMat) of estimates for the IPTW and A-IPTW estimators respectively. You can retrieve them as FMats with:
+
+<pre>
+> val iptw = FMat(nn.modelmats(1))
+> val aiptw = FMat(nn.modelmats(2))
+</pre>
