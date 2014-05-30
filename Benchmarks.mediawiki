@@ -156,7 +156,7 @@ re-initialized at the start of each iteration.
 |Data Throughput
 |Gflops
 |-
-|Spark/MLLib 0.9 (100 machines): 
+|Spark/MLLib 0.9, 100 machines: 
 |1 target
 |46 secs
 |1 pass
