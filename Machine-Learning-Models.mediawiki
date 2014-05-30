@@ -194,13 +194,16 @@ val (nn, opts) = NMF.learner(a, k)
 The results are also in the same format as in <code>LDA</code>.
 
 ==Random Forest==
-==K-Means==
+==Clustering==
+===K-Means===
 The usage of KMeans is the similar as <a href="#Latent_Dirichlet_Allocation_LDA">LDA</a>.
 For example, you can create a KMeans learner with
 <pre>
 val (nn, opts) = KMeans.learner(a, k)
 </pre>
 Where k is the number of clusters. And if your have <b>n</b> data points in <b>d</b> dimension, then the data matrix <b>a</b> should be a <b>d</b>*<b>n</b> matrix.
+
+===PAM Clustering===
 
 ==Tips==
 
