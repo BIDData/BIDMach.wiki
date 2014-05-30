@@ -1,7 +1,7 @@
 ==Logistic Regression==
 Machine with E5-2660 CPU, and GTX-680 GPU
 
-'''Logistic Regression (sparse) on 276k x 100000 block of RCV1, single machines'''
+'''Logistic Regression (sparse) on 276k x 100000 block of RCV1, single machine'''
 
 {|
 |System
@@ -67,7 +67,7 @@ VW = Vowpal Wabbit
 Notes:
 : 0: Internallly Mahout does implement sparse data structures, but can only load data for logistic regression from dense csv files which for this problem are 20GB. The load time completely dominates the compute time.
 
-'''Logistic Regression (dense) on 1000 x 100000 block of RCV1'''
+'''Logistic Regression (dense) on 1000 x 100000 block of RCV1, single machine'''
 
 {|
 |System
