@@ -220,8 +220,8 @@ Accuracy is quoted only for topic 6, which is roughly balanced in +/- instances.
 |0.1 Gflops/W
 |}
 
-Latent Dirichlet Allocation (dense) on 1k x 100k block of RCV1, 256 dimensions, minibatch=1024, 3 passes
---------------------------------------------------------------------------------------------------------
+'''Latent Dirichlet Allocation (dense) on 1k x 100k block of RCV1, 256 dimensions, minibatch=1024, 3 passes'''
+
 MLLib: NI (5/19/2014)
 BIDMach: (MKL only) 20 secs, 93 gflops 9 MB/s 1 Gflops/W
 BIDMach: (680 GPU) 3.6 secs, 530 gflops 50 MB/s 5 Gflops/W
@@ -231,6 +231,28 @@ BIDMach: (680 GPU) 3.6 secs, 530 gflops 50 MB/s 5 Gflops/W
 
 '''K-Means clustering (dense) on 1k x 100k block of RCV1, 256 dimensions, 20 passes'''
 
-MLLib: 315 secs, 6 gflops 3 MB/s 0.05 Gflops/W
-BIDMach: (MKL only) 47 secs, 50 gflops 25 MB/s 0.4 Gflops/W
-BIDMach: (680 GPU) 7 secs, 280 gflops 180 MB/s 3 Gflops/W
+{|
+|System
+|Time
+|Data Throughput
+|Gflops
+|Gflops/W
+|-
+|MLLib:
+|315 secs
+|3 MB/s
+|6 gflops  
+|0.05 Gflops/W
+|-
+|BIDMach: (MKL only) 
+|47 secs
+|25 MB/s 
+|50 gflops
+|0.4 Gflops/W
+|-
+|BIDMach: (680 GPU) 
+|7 secs
+|280 gflops
+|180 MB/s
+|3 Gflops/W
+|}
