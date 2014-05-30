@@ -1,11 +1,8 @@
-
-Logistic Regression
-===================
+==Logistic Regression==
 E5-2660 CPU
 GTX-680 GPU
 
-Logistic Regression (sparse) on 276k x 100000 block of RCV1
------------------------------------------------------------
+===Logistic Regression (sparse) on 276k x 100000 block of RCV1===
 Mahout^0: NI
 MLLib: NI
 Scikit-Learn 103 targets (OAA), (1 machine): 576 secs, ? passes,
@@ -54,8 +51,7 @@ OAA = One Against All, really 103 independent classifiers. The number of targets
 Accuracy is quoted only for topic 6, which is roughly balanced in +/- instances. Others are too close to 1.00
 
 
-Latent Dirichlet Allocation (LDA)
-=================================
+==Latent Dirichlet Allocation (LDA)==
 
 Latent Dirichlet Allocation (sparse) on 276k x 100000 block of RCV1, 256 dimensions, minibatch=1024, 3 passes
 -------------------------------------------------------------------------------------------------------------
@@ -71,8 +67,7 @@ BIDMach: (MKL only) 20 secs, 93 gflops 9 MB/s 1 Gflops/W
 BIDMach: (680 GPU) 3.6 secs, 530 gflops 50 MB/s 5 Gflops/W
 
 
-K-Means
-=======
+==K-Means==
 
 K-Means clustering (dense) on 1k x 100k block of RCV1, 256 dimensions, 20 passes
 --------------------------------------------------------------------------------
