@@ -119,9 +119,24 @@ the compute time.
 |1 pass
 |13 MB/s
 |??
+|0.890
 |-
-BIDMach: 103 targets (OAA), (MKL only): 2.4 secs, 1 pass, 160 MB/s, 16 gflops, accuracy 0.891^2
-BIDMach: 103 targets (OAA), (680 GPU): 0.3 secs, 1 pass, 1300 MB/s, 100 gflops, accuracy 0.891^2
+|BIDMach: 
+|103 targets (OAA), (MKL only): 
+|2.4 secs
+|1 pass
+|160 MB/s
+|16 gflops
+|0.891^2
+|-
+|BIDMach:
+|103 targets (OAA), (680 GPU): 
+|0.3 secs
+|1 pass
+|1300 MB/s
+|100 gflops
+|0.891^2
+|}
 
 
 Notes
