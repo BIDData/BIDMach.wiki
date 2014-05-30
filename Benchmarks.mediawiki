@@ -1,6 +1,5 @@
 ==Logistic Regression==
-E5-2660 CPU
-GTX-680 GPU
+Machine with E5-2660 CPU, and GTX-680 GPU
 
 '''Logistic Regression (sparse) on 276k x 100000 block of RCV1'''
 
