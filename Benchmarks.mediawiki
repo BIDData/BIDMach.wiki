@@ -140,8 +140,7 @@ Notes
 # minibatch size 1000
 # minibatch size 10000
 # no minibatch option
-# Mahout accuracy did not improve after the first iteration. On inspection it looks like the model is being
-re-initialized at the start of each iteration.
+# Mahout accuracy did not improve after the first iteration. On inspection it looks like the model is being re-initialized at the start of each iteration.
 
 '''Logistic Regression (dense) on 100 GB dataset'''
 
