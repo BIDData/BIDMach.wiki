@@ -191,7 +191,6 @@ Accuracy is quoted only for topic 6, which is roughly balanced in +/- instances.
 {|
 |System
 |Time
-|Num Passes
 |Data Throughput
 |Gflops
 |Gflops/W
