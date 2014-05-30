@@ -23,8 +23,7 @@ GTX-680 GPU
 |0.15 gflops (estimated)
 |-
 |BIDMach^1: 
-|103 targets (OAA)
-|(MKL only): 
+|103 targets (OAA) (MKL only): 
 |19 secs
 |1 pass
 |5 MB/s
