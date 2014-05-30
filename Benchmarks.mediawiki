@@ -140,9 +140,9 @@ the compute time.
 
 
 Notes
-1: minibatch size 1000
-2: minibatch size 10000
-3: no minibatch option
+# minibatch size 1000
+# minibatch size 10000
+# no minibatch option
 4: Mahout accuracy did not improve after the first iteration. On inspection it looks like the model is being
 re-initialized at the start of each iteration.
 
