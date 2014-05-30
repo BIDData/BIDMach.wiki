@@ -121,16 +121,16 @@ the compute time.
 |??
 |0.890
 |-
-|BIDMach: 
-|103 targets (OAA), (MKL only): 
+|BIDMach, (MKL only): 
+|103 targets (OAA): 
 |2.4 secs
 |1 pass
 |160 MB/s
 |16 gflops
 |0.891^2
 |-
-|BIDMach:
-|103 targets (OAA), (680 GPU): 
+|BIDMach, (680 GPU):
+|103 targets (OAA): 
 |0.3 secs
 |1 pass
 |1300 MB/s
