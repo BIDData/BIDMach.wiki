@@ -13,7 +13,8 @@ GTX-680 GPU
 |-
 |Scikit-Learn 
 |103 targets (OAA), (1 machine): 
-|576 secs |? passes
+|576 secs
+|? passes
 |-
 |VW^3: 
 |103 targets (OAA), (1 machine): 
