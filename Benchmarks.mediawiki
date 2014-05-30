@@ -5,6 +5,13 @@ GTX-680 GPU
 '''Logistic Regression (sparse) on 276k x 100000 block of RCV1'''
 
 {|
+|System
+|Num Targets
+|Time
+|Num Passes
+|Data thruput
+|Gflops
+|-
 |Mahout^0: 
 |NI 
 |
