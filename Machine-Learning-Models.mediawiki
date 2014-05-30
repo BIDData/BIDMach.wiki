@@ -1,3 +1,4 @@
+==Overview==
 BIDMach supports supervised and unsupervised models. It includes a general regression class with linear, logistic and SVM subclasses, and a factor model class with LDA, NMF and SFA (often implemented with ALS or Alternating Least Squares). There are also random forest and k-means. We have started a group of causal estimators in a separate package. Most models can be combined with (e.g. L1 and L2 regularization) mixins. There are typically several options for updaters, although several models use multiplicative updates and require matching updaters. 
 
 All models work with either sparse or dense input matrices (on CPU or GPU). For regression models which have target matrices (indicating category membership) as well as data matrices, the target matrices can also be either sparse or dense. 
