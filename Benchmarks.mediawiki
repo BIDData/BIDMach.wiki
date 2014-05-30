@@ -222,9 +222,30 @@ Accuracy is quoted only for topic 6, which is roughly balanced in +/- instances.
 
 '''Latent Dirichlet Allocation (dense) on 1k x 100k block of RCV1, 256 dimensions, minibatch=1024, 3 passes'''
 
-MLLib: NI (5/19/2014)
-BIDMach: (MKL only) 20 secs, 93 gflops 9 MB/s 1 Gflops/W
-BIDMach: (680 GPU) 3.6 secs, 530 gflops 50 MB/s 5 Gflops/W
+{|
+|System
+|Time
+|Data Throughput
+|Gflops
+|Gflops/W
+|-
+|MLLib: 
+|NI (5/19/2014)
+|
+|
+|-
+|BIDMach: (MKL only) 
+|20 secs
+|9 MB/s
+|93 gflops
+|1 Gflops/W
+|-
+|BIDMach: (680 GPU)
+|3.6 secs
+|50 MB/s
+|530 gflops
+|5 Gflops/W
+|-
 
 
 ==K-Means==
