@@ -5,13 +5,45 @@ GTX-680 GPU
 '''Logistic Regression (sparse) on 276k x 100000 block of RCV1'''
 
 {|
-|Mahout^0: |NI |-
-|MLLib: |NI |-
-Scikit-Learn 103 targets (OAA), (1 machine): 576 secs, ? passes,
-VW^3: 103 targets (OAA), (1 machine): 44 secs, 1 pass, 2 MB/s, 0.15 gflops (estimated)
-BIDMach^1: 103 targets (OAA), (MKL only): 19 secs, 1 pass, 5 MB/s, 0.4 gflops (measured)
-BIDMach^1: 103 targets (OAA), (680 GPU): 5 secs, 1 pass, 20 MB/s, 10 gflops
-BIDMach^2: 103 targets (OAA), (680 GPU): 0.7 secs, 1 pass, 150 MB/s, 11 gflops
+|Mahout^0: 
+|NI 
+|-
+|MLLib: 
+|NI 
+|-
+|Scikit-Learn 
+|103 targets (OAA), (1 machine): 
+|576 secs |? passes
+|-
+|VW^3: 
+|103 targets (OAA), (1 machine): 
+|44 secs, 
+|1 pass, 
+|2 MB/s
+|0.15 gflops (estimated)
+|-
+|BIDMach^1: 
+|103 targets (OAA)
+|(MKL only): 
+|19 secs
+|1 pass
+|5 MB/s
+|0.4 gflops (measured)
+|-
+|BIDMach^1:
+|103 targets (OAA), (680 GPU): 
+|5 secs 
+|1 pass
+|20 MB/s
+|10 gflops
+|-
+|BIDMach^2
+|103 targets (OAA), (680 GPU): 
+|0.7 secs
+|1 pass
+|150 MB/s
+|11 gflops
+|}
 
 NI = Not Implemented.
 VW = Vowpal Wabbit
