@@ -277,7 +277,7 @@ Accuracy is quoted only for topic 6, which is roughly balanced in +/- instances.
 |0.1 Gflops/W
 |}
 
- * Source:
+Notes: * Source:
 <code>http://apache-spark-user-list.1001560.n3.nabble.com/K-means-faster-on-Mahout-then-on-Spark-td3195.html</code>
 
 
