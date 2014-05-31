@@ -247,7 +247,7 @@ Accuracy is quoted only for topic 6, which is roughly balanced in +/- instances.
 
 ==K-Means==
 
-'''K-Means clustering (dense) on 1k x 100k block of RCV1, 256 dimensions, 20 passes'''
+'''K-Means clustering (dense) on 1k x 100k block of RCV1, 256 dimensions, 20 passes, single machine'''
 
 {|
 |System
@@ -274,3 +274,47 @@ Accuracy is quoted only for topic 6, which is roughly balanced in +/- instances.
 |180 MB/s
 |3 Gflops/W
 |}
+
+
+'''K-Means clustering (dense) on 10M x 13-element random vectors, 10 clusters, 10 passes'''
+{|
+|System/config
+|Time
+|Gflops
+|Throughput
+|Gflops/W
+|-
+|Mahout*       (40 machines)   
+|602 secs
+|0.09 gflops
+|20 MB/s
+|0.02 Mflops/W
+|-
+|Spark/MLLib*  (40 machines)
+|138 secs
+|0.4 gflops
+|100 MB/s
+|0.12 Mflops/W
+|-
+|BIDMach: (1 mach, MKL only)  
+|53 secs
+|1 gflops
+|250 MB/s
+|0.01 Gflops/W
+|-
+|BIDMach:  (1 mach, 680 GPU)
+|6 secs
+|9 gflops
+|2.5 GB/s
+|0.1 Gflops/W
+|}
+
+K-Means clustering (dense) on 100M x 13-element random vectors, 10 clusters, 10 passes
+--------------------------------------------------------------------------------------
+Mahout*       (40 machines)    2200 secs,       0.2 gflops      50 MB/s     0.04 Mflops/W
+Spark/MLLib*  (40 machines)    1200 secs,       0.4 gflops     100 MB/s     0.12 Mflops/W
+BIDMach: (1 mach, MKL only)     520 secs,         1 gflops     250 MB/s     0.01 Gflops/W
+BIDMach:  (1 mach, 680 GPU)      61 secs,         9 gflops     2.5 GB/s      0.1 Gflops/W
+
+* Source:
+http://apache-spark-user-list.1001560.n3.nabble.com/K-means-faster-on-Mahout-then-on-Spark-td3195.html
