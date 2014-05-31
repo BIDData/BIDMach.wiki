@@ -278,7 +278,7 @@ Accuracy is quoted only for topic 6, which is roughly balanced in +/- instances.
 |}
 
  * Source:
-<pre>http://apache-spark-user-list.1001560.n3.nabble.com/K-means-faster-on-Mahout-then-on-Spark-td3195.html</pre>
+<code>http://apache-spark-user-list.1001560.n3.nabble.com/K-means-faster-on-Mahout-then-on-Spark-td3195.html</code>
 
 
 ==Latent Dirichlet Allocation (LDA)==
