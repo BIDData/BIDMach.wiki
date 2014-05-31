@@ -180,70 +180,6 @@ OAA = One Against All, really 103 independent classifiers. The number of targets
 Accuracy is quoted only for topic 6, which is roughly balanced in +/- instances. Others are too close to 1.00
 
 
-==Latent Dirichlet Allocation (LDA)==
-
-'''Latent Dirichlet Allocation (sparse) on 276k x 100000 block of RCV1, 256 dimensions, minibatch=1024, 3 passes'''
-
-{|
-|System
-|Time
-|Data Throughput
-|Gflops
-|Gflops/W
-|-
-|MLLib: 
-|NI (5/19/2014)
-|
-|
-|
-|-
-|VW: 
-|330 secs
-|1 MB/s
-|1 gflops
-|
-|-
-|BIDMach: (MKL only) 
-|320 secs
-|1 MB/s
-|0.7 gflops
-|0.01 Gflops/W
-|-
-|BIDMach: (680 GPU)
-| 23 secs
-|13 MB/s 
-|9 gflops
-|0.1 Gflops/W
-|}
-
-'''Latent Dirichlet Allocation (dense) on 1k x 100k block of RCV1, 256 dimensions, minibatch=1024, 3 passes'''
-
-{|
-|System
-|Time
-|Data Throughput
-|Gflops
-|Gflops/W
-|-
-|MLLib: 
-|NI (5/19/2014)
-|
-|
-|
-|-
-|BIDMach: (MKL only) 
-|20 secs
-|9 MB/s
-|93 gflops
-|1 Gflops/W
-|-
-|BIDMach: (680 GPU)
-|3.6 secs
-|50 MB/s
-|530 gflops
-|5 Gflops/W
-|-
-
 
 ==K-Means==
 
@@ -342,4 +278,70 @@ Accuracy is quoted only for topic 6, which is roughly balanced in +/- instances.
 |}
 
  * Source:
-http://apache-spark-user-list.1001560.n3.nabble.com/K-means-faster-on-Mahout-then-on-Spark-td3195.html
+<pre>http://apache-spark-user-list.1001560.n3.nabble.com/K-means-faster-on-Mahout-then-on-Spark-td3195.html</pre>
+
+
+==Latent Dirichlet Allocation (LDA)==
+
+'''Latent Dirichlet Allocation (sparse) on 276k x 100000 block of RCV1, 256 dimensions, minibatch=1024, 3 passes'''
+
+{|
+|System
+|Time
+|Data Throughput
+|Gflops
+|Gflops/W
+|-
+|MLLib: 
+|NI (5/19/2014)
+|
+|
+|
+|-
+|VW: 
+|330 secs
+|1 MB/s
+|1 gflops
+|
+|-
+|BIDMach: (MKL only) 
+|320 secs
+|1 MB/s
+|0.7 gflops
+|0.01 Gflops/W
+|-
+|BIDMach: (680 GPU)
+| 23 secs
+|13 MB/s 
+|9 gflops
+|0.1 Gflops/W
+|}
+
+'''Latent Dirichlet Allocation (dense) on 1k x 100k block of RCV1, 256 dimensions, minibatch=1024, 3 passes'''
+
+{|
+|System
+|Time
+|Data Throughput
+|Gflops
+|Gflops/W
+|-
+|MLLib: 
+|NI (5/19/2014)
+|
+|
+|
+|-
+|BIDMach: (MKL only) 
+|20 secs
+|9 MB/s
+|93 gflops
+|1 Gflops/W
+|-
+|BIDMach: (680 GPU)
+|3.6 secs
+|50 MB/s
+|530 gflops
+|5 Gflops/W
+|-
+
