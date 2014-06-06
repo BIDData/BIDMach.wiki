@@ -299,9 +299,9 @@ Notes: * Source:
 |
 |-
 |Mahout
-|551
-|0.5 MB/s
-|0.5 gflops
+|10600 s
+|0.03 MB/s
+|0.03 gflops
 |
 |-
 |VW: 
