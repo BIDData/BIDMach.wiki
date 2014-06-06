@@ -292,6 +292,12 @@ Notes: * Source:
 |Gflops
 |Gflops/W
 |-
+|Mahout
+|551
+|0.5 MB/s
+|0.5 gflops
+|
+|-
 |MLLib: 
 |NI (5/19/2014)
 |
