@@ -11,17 +11,17 @@ Single machine benchmarks are on a single-CPU PC with E5-2660 CPU, GTX-680 GPU, 
 |Data Throughput
 |Gflops
 |-
-|Mahout^0: 
+|MLLib: 
 |NI 
 |
 |
 |
 |
 |-
-|MLLib: 
-|NI 
-|
-|
+|Mahout^0: 
+|20 targets
+|1560 secs
+|? passes
 |
 |
 |-
