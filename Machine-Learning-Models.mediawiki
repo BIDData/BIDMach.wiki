@@ -69,7 +69,7 @@ then train it with
 > nn.train
 </pre>
 The algorithm uses the Pegasos SGD (Stochastic Gradient) algorithm [1]. This algorithm minimizes the objective function:
-<math>l = \lambda w - 1[y_I <W, X_I> < 1]y_i x_i</math>
+<math>l = \lambda w - 1[y_I \langle W, X_I\rangle ~ < ~ 1]y_i x_i</math>
 
 ===Tuning===
 Regression models share the following options
