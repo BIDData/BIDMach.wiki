@@ -24,7 +24,7 @@ The choice of GLM model is set by the third argument <b>i</b>. Currently:
 <pre>
 0 = linear regression
 1 = logistic regression
-2 = logistic regression predictor with likelihood (not log likelihood) loss
+2 = logistic regression predictor with likelihood (not log likelihood) optimization
 3 = Support Vector Machine
 </pre> 
 The learner builds multiple binary predictors for each category, that is, an OAA or One-Against-All multiclass classifier. To see all the parameters of the learner:
