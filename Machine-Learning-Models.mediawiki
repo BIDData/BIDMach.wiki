@@ -78,6 +78,8 @@ where <math>w</math> is the model weight vector, <math>x_i</math> is the i<sup>t
 <pre>
 > nopts.reg2weight
 </pre> 
+
+The section below on <a href=#Tuning>Tuning</a> explains how to set the other important parameters. 
 [1] Shalev-Schwartz S., Singer Y., Srebro, N, "Pegasos: Primal Estimated sub-GrAdient SOlver for SVM", IMCL 2007.
 
 ===Constant Terms===
