@@ -79,6 +79,11 @@ where <math>w</math> is the model weight vector, <math>x_i</math> is the i<sup>t
 > nopts.reg2weight
 </pre> 
 [1] Shalev-Schwartz S., Singer Y., Srebro, N, "Pegasos: Primal Estimated sub-GrAdient SOlver for SVM", IMCL 2007.
+
+===Constant Terms===
+The GLM models are homogeneous, and do not include a constant term. To model a constant term, you need to introduce a constant feature, (usually fixed at 1) into the input data source. Make sure you do this after doing any normalization of each input feature. 
+The standard datasources include this as an option (<code>Options.addConstFeat</code>). When this option is set, a constant feature is added as the last feature on each instance (so the number of features increments by 1). 
+
 ===Tuning===
 Regression models share the following options
 
