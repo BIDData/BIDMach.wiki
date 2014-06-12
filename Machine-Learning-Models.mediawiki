@@ -71,7 +71,7 @@ then train it with
 The algorithm uses the Pegasos SGD (Stochastic Gradient) algorithm [1]. This algorithm minimizes the objective function:
 
 <math>
-L = \lambda w - 1[y_i \langle w, x_i\rangle ~~ < ~~ 1]y_i x_i
+L = \lambda w - 1[y_i \langle w, x_i\rangle ~ ~ ~ < ~ ~ ~ 1]~ y_i x_i
 </math>
 
 ===Tuning===
