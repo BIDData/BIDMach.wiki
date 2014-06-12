@@ -60,7 +60,16 @@ Alternatively, setting <b>i</b>=2 optimizes the average likelihood across instan
 
 
 ====Support Vector Machine (SVM)====
-Please refer to the usage of <a href="#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=3.
+Support vector machine learning is very similar. Start by defining a learner with data and target matrices:
+<pre>
+> val (nn, nopts) = GLM.SVMlearner(datamat, labelmat)
+</pre>
+then train it with
+<pre>
+> nn.train
+</pre>
+The algorithm uses the Pegasos SGD (Stochastic Gradient) algorithm [1]. This algorithm minimizes the objective function:
+<math>l = \lambda w - 1[y_I <W, X_I> < 1]y_i x_i</math>
 
 ===Tuning===
 Regression models share the following options
