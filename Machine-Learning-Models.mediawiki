@@ -74,7 +74,7 @@ The algorithm uses the Pegasos SGD (Stochastic Gradient) algorithm [1]. This alg
 \nabla = \lambda w - 1[y_i \langle w, x_i\rangle ~ ~ ~ < ~ ~ ~ 1]~ y_i x_i
 </math>
 
-where <math>w</math> is the model weight vector, <math>x_i</math> is the i<sup>th</sup> instance, and <math>y_i</math> is the (0,1) label of the i<sup>th</sup> instance. <math>\lambda</math> is the regularization parameter of the SVM (see [1]). The regularization is implemented using BIDMach's L2Regularizer mixin. <math>\lambda<math> is equivalent to the L2 regularizer weight, which can be set with:
+where <math>w</math> is the model weight vector, <math>x_i</math> is the i<sup>th</sup> instance, and <math>y_i</math> is the (0,1) label of the i<sup>th</sup> instance. <math>\lambda</math> is the regularization parameter of the SVM (see [1]). The regularization is implemented using BIDMach's L2Regularizer mixin. <math>\lambda</math> is equivalent to the L2 regularizer weight, which can be set with:
 <pre>
 > nopts.reg2weight
 </pre> 
