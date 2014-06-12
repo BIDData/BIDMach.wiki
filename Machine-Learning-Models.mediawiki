@@ -68,10 +68,10 @@ then train it with
 <pre>
 > nn.train
 </pre>
-The algorithm uses the Pegasos SGD (Stochastic Gradient) algorithm [1]. This algorithm minimizes the objective function:
+The algorithm uses the Pegasos SGD (Stochastic Gradient) algorithm [1]. This algorithm minimizes the SVM objective function using gradient steps of the form:
 
 <math>
-L = \lambda w - 1[y_i \langle w, x_i\rangle ~ ~ ~ < ~ ~ ~ 1]~ y_i x_i
+\grad = \lambda w - 1[y_i \langle w, x_i\rangle ~ ~ ~ < ~ ~ ~ 1]~ y_i x_i
 </math>
 
 ===Tuning===
