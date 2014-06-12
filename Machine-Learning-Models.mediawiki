@@ -74,6 +74,8 @@ The algorithm uses the Pegasos SGD (Stochastic Gradient) algorithm [1]. This alg
 \nabla = \lambda w - 1[y_i \langle w, x_i\rangle ~ ~ ~ < ~ ~ ~ 1]~ y_i x_i
 </math>
 
+where <math>y_i</math> is the (0,1) label of the i^th instance, and <math>x_i</math> is the i^th instance. 
+
 ===Tuning===
 Regression models share the following options
 
