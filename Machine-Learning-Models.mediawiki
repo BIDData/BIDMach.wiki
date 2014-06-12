@@ -54,7 +54,7 @@ nn.predict
 ====Linear Regression====
 Please refer to the usage of <a href="#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=0.
 ====Logistic Regression====
-Please refer to the usage of <a href="#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=1 or 2. <b>i</b>=1 produces standard logistic regression which maximizes the total log likelihood. 
+Please refer to the usage of <a href="#Generalized_Linear_Model">GLM</a>, setting the third argument <b>i</b>=1 or 2. <b>i</b>=1 produces standard logistic regression which maximizes the total log likelihood across all input instances. 
 A logistic model outputs a probability <math>p</math> for each test instance, and the probability of correctness is <math>p</math> if the label is 1, and <math>1-p</math> if it is zero. A weakness of this formulation is that it attributes a lot of weight to incorrectly labeled instances, trying to avoid large negative likelihoods. In effect it tries hard not to make bad labels worse. 
 
 Alternative setting <b>i</b>=2 optimizes the average likelihood across instances. This directly optimizes the accuracy of the prediction (i.e. the probability of a correct prediction). It tries to make good labels better. This option often leads to more accurate models (since it is directly optimizing accuracy). It seems to be a little trickier to tune, but you should find the effort worthwhile if you care about absolute accuracy. Whereas standard logistic regression weights instances according to their prediction error (so bad instances have higher weight), this version weights instances "on the fence" more heavily. Thus it resembles an SVM, and is optimizing accuracy on borderline instances. 
