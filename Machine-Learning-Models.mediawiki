@@ -161,7 +161,7 @@ Factorization machines are described in [2]. They use dimension reduction to mod
 
 where each <math>\mathbf{\text{v}}_i</math> is a k < n dimensional vector. So <math>\hat{y}</math> is an approximate second-order approximation to a function <math>y(x)</math> with a dimension reduced interaction matrix. The second summation in the formula above is effectively symmetric and, except for the missing diagonal terms, positive definite. Its been noted that Factorization machines can approximate any second-order function of the features if k is large enough by varying the diagonal weights in the first sum. But this is not necessarily an efficient approximation. In our implementation we generalize the above formulation to this one: 
 
-<math>\hat{y} = w_0 \: + \sum\limits_{i=1}^n \; w_i x_i \: + \sum\limits_{i,j=1;i<j}^n \; \langle \mathbf{\text{v}}_i, \mathbf{\text{v}}_j \rangle \; x_i x_j \; - \;  \langle\mathbf{\text{u}}_i, \mathbf{\text{u}}_j \rangle</math>
+<math>\hat{y} = w_0 \: + \sum\limits_{i=1}^n \; w_i x_i \: + \sum\limits_{i,j=1;i<j}^n \; \langle \mathbf{\text{v}}_i, \mathbf{\text{v}}_j \rangle \; x_i x_j \; - \;  \langle\mathbf{\text{u}}_i \rangle</math>
 
 [2] Rendle, S. "Factorization machines." In Proc. 10th IEEE Int. Conf. on Data Mining, 2010.
 
