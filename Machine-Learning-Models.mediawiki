@@ -311,3 +311,14 @@ You can create random sparse matrices with the <code>sprand</code> function. It 
 val a=sprand(n,m,0.2)   //Creating a random SMat with 20% non-zero values
 </pre>
 This returns a sparse matrix with approximately 20% non-zeros and where the non-zero values are distributed uniformly in the range (0,1). 
+
+====Random Power-Law Matrices====
+Since power-law matrices are so common in data analysis, there are convenience functions for generating random power-law matrices. The simplest is <code>powrand</code> which takes row,column dimension arguments and then a density argument which indicates the expected number of items per column:
+
+<pre>
+> val a = powrand(10000,1000,100)
+> mean(sum(a))
+99.5
+</pre>
+
+This function generates data by columns. For each column, it samples from a power-law distribution with exponent -1 to determine the number of elements in that column. Then it samples from a second power-law distribution with exponent -1 scaled by the number of elements to obtain the final coefficient samples.
