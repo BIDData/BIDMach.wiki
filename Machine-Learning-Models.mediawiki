@@ -154,7 +154,7 @@ we wont go over all the options here, and they are discussed in the sections on 
 Many of the parameters above have FMat type but a single value. That means all models share the same parameters. But you can tailor the parameters for each target (and use multiple models per target using <code>targmap</code>) by passing in a k-element FMat for any parameter, where k is the total number of targets. Thus you can tune parameters in parallel with a single (or few) passes over a large dataset. 
 
 
-===Factorization Machine===
+===Factorization Machines===
 Factorization machines are described in [2]. They use dimension reduction to model interactions in  prediction tasks, and have been shown to work well on collaborative filtering and click prediction. An output <math>\hat{y}</math> is modeled as
 
 <math>\hat{y} = w_0 \: + \:  \sum\limits_{i=1}^n \; w_i x_i \: + \sum\limits_{i=1}^n \sum\limits_{j=i+1}^n \; \langle \mathbf{\text{v}}_i, \mathbf{\text{v}}_j \rangle \; x_i x_j</math>
