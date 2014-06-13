@@ -278,42 +278,35 @@ Result matrices are almost always stored as GMat (useGPU=true) or FMat (useGPU=f
 After that, you can use saveAs("filename.mat",m,"model") to save your results in a Matlab-compatible HDF5 format mat file, or use saveFMat("filename.fmat.lz4",m) to save in BIDMat's own format using lz4 compression. You will find the latter to be significantly faster. We strongly recommend you use a similar file naming convention (".mat" suffix for matlab-compatible files, and "name.mattype.compresstype" for BIDMat-format files. HDF5 can store multiple arrays in each file, and requires a string name for each (in this case, we named <code>m</code> as "model" in the HDF5 file). BIDMat requires matrices to each be saved in their own file. There is type meta-data in the file but it is easier to track matrix types and contents using filenames. (See <a href="https://github.com/BIDData/BIDMat/wiki/Loading-and-saving-matrices">here</a> for more details).
 
 ===Creating Test Matrices===
-Creating random matrices:
+
+====Random Dense Matrices====
+You can create random dense matrices with either:
 <pre>
-val a=rand(n,m)    //Creating a random FMat
-val a=grand(n,m)   //Creating a random GMat
+> val a=rand(n,m)    //Creating a random FMat
+> val a=grand(n,m)   //Creating a random GMat
+</pre>
+by convention, BIDMach's datasources assume that the row index is the feature index and the column index is for instances. You may want to use the GMat version if you're in a hurry. Its about 30x faster on our test machine. 
+
+====Random Labels====
+To create an array of random binary labels with probability p, just generate a uniform (0,1) array as above, and then do:
+<pre>
+> val labels = a < p
+</pre>
+
+which will create an array with the same type as a (assumed to be FMat or GMat) containing 0s and 1s. If you need integer labels apply IMat or GIMat to the output, e.g. 
+<pre>
+> val labels = IMat(a < p)
+</pre>
+
+To generate random integers in some range 0..k-1, you can do
+
+<pre> 
+> val randints = IMat(floor(k * 0.99999f * rand(n,m)))
+</pre>
+where the 0.99999f is to guard against the rare event that rand returns 1f.
+
+
+
+<pre>
 val a=sprand(n,m,0.2)   //Creating a random SMat with 20% non-zero values
-</pre>
-
-Creating FMats:
-<pre>
-val a=zeros(n,m)   //Filled with zeros
-val a=ones(n,m)  //Filled with ones
-
-val d=new Array[Float](n*m)
-val a=new FMat(n,m,d)      //Create FMat from existing Scala array
-</pre>
-
-Creating GMats:
-<pre>
-val a=gzeros(n,m)     //Filled with zeros
-val a=gones(n,m)      //Filled with ones
-
-val d=zeros(n,m)
-val a=GMat(d)   //Creating GMat from FMat
-</pre>
-
-Creating IMats:
-<pre>
-val a=izeros(n,m) 
-val a=iones(n,m)
-</pre>
-
-Creating SMats:
-<pre>
-val rows = izeros(nnz,1)
-val cols = izeros(nnz,1)
-val dat = zeros(nnz,1)
-// Set row and column indices (zero-based) and fill data matrix.
-val m=sparse(rows,cols,dat) 
 </pre>
