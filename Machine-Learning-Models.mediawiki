@@ -252,7 +252,7 @@ val (nn, opts) = NMF.learner(a, k)
 The results are also in the same format as in <code>LDA</code>.
 
 ==Random Forests==
-
+Coming Soon
 
 ==Clustering==
 ===K-Means===
