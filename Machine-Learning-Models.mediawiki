@@ -157,11 +157,11 @@ Many of the parameters above have FMat type but a single value. That means all m
 ===Factorization Machine===
 Factorization machines are described in [2]. They use dimension reduction to model interactions in  prediction tasks, and have been shown to work well on collaborative filtering and click prediction. An output <math>\hat{y}</math> is modeled as
 
-<math>\hat{y} = w_0 \: + \:  \sum\limits_{i=1}^n \; w_i x_i \: + \: \sum\limits_{i=1}^n \sum\limits_{j=i+1}^n \; \langle \mathbf{\text{v}}_i, \mathbf{\text{v}}_j \rangle \; x_i x_j</math>
+<math>\hat{y} = w_0 \: + \:  \sum\limits_{i=1}^n \; w_i x_i \: + \sum\limits_{i=1}^n \sum\limits_{j=i+1}^n \; \langle \mathbf{\text{v}}_i, \mathbf{\text{v}}_j \rangle \; x_i x_j</math>
 
 where each <math>\mathbf{\text{v}}_i</math> is a k < n dimensional vector. So <math>\hat{y}</math> is an approximate second-order approximation to a function <math>y(x)</math> with a dimension reduced interaction matrix. The second summation in the formula above is effectively symmetric and, except for the missing diagonal terms, positive definite. Its been noted that Factorization machines can approximate any second-order function of the features if k is large enough by varying the diagonal weights in the first sum. But this is not necessarily an efficient approximation. In our implementation we generalize the above formulation to this one: 
 
-<math>\hat{y} = w_0 \: + \:  \sum\limits_{i=1}^n \; w_i x_i \: + \: \sum\limits_{i=1}^n \sum\limits_{j=i+1}^n \; \left(\langle \mathbf{\text{v}}_i, \mathbf{\text{v}}_j \rangle \; x_i x_j \;  \right)</math>
+<math>\hat{y} = w_0 \: + \sum\limits_{i=1}^n \; w_i x_i \: + \sum\limits_{i=1}^n \sum\limits_{j=i+1}^n \; \left(\langle \mathbf{\text{v}}_i, \mathbf{\text{v}}_j \rangle \; x_i x_j \; - \;  \langle \mathbf{\text{u}}_i, \mathbf{\text{u}}_j \rangle \; x_i x_j  \right)</math>
 
 [2] Rendle, S. "Factorization machines." In Proc. 10th IEEE Int. Conf. on Data Mining, 2010.
 
