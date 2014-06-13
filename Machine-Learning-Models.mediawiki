@@ -155,6 +155,9 @@ Many of the parameters above have FMat type but a single value. That means all m
 
 
 ===Factorization Machine===
+Factorization machines are described in [2]. 
+
+[2] Rendle, S. "Factorization machines." In Proc. 10th IEEE Int. Conf. on Data Mining, 2010.
 
 ==Factor Models==
 ===Latent Dirichlet Allocation (LDA)===
