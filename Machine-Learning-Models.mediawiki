@@ -305,8 +305,9 @@ To generate random integers in some range 0..k-1, you can do
 </pre>
 where the 0.99999f is to guard against the rare event that rand returns 1f.
 
-
-
+====Random Sparse Matrices====
+You can create random sparse matrices with the <code>sprand</code> function. It takes two dimension arguments and then a density argument. 
 <pre>
 val a=sprand(n,m,0.2)   //Creating a random SMat with 20% non-zero values
 </pre>
+This returns a sparse matrix with approximately 20% non-zeros and where the non-zero values are distributed uniformly in the range (0,1). 
