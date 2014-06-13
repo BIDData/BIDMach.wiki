@@ -157,7 +157,7 @@ Many of the parameters above have FMat type but a single value. That means all m
 ===Factorization Machine===
 Factorization machines are described in [2]. They use dimension reduction to model interactions in  prediction tasks, and have been shown to work well on collaborative filtering and click prediction. An output <math>\hat{y}</math> is modeled as
 
-<math>\hat{y}</math>
+<math>\hat{y} = w_0 + sum_{i=1}^n w_i x_i + \sum_{i=1}^n \sum_{j=i+1}^n \langle v_i, v_j \rangle x_i x_j</math>
 
 [2] Rendle, S. "Factorization machines." In Proc. 10th IEEE Int. Conf. on Data Mining, 2010.
 
