@@ -162,7 +162,26 @@ Factorization machines are described in [2]. They use dimension reduction to mod
 where each <math>\mathbf{\text{v}}_i</math> is a k < n dimensional vector. So <math>\hat{y}</math> is an approximate second-order approximation to a function <math>y(x)</math> with a dimension reduced interaction matrix. The second summation in the formula above is effectively symmetric and, except for the missing diagonal terms, positive definite. Its been noted that Factorization machines can approximate any second-order function of the features if k is large enough by varying the diagonal weights in the first sum. But this is not necessarily an efficient approximation. In our implementation we generalize the above formula to this one: 
 
 <math>
-\hat{y} = w_0 \: + \sum\limits_{i=1}^n \; w_i x_i \: + \sum\limits_{i=1}^n \sum\limits_{j=i+1}^n \; \langle \mathbf{\text{v}}_i, \mathbf{\text{v}}_j \rangle \; x_i x_j \; - \; </math><math>\sum\limits_{i=1}^n \sum\limits_{j=i+1}^n\langle\mathbf{\text{u}}_i,\mathbf{\text{u}}_j \rangle x_i x_j</math>
+\hat{y} = w_0 \: + \sum\limits_{i=1}^n \; w_i x_i \: + \sum\limits_{i=1}^n \sum\limits_{j=i+1}^n \; \langle \mathbf{\text{v}}_i, \mathbf{\text{v}}_j \rangle \; x_i x_j \; - </math><math>\sum\limits_{i=1}^n \sum\limits_{j=i+1}^n\langle\mathbf{\text{u}}_i,\mathbf{\text{u}}_j \rangle x_i x_j</math>
+
+which adds a second sum of negative definite terms. We assume the <math>\mathbf{\text{v}}_i</math> now have dimension <math>k_1</math> and the <math>\mathbf{\text{u}}_i</math> have dimension <math>k_2</math>. This generally gives better predictions for a given total number <math>k=k_1 + k_2</math> of dimensions than using assuming all positive eigenvalues as in the original formulation. We found that <math>k_1 > k_2</math> by a factor of 4 or more works best. Either this is a property of the full second-order matrix, or the positive subspace is more important for high-value predictions. 
+
+Factorization machines are integrated with BIDMach's GLM framework, so you can create factorization machines for either linear, logistic or SVM link functions. To create a Factorization machine model, do:
+
+<pre>
+> val (mm, opts) = FM.learner(datamat, labels, d)
+</pre>
+
+where <pre>d</pre> is the link number (0 for linear, 1 or 2 for logistic, 3 for SVM). The options for setting the positive and negative subspace dimensions are:
+
+<pre>
+> opts.dim1 = 224
+> opts.dim2 = 32
+</pre>
+
+Otherwise, the options for running and tuning GLM models apply. 
+
+Note that factorization machines currently only support singe-target predictions. This will probably change soon. 
 
 [2] Rendle, S. "Factorization machines." In Proc. 10th IEEE Int. Conf. on Data Mining, 2010.
 
