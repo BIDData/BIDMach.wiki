@@ -12,6 +12,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |Num Passes
 |Data Throughput
 |Gflops
+|Mflops/W
 |-
 |BIDMach^1, (680 GPU):
 |103 targets (OAA): 
@@ -19,6 +20,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |1 pass
 |20 MB/s
 |10 gflops
+|100
 |-
 |BIDMach^2, (680 GPU)
 |103 targets (OAA): 
@@ -26,6 +28,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |1 pass
 |150 MB/s
 |11 gflops
+|100
 |-
 |BIDMach^1 (MKL only): 
 |103 targets (OAA): 
@@ -33,6 +36,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |1 pass
 |5 MB/s
 |0.4 gflops (measured)
+|4
 |-
 |VW^3:
 |103 targets (OAA): 
@@ -40,11 +44,13 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |1 pass, 
 |2 MB/s
 |0.15 gflops (estimated)
+|1 (est.)
 |-
 |Scikit-Learn 
 |103 targets (OAA): 
 |576 secs
 |? passes
+|
 |
 |
 |-
@@ -54,9 +60,11 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |? passes
 |
 |
+|
 |-
 |Spark/MLLib: 
 |NI 
+|
 |
 |
 |
@@ -162,6 +170,7 @@ This is based on a benchmark reported in [1]. The authors trained a single logis
 |Num Passes
 |Data Throughput
 |Gflops
+|Mflops/W
 |-
 |BIDMach 1 machine, 680 GPU: 
 |1 target
@@ -169,6 +178,7 @@ This is based on a benchmark reported in [1]. The authors trained a single logis
 |1 pass
 |4 GB/s
 |100 gflops
+|1000
 |-
 |BIDMach 1 machine, 680 GPU: 
 |103 targets (OAA)
@@ -176,6 +186,7 @@ This is based on a benchmark reported in [1]. The authors trained a single logis
 |1 pass
 |1.3 GB/s
 |100 gflops
+|1000
 |-
 |BIDMach, 1 machine MKL only:
 |103 targets (OAA)
@@ -183,6 +194,7 @@ This is based on a benchmark reported in [1]. The authors trained a single logis
 |1 pass
 |160 MB/s
 |16 gflops
+|160
 |-
 |Spark/MLLib 0.9, 100 machines: 
 |1 target
@@ -190,6 +202,7 @@ This is based on a benchmark reported in [1]. The authors trained a single logis
 |10 passes
 |2 GB/s
 |2 gflops
+|20
 |}
 
 OAA = One Against All, really 103 independent classifiers. The number of targets is the number of classes.
@@ -209,25 +222,25 @@ This example uses the dataset in Mahout's examples directory, which is a sparse 
 |Time
 |Data Throughput
 |Gflops
-|Gflops/W
-|-
-|Mahout:
-|120 secs
-|0.5 MB/s
-|0.1 gflops  
-|0.001
-|-
-|BIDMach: (MKL only) 
-|6 secs
-|12 MB/s 
-|1.7 gflops
-|0.02
+|Mflops/W
 |-
 |BIDMach: (680 GPU) 
 |1 secs
 |80 MB/s
 |8 gflops
-|0.08 
+|80 
+|-
+|BIDMach: (MKL only) 
+|6 secs
+|12 MB/s 
+|1.7 gflops
+|20
+|-
+|Mahout:
+|120 secs
+|0.5 MB/s
+|0.1 gflops  
+|1
 |}
 
 On a single GPU-accelerated machine, BIDMach is 100x faster than Mahout for this problem. 
