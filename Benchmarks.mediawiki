@@ -74,6 +74,8 @@ For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster th
 
 '''Logistic Regression (dense) on 1000 x 100000 block of RCV1, single machine'''
 
+This is another single-machine benchmark, this time with dense input data. Here there were more systems that could handle this form of input, so we took a look at convergence as well as running time. 
+
 {|
 |System
 |Num Targets
@@ -140,10 +142,11 @@ For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster th
 |0.85^4
 |}
 
-
 Notes<br/>
 3. no minibatch option<br/>
 4. Mahout accuracy did not improve after the first iteration. On inspection it looks like the model is being re-initialized at the start of each iteration.
+
+This time there was again a two order-of-magnitude gap to the next-fastest system, Vowpal Wabbit, which achieved the same accuracy in 1 pass over the data (accuracy did not improve beyond that value with more passes over the data). Scikit learn was about 300x slower, but did not reach the same level of accuracy. Spark/MLLib does not implement minibatch updates, and required about 10 passes over the dataset to reach the same output accuracy. Note also that Spark/MLLib did not support OAA classification and the results above are for training a single model while the other systems were training 103. So BIDMach must be at least 800x times faster, and likely more for Spark/MLLib training multiple models. 
 
 '''Logistic Regression (dense) on 100 GB dataset'''
 
@@ -155,12 +158,12 @@ Notes<br/>
 |Data Throughput
 |Gflops
 |-
-|Spark/MLLib 0.9, 100 machines: 
-|1 target
-|46 secs
+|BIDMach 1 machine, 680 GPU: 
+|103 targets (OAA)
+|60 secs
 |1 pass
-|2 GB/s
-|2 gflops
+|1.3 GB/s
+|100 gflops
 |-
 |BIDMach, 1 machine MKL only:
 |103 targets (OAA)
@@ -169,12 +172,12 @@ Notes<br/>
 |160 MB/s
 |16 gflops
 |-
-|BIDMach 1 machine, 680 GPU: 
-|103 targets (OAA)
-|60 secs
+|Spark/MLLib 0.9, 100 machines: 
+|1 target
+|46 secs
 |1 pass
-|1.3 GB/s
-|100 gflops
+|2 GB/s
+|2 gflops
 |}
 
 OAA = One Against All, really 103 independent classifiers. The number of targets is the number of classes.
