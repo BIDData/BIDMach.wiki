@@ -177,7 +177,7 @@ This is based on a benchmark reported in [1]. The authors trained a single logis
 |Spark/MLLib 0.9, 100 machines: 
 |1 target
 |80 secs
-|10 passed
+|10 passes
 |2 GB/s
 |2 gflops
 |}
