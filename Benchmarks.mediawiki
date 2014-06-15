@@ -1,5 +1,5 @@
 ==Logistic Regression==
-This benchmark studies performance on classification tasks using logistic regression, one of the most common data analysis tasks. We concentrate on multi-model regression (computing many independent classifiers) which is again the most common use of classification (e.g. ad targeting systems, message classifiers, demographic classifiers). And also because single-target classifiers are inevitably I/O bound, and single-target performance isnt a good predictor on larger scale problems.
+This benchmark studies performance on classification tasks using logistic regression, one of the most common data analysis tasks. We concentrate on multi-model regression (computing many independent classifiers) which is probably the most common use of classification, at least in the a significant chunk of industry (e.g. ad targeting systems, message classifiers, demographic classifiers). And also because single-target classifiers are inevitably I/O bound, and single-target performance isnt a good predictor on larger scale problems.
 
 We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX-680 GPU, 64GB RAM, Redhat Enterprise Linux 6. This benchmark is for sparse data, which represents text, web, click, social media links etc. 
 
