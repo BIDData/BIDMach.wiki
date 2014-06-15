@@ -121,7 +121,7 @@ For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster th
 |1 pass
 |20 MB/s
 |15 mflops
-|0.850^2
+|0.850^3
 |-
 |Spark/MLLib 0.9: 
 |1 target: 
@@ -129,7 +129,7 @@ For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster th
 |10 passes
 |20 MB/s
 |15 mflops
-|0.885^2
+|0.885^3
 |-
 |Mahout: 
 |1 target: 
@@ -141,9 +141,9 @@ For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster th
 |}
 
 
-Notes
-# no minibatch option
-# Mahout accuracy did not improve after the first iteration. On inspection it looks like the model is being re-initialized at the start of each iteration.
+Notes<br/>
+3. no minibatch option<br/>
+4. Mahout accuracy did not improve after the first iteration. On inspection it looks like the model is being re-initialized at the start of each iteration.
 
 '''Logistic Regression (dense) on 100 GB dataset'''
 
