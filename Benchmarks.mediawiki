@@ -362,35 +362,35 @@ Notes: * Source:
 |Gflops
 |Gflops/W
 |-
-|MLLib: 
-|NI (5/19/2014)
-|
-|
-|
+|BIDMach: (680 GPU)
+| 23 secs
+|13 MB/s 
+|9 gflops
+|100
 |-
-|Mahout
-|10600 s
-|0.03 MB/s
-|0.03 gflops
-|
+|BIDMach: (MKL only) 
+|320 secs
+|1 MB/s
+|1 gflops
+|10
 |-
 |VW: 
 |330 secs
 |1 MB/s
 |1 gflops
+|10
+|-
+|Mahout
+|10600 s
+|0.03 MB/s
+|0.03 gflops
+|0.3
+|-
+|MLLib: 
+|NI (5/19/2014)
 |
-|-
-|BIDMach: (MKL only) 
-|320 secs
-|1 MB/s
-|0.7 gflops
-|0.01 Gflops/W
-|-
-|BIDMach: (680 GPU)
-| 23 secs
-|13 MB/s 
-|9 gflops
-|0.1 Gflops/W
+|
+|
 |}
 
 '''Latent Dirichlet Allocation (dense) on 1k x 100k block of RCV1, 256 dimensions, minibatch=1024, 3 passes'''
