@@ -66,6 +66,8 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 NI = Not Implemented.
 VW = Vowpal Wabbit
 
+For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster than Scikit learn, and two orders of magnitude faster than Vowpal Wabbit, the next-fastest system. 
+
 '''Logistic Regression (dense) on 1000 x 100000 block of RCV1, single machine'''
 
 {|
