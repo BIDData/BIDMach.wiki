@@ -1,7 +1,7 @@
 ==Logistic Regression==
 This benchmark studies performance on classification tasks using logistic regression, one of the most common data analysis tasks. We concentrate on multi-model regression (computing many independent classifiers) which is again the most common use of classification (e.g. ad targeting systems, message classifiers, demographic classifiers). And also because single-target classifiers are inevitably I/O bound, and single-target performance isnt a good predictor on larger scale problems.
 
-We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX-680 GPU, 64GB RAM, Redhat Enterprise Linux 6.
+We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX-680 GPU, 64GB RAM, Redhat Enterprise Linux 6. This benchmark is for sparse data, which represents text, web, click, social media links etc. 
 
 '''Logistic Regression (sparse) on 276k x 100000 block of RCV1, single machine'''
 
