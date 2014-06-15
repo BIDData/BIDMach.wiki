@@ -320,17 +320,11 @@ Another experiment reported in * below for Mahout and Spark, on a 40-node cluste
 |Gflops
 |Mflops/W
 |-
-|Mahout*       (40 machines)
-|2200 secs
-|50 MB/s
-|0.2
-|0.04
-|-
-|Spark/MLLib*  (40 machines)
-|1200 secs
-|100 MB/s
-|0.4 
-|0.12
+|BIDMach:  (1 mach, 680 GPU)
+|61 secs
+|2.5 GB/s
+|9
+|90
 |-
 |BIDMach: (1 mach, MKL only)
 |520 secs
@@ -338,11 +332,17 @@ Another experiment reported in * below for Mahout and Spark, on a 40-node cluste
 |1
 |10 
 |-
-|BIDMach:  (1 mach, 680 GPU)
-|61 secs
-|2.5 GB/s
-|9
-|100 
+|Spark/MLLib*  (40 machines)
+|1200 secs
+|100 MB/s
+|0.4 
+|0.12
+|-
+|Mahout*       (40 machines)
+|2200 secs
+|50 MB/s
+|0.2
+|0.05
 |}
 
 This is a larger problem, and so the overhead of distributed reduces in Spark and Mahout is reduced. Spark is about 2x faster than Mahout on this problem, while BIDMach on a GPU node is 20x faster than Spark on the cluster. In terms of Gflops/W, the performance gap is 1000x for Spark/BIDMach and 2000x for Mahout/BIDMach.
