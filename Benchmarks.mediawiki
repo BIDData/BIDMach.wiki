@@ -201,11 +201,10 @@ BIDMach on one GPU-accelerated node was slightly faster than Spark on the 100-no
 
 
 ==K-Means==
-'''K-Means clustering (sparse) on Reuters-21578, 256 dimensions, single machine'''
+'''K-Means clustering (sparse) on Reuters-21578, 256 dimensions, 5 passes, single machine'''
 
 {|
 |System
-|Passes
 |Time
 |Data Throughput
 |Gflops
@@ -213,24 +212,21 @@ BIDMach on one GPU-accelerated node was slightly faster than Spark on the 100-no
 |-
 |Mahout:
 |120 secs
-|?
-|3 MB/s
-|6 gflops  
-|0.05 Gflops/W
+|0.5 MB/s
+|0.1 gflops  
+|0.01
 |-
 |BIDMach: (MKL only) 
-|13 secs
-|10
+|6 secs
 |12 MB/s 
 |1.7 gflops
-|0.4 Gflops/W
+|0.02
 |-
 |BIDMach: (680 GPU) 
-|3 secs
-|10
+|1 secs
+|80 MB/s
 |8 gflops
-|15 GB/s
-|0.08 Gflops/W
+|0.08 
 |}
 
 '''K-Means clustering (dense) on 1k x 100k block of RCV1, 256 dimensions, 20 passes, single machine'''
