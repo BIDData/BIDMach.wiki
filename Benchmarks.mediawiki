@@ -150,6 +150,8 @@ This time there was again a two order-of-magnitude gap to the next-fastest syste
 
 '''Logistic Regression (dense) on 100 GB dataset'''
 
+This is based on a benchmark reported in [1]. The authors trained a single logistic model in 10 iterations over the data on a 100-node cluster. We assume this gave good convergence which is consistent with the experiment above (and the dataset it no longer available). The time for BIDMach to train 103 models is given below. Again we feel this is a more natural choice for real-world classification tasks, but in any case BIDMach on one machine was slightly faster than Spark on the 100-node cluster. 
+
 {|
 |System
 |Num Targets
@@ -174,8 +176,8 @@ This time there was again a two order-of-magnitude gap to the next-fastest syste
 |-
 |Spark/MLLib 0.9, 100 machines: 
 |1 target
-|46 secs
-|1 pass
+|80 secs
+|10 passed
 |2 GB/s
 |2 gflops
 |}
