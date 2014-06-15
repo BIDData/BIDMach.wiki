@@ -66,7 +66,11 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 NI = Not Implemented.
 VW = Vowpal Wabbit
 
-For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster than Scikit learn, and two orders of magnitude faster than Vowpal Wabbit, the next-fastest system. 
+Notes
+# minibatch size 1000
+# minibatch size 10000
+
+For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster than Scikit learn, and two orders of magnitude faster than Vowpal Wabbit, the next-fastest system. Note that performance is very sensitive to minibatch size. 
 
 '''Logistic Regression (dense) on 1000 x 100000 block of RCV1, single machine'''
 
@@ -138,8 +142,6 @@ For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster th
 
 
 Notes
-# minibatch size 1000
-# minibatch size 10000
 # no minibatch option
 # Mahout accuracy did not improve after the first iteration. On inspection it looks like the model is being re-initialized at the start of each iteration.
 
