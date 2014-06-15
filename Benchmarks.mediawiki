@@ -60,6 +60,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |
 |
 |
+|
 |}
 
 NI = Not Implemented.
