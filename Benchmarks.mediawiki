@@ -146,7 +146,7 @@ Notes<br/>
 3. no minibatch option<br/>
 4. Mahout accuracy did not improve after the first iteration. On inspection it looks like the model is being re-initialized at the start of each iteration.
 
-This time there was again a two order-of-magnitude gap to the next-fastest system, Vowpal Wabbit, which achieved the same accuracy in 1 pass over the data (accuracy did not improve beyond that value with more passes over the data). Scikit learn was about 300x slower, but did not reach the same level of accuracy. Spark/MLLib does not implement minibatch updates, and required about 10 passes over the dataset to reach the same output accuracy. Note also that Spark/MLLib did not support OAA classification and the results above are for training a single model while the other systems were training 103. So BIDMach must be at least 800x times faster, and likely more for Spark/MLLib training multiple models. 
+This time there was again a two order-of-magnitude gap to the next-fastest system, Vowpal Wabbit, which like BIDMach achieved the same accuracy in 1 pass over the data (accuracy did not improve beyond that value with more passes over the data). Scikit learn was about 300x slower, but did not reach the same level of accuracy. Spark/MLLib does not implement minibatch updates, and required about 10 passes over the dataset to reach the same output accuracy. Note also that Spark/MLLib did not support OAA classification and the results above are for training a single model while the other systems were training 103. So BIDMach must be at least 800x times faster, and likely more for Spark/MLLib training multiple models. 
 
 '''Logistic Regression (dense) on 100 GB dataset'''
 
