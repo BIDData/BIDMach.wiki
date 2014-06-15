@@ -262,7 +262,8 @@ This is another single-machine benchmark, this time using dense data.
 |}
 
 
-'''K-Means clustering (dense) on 10M x 13-element random vectors, 10 clusters, 10 passes *'''
+'''K-Means clustering (dense) on 10M x 13-element random vectors, 10 clusters, 10 passes'''
+This experiment was reported in * below for Mahout and Spark, using some randomly-generated data on a 40node cluster. We recreated the data, and ran the same experiment on a single node. 
 {|
 |System/config
 |Time
@@ -294,6 +295,8 @@ This is another single-machine benchmark, this time using dense data.
 |9 gflops
 |0.1 Gflops/W
 |}
+
+Spark/MLLib was about 5x faster than Mahout, but BIDMach was 70x faster than Spark when run on a GPU node. 
 
 '''K-Means clustering (dense) on 100M x 13-element random vectors, 10 clusters, 10 passes *'''
 {|
@@ -327,6 +330,8 @@ This is another single-machine benchmark, this time using dense data.
 |9 gflops
 |0.1 Gflops/W
 |}
+
+This is a larger problem, and so the overhead of distributed reduces in Spark and Mahout is reduced. Spark is about 2x faster than Mahout on this problem, while BIDMach on a GPU node is 20x faster than Spark on the cluster. 
 
 Notes: * Source:
 <code>http://apache-spark-user-list.1001560.n3.nabble.com/K-means-faster-on-Mahout-then-on-Spark-td3195.html</code>
