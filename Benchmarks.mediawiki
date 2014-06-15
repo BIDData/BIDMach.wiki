@@ -70,7 +70,7 @@ Notes
 # minibatch size 1000
 # minibatch size 10000
 
-For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster than Scikit learn, and two orders of magnitude faster than Vowpal Wabbit, the next-fastest system. Note that performance is very sensitive to minibatch size. 
+For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster than Scikit learn, and two orders of magnitude faster than Vowpal Wabbit, the next-fastest system. Note that performance is very sensitive to minibatch size. But for this dataset at least, BIDMach gave full accuracy at minibatch=10000. 
 
 '''Logistic Regression (dense) on 1000 x 100000 block of RCV1, single machine'''
 
@@ -83,45 +83,13 @@ For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster th
 |Gflops
 |Accuracy
 |-
-|Mahout: 
-|1 target: 
-|55 secs
-|1 pass
-|8 MB/s
-|6 mflops
-|0.85^4
-|-
-|Spark/MLLib 0.9: 
-|1 target: 
-|210 secs
-|10 passes
-|20 MB/s
-|15 mflops
-|0.885^2
-|-
-|Spark/MLLib 0.9: 
-|1 target:
-|20 secs
-|1 pass
-|20 MB/s
-|15 mflops
-|0.850^2
-|-
-|Scikit-Learn
+|BIDMach, (680 GPU):
 |103 targets (OAA): 
-|84 secs
-|? passes
-|? 
-|?
-|0.878
-|-
-|VW: 
-|103 targets (OAA): 
-|30 secs
+|0.3 secs
 |1 pass
-|13 MB/s
-|??
-|0.890
+|1300 MB/s
+|100 gflops
+|0.891^2
 |-
 |BIDMach, (MKL only): 
 |103 targets (OAA): 
@@ -131,13 +99,45 @@ For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster th
 |16 gflops
 |0.891^2
 |-
-|BIDMach, (680 GPU):
+|VW: 
 |103 targets (OAA): 
-|0.3 secs
+|30 secs
 |1 pass
-|1300 MB/s
-|100 gflops
-|0.891^2
+|13 MB/s
+|??
+|0.890
+|-
+|Scikit-Learn
+|103 targets (OAA): 
+|84 secs
+|? passes
+|? 
+|?
+|0.878
+|-
+|Spark/MLLib 0.9: 
+|1 target:
+|20 secs
+|1 pass
+|20 MB/s
+|15 mflops
+|0.850^2
+|-
+|Spark/MLLib 0.9: 
+|1 target: 
+|210 secs
+|10 passes
+|20 MB/s
+|15 mflops
+|0.885^2
+|-
+|Mahout: 
+|1 target: 
+|55 secs
+|1 pass
+|8 MB/s
+|6 mflops
+|0.85^4
 |}
 
 
