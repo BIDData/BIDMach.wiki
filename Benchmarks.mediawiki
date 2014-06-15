@@ -152,6 +152,9 @@ Again this time there was a two order-of-magnitude gap to the next-fastest syste
 
 This is based on a benchmark reported in [1]. The authors trained a single logistic model in 10 iterations over the data on a 100-node cluster. We assume this gave good convergence which is consistent with the experiment above.  
 
+[1] Matei Zaharia et al. "Resilient Distributed Datasets: A Fault-Tolerant Abstraction for In-Memory Cluster Computing", Usenix NSDI 2012. 
+
+
 {|
 |System
 |Num Targets
