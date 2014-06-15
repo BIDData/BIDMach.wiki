@@ -19,7 +19,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |5 secs 
 |1 pass
 |20 MB/s
-|10 gflops
+|10
 |100
 |-
 |BIDMach^2, (680 GPU)
@@ -27,7 +27,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |0.7 secs
 |1 pass
 |150 MB/s
-|11 gflops
+|11
 |100
 |-
 |BIDMach^1 (MKL only): 
@@ -35,7 +35,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |19 secs
 |1 pass
 |5 MB/s
-|0.4 gflops (measured)
+|0.4 (measured)
 |4
 |-
 |VW^3:
@@ -43,7 +43,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |44 secs, 
 |1 pass, 
 |2 MB/s
-|0.15 gflops (estimated)
+|0.15 (estimated)
 |1 (est.)
 |-
 |Scikit-Learn 
@@ -177,7 +177,7 @@ This is based on a benchmark reported in [1]. The authors trained a single logis
 |60 secs
 |1 pass
 |1.3 GB/s
-|100 gflops
+|100
 |1000
 |-
 |BIDMach, 1 machine MKL only:
@@ -185,7 +185,7 @@ This is based on a benchmark reported in [1]. The authors trained a single logis
 |400 secs
 |1 pass
 |160 MB/s
-|16 gflops
+|16
 |160
 |-
 |BIDMach 1 machine, 680 GPU: 
@@ -193,7 +193,7 @@ This is based on a benchmark reported in [1]. The authors trained a single logis
 |20 secs
 |1 pass
 |4 GB/s
-|3 gflops
+|3
 |30
 |-
 |Spark/MLLib 0.9, 100 machines: 
@@ -201,7 +201,7 @@ This is based on a benchmark reported in [1]. The authors trained a single logis
 |80 secs
 |10 passes
 |2 GB/s
-|2 gflops
+|2
 |0.2
 |}
 
@@ -227,19 +227,19 @@ This example uses the dataset in Mahout's examples directory, which is a sparse 
 |BIDMach: (680 GPU) 
 |1 secs
 |80 MB/s
-|8 gflops
+|8
 |80 
 |-
 |BIDMach: (MKL only) 
 |6 secs
 |12 MB/s 
-|1.7 gflops
+|1.7
 |20
 |-
 |Mahout:
 |120 secs
 |0.5 MB/s
-|0.1 gflops  
+|0.1 
 |1
 |}
 
@@ -258,19 +258,19 @@ This is another single-machine benchmark, this time using dense data.
 |BIDMach: (680 GPU) 
 |7 secs
 |180 MB/s
-|280 gflops
+|280
 |3000
 |-
 |BIDMach: (MKL only) 
 |47 secs
 |25 MB/s 
-|50 gflops
+|50
 |500
 |-
 |MLLib:
 |315 secs
 |3 MB/s
-|6 gflops  
+|6
 |60 
 |}
 
@@ -287,25 +287,25 @@ This experiment was reported in * below for Mahout and Spark, using some randoml
 |BIDMach:  (1 mach, 680 GPU)
 |6 secs
 |2.5 GB/s
-|9 gflops
+|9
 |90
 |-
 |BIDMach: (1 mach, MKL only)  
 |53 secs
 |250 MB/s
-|1 gflops
+|1
 |10
 |-
 |Spark/MLLib*  (40 machines)
 |138 secs
 |100 MB/s
-|0.4 gflops
+|0.4
 |0.1
 |-
 |Mahout*       (40 machines)   
 |602 secs
 |20 MB/s
-|0.09 gflops
+|0.09
 |0.02
 |}
 
@@ -318,31 +318,31 @@ Another experiment reported in * below for Mahout and Spark, on a 40-node cluste
 |Time
 |Throughput
 |Gflops
-|Gflops/W
+|Mflops/W
 |-
 |Mahout*       (40 machines)
 |2200 secs
 |50 MB/s
-|0.2 gflops
-|0.04 Mflops/W
+|0.2
+|0.04
 |-
 |Spark/MLLib*  (40 machines)
 |1200 secs
 |100 MB/s
-|0.4 gflops
-|0.12 Mflops/W
+|0.4 
+|0.12
 |-
 |BIDMach: (1 mach, MKL only)
 |520 secs
 |250 MB/s
-|1 gflops
-|0.01 Gflops/W
+|1
+|10 
 |-
 |BIDMach:  (1 mach, 680 GPU)
 |61 secs
 |2.5 GB/s
-|9 gflops
-|0.1 Gflops/W
+|9
+|100 
 |}
 
 This is a larger problem, and so the overhead of distributed reduces in Spark and Mahout is reduced. Spark is about 2x faster than Mahout on this problem, while BIDMach on a GPU node is 20x faster than Spark on the cluster. In terms of Gflops/W, the performance gap is 1000x for Spark/BIDMach and 2000x for Mahout/BIDMach.
@@ -360,7 +360,7 @@ Notes: * Source:
 |Time
 |Data Throughput
 |Gflops
-|Gflops/W
+|Mflops/W
 |-
 |BIDMach: (680 GPU)
 | 23 secs
