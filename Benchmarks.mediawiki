@@ -173,14 +173,6 @@ This is based on a benchmark reported in [1]. The authors trained a single logis
 |Mflops/W
 |-
 |BIDMach 1 machine, 680 GPU: 
-|1 target
-|20 secs
-|1 pass
-|4 GB/s
-|3 gflops
-|30
-|-
-|BIDMach 1 machine, 680 GPU: 
 |103 targets (OAA)
 |60 secs
 |1 pass
@@ -195,6 +187,14 @@ This is based on a benchmark reported in [1]. The authors trained a single logis
 |160 MB/s
 |16 gflops
 |160
+|-
+|BIDMach 1 machine, 680 GPU: 
+|1 target
+|20 secs
+|1 pass
+|4 GB/s
+|3 gflops
+|30
 |-
 |Spark/MLLib 0.9, 100 machines: 
 |1 target
