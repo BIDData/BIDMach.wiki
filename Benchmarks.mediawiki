@@ -43,7 +43,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |44 secs, 
 |1 pass, 
 |2 MB/s
-|0.15 (estimated)
+|0.15
 |1 (est.)
 |-
 |Scikit-Learn 
