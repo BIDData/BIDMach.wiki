@@ -321,7 +321,7 @@ This experiment was reported in [2] below for Mahout and Spark, using some rando
 |0.02
 |}
 
-Spark/MLLib was about 5x faster than Mahout, but BIDMach was 70x faster than Spark when run on a GPU node. Measured in terms of Gflops/W, the performance gap is 1000x for BIDMach/Spark and 5000x for BIDMach/Mahout.
+Spark/MLLib was about 5x faster than Mahout, but BIDMach was 70x faster than Spark when run on a GPU node. Measured in terms of Mflops/W, the performance gap is 1000x for BIDMach/Spark and 5000x for BIDMach/Mahout.
 
 '''K-Means distributed clustering (dense) on 100M x 13-element random vectors, 10 clusters, 10 passes'''
 Another experiment reported in [2] below for Mahout and Spark, on a 40-node cluster. The dataset is larger this time, and the distributed system performance is better. 
@@ -357,7 +357,7 @@ Another experiment reported in [2] below for Mahout and Spark, on a 40-node clus
 |0.05
 |}
 
-This is a larger problem, and so the overhead of distributed reduces in Spark and Mahout is reduced. Spark is about 2x faster than Mahout on this problem, while BIDMach on a GPU node is 20x faster than Spark on the cluster. In terms of Gflops/W, the performance gap is 1000x for Spark/BIDMach and 2000x for Mahout/BIDMach.
+This is a larger problem, and so the overhead of distributed reduces in Spark and Mahout is reduced. Spark is about 2x faster than Mahout on this problem, while BIDMach on a GPU node is 20x faster than Spark on the cluster. In terms of Mflops/W, the performance gap is 1000x for Spark/BIDMach and 2000x for Mahout/BIDMach.
 
 [2] <code>http://apache-spark-user-list.1001560.n3.nabble.com/K-means-faster-on-Mahout-then-on-Spark-td3195.html</code>
 
