@@ -241,6 +241,7 @@ This example uses the dataset in Mahout's examples directory, which is a sparse 
 |3 MB/s
 |0.5
 |5
+|-
 |Mahout:
 |120 secs
 |0.5 MB/s
