@@ -232,21 +232,21 @@ This example uses the dataset in Mahout's examples directory, which is a sparse 
 |-
 |BIDMach: (MKL only) 
 |6 secs
-|12 MB/s 
-|1.7
-|20
+|13 MB/s 
+|1.3
+|13
 |-
 |Scikit-Learn
 |22 secs
-|3 MB/s
-|0.5
-|5
+|4 MB/s
+|0.4
+|4
 |-
 |Mahout:
 |120 secs
-|0.5 MB/s
-|0.1 
-|1
+|0.6 MB/s
+|0.06 
+|0.6
 |}
 
 On a single GPU-accelerated machine, BIDMach is 100x faster than Mahout for this problem. 
