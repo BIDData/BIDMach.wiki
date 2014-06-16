@@ -267,6 +267,12 @@ This is another single-machine benchmark, this time using dense data.
 |50
 |500
 |-
+|Scikit-Learn
+|130 secs
+|10 MB/s
+|20
+|200
+|-
 |MLLib:
 |315 secs
 |3 MB/s
