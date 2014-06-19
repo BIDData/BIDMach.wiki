@@ -398,6 +398,7 @@ This is a larger problem, and so the overhead of distributed reduces in Spark an
 |0.3
 |}
 
+<!--
 '''Latent Dirichlet Allocation (dense) on 1k x 100k block of RCV1, 256 dimensions, minibatch=1024, 3 passes'''
 
 {|
@@ -419,6 +420,7 @@ This is a larger problem, and so the overhead of distributed reduces in Spark an
 |93
 |1000
 |-
+-->
 
 ==PageRank==
 
