@@ -381,21 +381,21 @@ To the best of our knowledge, 3. was the fastest single-machine implementation o
 |Gflops
 |Mflops/W
 |-
-|BIDMach online VB
+|BIDMach online VB (680 GPU)
 |40 secs
 |2
 |40 MB/s
 |25
 |250
 |-
-|BIDMach Cooled GS
+|BIDMach Cooled GS (680 GPU)
 |90 secs
 |3
 |20 MB/s
 |30
 |300
 |-
-|BIDMach batch VB
+|BIDMach batch VB (690 GPU)
 |400 secs
 |20
 |50 MB/s
