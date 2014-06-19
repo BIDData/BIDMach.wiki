@@ -249,7 +249,7 @@ val (nn, opts) = SFA.learner(a, k)
 </pre>
 The results are also in the same format as in <code>LDA</code>.
 ===Non-negative Matrix Factorization (NMF)===
-The usage of NMF model is the same as <a href="#Latent_Dirichlet_Allocation_LDA">LDA</a>, except that you need to replace model name <code>LDA</code> with <code>NMF</code>. For example, you can create a NMF learner with
+The usage of NMF model is the same as <a href="#Latent_Dirichlet_Allocation_LDA">LDA</a>. For example, you can create a NMF learner with
 <pre>
 val (nn, opts) = NMF.learner(a, k)
 </pre>
