@@ -550,7 +550,7 @@ models. In Proceedings of the fifth ACM international conference on Web search a
 ==PageRank==
 The benchmarks so far have been on problems that involve "small" models in the Megabyte range. Many other problems are naturally "graph" problems that don't decompose into minibatches. These problems typically decompose into a Map operation and an Allreduce (a special kind of allreduce where data is redistributed^(1)). Most data frameworks (Hadoop, Spark, Graphlab) use a reduce operation which isnt scalable [2]. In these systems, messages are exchanged all-to-all in a network with N nodes, and message size shrinks as O(1/N) (fixed amount of data per node) or O(1/N^2) (fixed total dataset size). Eventually messages become too small to be sent efficiently. Butterfly Allreduce primitives overcome this problem [1], [2], and provide benefits of error-tolerance and speed. 
 
-The table below shows the performance of BIDMach running on a cluster of 64 nodes, for one iteration of the PageRank algorithm. The first benchmark is for the Twitter Followers graph, a Power-law graph with 40 million vertices and 1.4 billion edges.
+The table below shows the performance of BIDMach running on a cluster of 64 nodes, for one iteration of the PageRank algorithm, using the "Kylix" allreduce primitive [2]. The first benchmark is for the Twitter Followers graph, a Power-law graph with 40 million vertices and 1.4 billion edges.
 
 {|
 |System
@@ -559,7 +559,7 @@ The table below shows the performance of BIDMach running on a cluster of 64 node
 |BIDMach/Kylix (64 nodes)
 |0.5 secs
 |-
-|GraphLab (64 nodes)
+|PowerGraph (64 nodes)
 |3.6 secs 
 |-
 |Hadoop (64 nodes)
@@ -575,12 +575,14 @@ The second benchmark is for the Yahoo Altavista Web crawl, a Power-law graph wit
 |BIDMach/Kylix (64 nodes)
 |2.5 secs
 |-
-|GraphLab (64 nodes)
+|PowerGraph (64 nodes)
 |7 secs
 |-
 |Hadoop (64 nodes)
 |1000
 |}
+
+BIDMach with Kylix is 3-7x faster than the next-fastest system for this problem, PowerGraph. This gap should grow on larger size clusters thanks to the better asymptotic performance of butterflys. 
 
 [1] Huasha Zhao and John Canny, Butterfly Mixing: Accelerating Incremental-Update Algorithms on Clusters, Proc. 2013 SIAM International Conference on Data Mining (SDM 2013)
 
