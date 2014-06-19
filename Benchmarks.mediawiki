@@ -556,13 +556,13 @@ The table below shows the performance of BIDMach running on a cluster of 64 node
 |System
 |Time
 |-
-|BIDMach/Kylix
+|BIDMach/Kylix (64 nodes)
 |0.5 secs
 |-
-|GraphLab
-|3.6 secs
+|GraphLab (64 nodes)
+|3.6 secs 
 |-
-|Hadoop
+|Hadoop (64 nodes)
 |250
 |}
 
@@ -572,13 +572,13 @@ The second benchmark is for the Yahoo Altavista Web crawl, a Power-law graph wit
 |System
 |Time
 |-
-|BIDMach/Kylix
+|BIDMach/Kylix (64 nodes)
 |2.5 secs
 |-
-|GraphLab
+|GraphLab (64 nodes)
 |7 secs
 |-
-|Hadoop
+|Hadoop (64 nodes)
 |1000
 |}
 
