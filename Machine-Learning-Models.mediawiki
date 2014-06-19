@@ -253,7 +253,22 @@ The usage of NMF model is the same as <a href="#Latent_Dirichlet_Allocation_LDA"
 <pre>
 val (nn, opts) = NMF.learner(a, k)
 </pre>
-The results are also in the same format as in <code>LDA</code>.
+The main options are:
+<pre>
+dim(256): Model dimension
+uiter(5): Number of iterations on one block of data
+uprior(0.01f): Prior on the user (datasource) factor
+mprior(0.0001f): Prior on the model
+NMFeps(1e-9): A safety floor constant
+</pre>
+
+Other key parameters inherited from the learner, datasource and updater:
+<pre>
+batchSize: the number of samples processed in a minibatch
+power(0.3f): the exponent of the moving average of online learning
+npasses(2): number of complete passes over the dataset
+</pre>
+
 
 ==Random Forests==
 Coming Soon
