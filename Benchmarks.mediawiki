@@ -364,7 +364,7 @@ This is a larger problem, and so the overhead of distributed reduces in Spark an
 
 ==Latent Dirichlet Allocation (LDA)==
 
-'''Latent Dirichlet Allocation (sparse) on the NY Times dataset.''' BIDMach includes several implementations of LDA: An online Variational Bayes (VB) [3], a batch variational Bayes [1], and a "cooled" Gibbs sampler implementation which is described in a forthcoming paper [6]. We compare against 4 systems:
+'''Latent Dirichlet Allocation (sparse) on the NY Times dataset.''' BIDMach includes several implementations of LDA: An online Variational Bayes (VB) [3], a batch variational Bayes [1], and a "cooled" Gibbs sampler implementation which is described in a forthcoming paper [6]. We compared against 4 systems, which are all custom LDA implementations:
 
 # David's Blei's original C++ implementation of VB [1]
 # Thomas Hoffmann's implementation of Collapsed Gibbs Sampling in Matlab/C [2]
