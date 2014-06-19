@@ -187,13 +187,15 @@ Note that factorization machines currently only support singe-target predictions
 
 ==Factor Models==
 ===Latent Dirichlet Allocation (LDA)===
-We currently have two implementations of LDA: <code> BIDMach.models.LDA </code> uses Variational Bayes method for model inference and parameter estimation, and <code> BIDMach.models.LDAgibbs </code> uses Gibbs sampling. The usage of the two models are the same with a few exceptions in setting the model options. The following code creates a learner and the associated options for LDA. 
+We currently have two models for LDA: <code> BIDMach.models.LDA </code> uses Variational Bayes method for model inference and parameter estimation, and <code> BIDMach.models.LDAgibbs </code> uses Gibbs sampling. In addition, the Variational Bayes model supports both batch and minibatch updates, so effectively there are 3 LDA algorithms available. The usage of the algorithms are the same with a few exceptions in setting the model options. The following code creates a learner and the associated options for LDA. 
 <pre>
 val (nn, opts) = LDA.learner(a, k)
 or 
+val (nn, opts) = LDA.learnBatch(a, k)
+or 
 val (nn, opts) = LDAgibbs.learner(a, k)
 </pre>
-The required input <b>a</b> is m-by-n sparse matrix (word-doc-counts). m is the dimension of features and n is the dimension of examples. For topic model, m is number of word and n is number of document. Input <b>k</b> is optional and is the dimension of the model. For details on how to create a sparse matrix, please refer to <a href="https://github.com/BIDData/BIDMach/wiki/Data-Wrangling">Data Wrangling</a> (Directly create sparse matrix from a structured file) or <a href=#Creating_Test_Matrices>Creating Test Matrices</a> 
+The required input <b>a</b> is m-by-n sparse matrix (word-doc-counts). m is the number of features and n is the number of examples. For topic model, m is number of words and n is number of documents. Input <b>k</b> is optional and is the dimension of the model. 
 
 To see all the parameters of the learner:
 <pre>
@@ -210,7 +212,9 @@ To get the results of the learner:
 nn.modelmats(0): the topic-word matrix, one topic per row.
 nn.datamats(1): the factorized topic-document matrix, one document per column.
 </pre>
-Hint: Make sure that opts.putBack is set to 1 if you want to store the topic-document matrix in nn.datamats(1). Since for large scale dataset, this is not always the default option.
+and you will probably want to wrap a call to <code>FMat(...)</code> around each of these expressions in order to get the result as a float matrix.
+
+Hint: Make sure that opts.putBack is set to 1 if you want to store the topic-document matrix in nn.datamats(1). 
 
 You can go to <a href="#Saving_your_results">Saving your results</a> to see how to save your results.
 
@@ -219,6 +223,7 @@ Here are the key parameters for <code>LDA</code> and <code>LDAgibbs</code>. Defa
 dim(256): Model dimension
 uiter(5): Number of iterations on one block of data
 alpha(0.001f): Dirichlet document-topic prior
+beta(0.0001f): Dirichlet word-topic prior
 
 * Other key parameters inherited from the learner, datasource and updater:
 blockSize: the number of samples processed in a block
@@ -233,7 +238,6 @@ exppsi(true): Apply exp(psi(X)) if true, otherwise just use X
 
 Specialized parameters for <code>LDAgibbs</code>
 <pre>
-beta(0.0001f): Dirichlet word-topic prior
 m(100): number of samples (per word) taken for each pass through the data
 </pre>
 
