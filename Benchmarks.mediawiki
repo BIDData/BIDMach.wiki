@@ -424,6 +424,31 @@ To the best of our knowledge, 3. was the fastest single-machine implementation o
 |0.08
 |}
 
+To compare with the Yahoo_LDA cluster algorithm [5] which used proprietary news articles, we constructed a repeating stream of NYTimes articles as per [5]. There were two problem instances, first for 200 million articles:
+
+{|
+|System
+|Time
+|Iterations
+|Data Throughput
+|Gflops
+|Mflops/W
+|-
+|BIDMach Cooled GS
+|30,000 secs
+|2
+|10 MB/s
+|30
+|300
+|-
+|Yahoo_LDA (100 nodes)
+|120,000 secs
+|1000
+|1300 MB/s
+|8 (est.)
+|0.8
+|}
+
 [1] D. M. Blei, A. Y. Ng, and M. I. Jordan. Latent dirichlet allocation. the Journal of machine Learning
 research, 3:993–1022, 2003.
 
