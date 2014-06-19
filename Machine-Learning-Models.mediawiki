@@ -282,6 +282,11 @@ val (nn, opts) = KMeans.learner(a, k)
 </pre>
 Where k is the number of clusters. And if you have <b>n</b> data points in <b>d</b> dimension, then the data matrix <b>a</b> should be a <b>d</b>*<b>n</b> matrix.
 
+KMeans is currently a simple implementation that runs for a fixed number of iterations selected by
+<pre>
+opts.npasses
+</pre>
+
 ===PAM Clustering===
 
 ==Tips==
