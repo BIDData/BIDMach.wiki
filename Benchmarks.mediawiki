@@ -395,7 +395,7 @@ To the best of our knowledge, 3. was the fastest single-machine implementation o
 |30
 |300
 |-
-|BIDMach batch VB (690 GPU)
+|BIDMach batch VB (680 GPU)
 |400 secs
 |20
 |50 MB/s
