@@ -364,6 +364,51 @@ This is a larger problem, and so the overhead of distributed reduces in Spark an
 
 ==Latent Dirichlet Allocation (LDA)==
 
+'''Latent Dirichlet Allocation (sparse) on the NY Times dataset.''' BIDMach includes several implementations of LDA: An online Variational Bayes (VB) [3], a batch variational Bayes [1], and a "cooled" Gibbs sampler implementation which is described in a forthcoming paper [6]. We compare against 4 systems:
+
+# David's Blei's original C++ implementation of VB [1]
+# Thomas Hoffmann's implementation of Collapsed Gibbs Sampling in Matlab/C [2]
+# Yan et al.'s implementation of online VB with GPU acceleration [4]
+# Ahmed et al.'s implementation of VB using a customized cluster implementation [5]
+
+To the best of our knowledge, 3. was the fastest single-machine implementation of LDA, and 4. was the fastest cluster implementation. 
+
+{|
+|System
+|Time
+|Data Throughput
+|Gflops
+|Mflops/W
+|-
+|BIDMach online VB
+|40
+|BIDMach Cooled GS
+|90
+|BIDMach batch VB
+|400
+|Yan GPU online VB
+|
+|Blei batch VB
+|252000
+|Hoffman Collapsed GS
+|225000
+
+[1] D. M. Blei, A. Y. Ng, and M. I. Jordan. Latent dirichlet allocation. the Journal of machine Learning
+research, 3:993–1022, 2003.
+
+[2] T. L. Griffiths and M. Steyvers. Finding scientific topics. Proceedings of the National academy of Sciences of the United States of America, 101(Suppl 1):5228–5235, 2004.
+
+[3] M. D. Hoffman, D. M. Blei, and F. R. Bach. Online learning for latent dirichlet allocation. In NIPS,
+volume 2, page 5, 2010.
+
+[4] F. Yan, N. Xu, and Y. Qi. Parallel inference for latent dirichlet allocation on graphics processing units. In
+NIPS, volume 9, pages 2134–2142, 2009.
+
+[5] A. Ahmed, M. Aly, J. Gonzalez, S. Narayanamurthy, and A. J. Smola. Scalable inference in latent variable
+models. In Proceedings of the fifth ACM international conference on Web search and data mining, pages 123–132. ACM, 2012.
+
+[6] Zhao, H. and Canny, J. Cooled Gibbs Parameter Estimation, (under review) 2014. 
+
 '''Latent Dirichlet Allocation (sparse) on 276k x 100000 block of RCV1, 256 dimensions, minibatch=1024, 3 passes'''
 
 {|
