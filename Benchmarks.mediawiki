@@ -368,7 +368,7 @@ This is a larger problem, and so the overhead of distributed reduces in Spark an
 
 # David's Blei's original C++ implementation of VB [1]
 # Thomas Hoffmann's implementation of Collapsed Gibbs Sampling in Matlab/C [2]
-# Yan et al.'s implementation of online VB with GPU acceleration [4]
+# Yan et al.'s implementation of Collapsed Gibbs Sampling with GPU acceleration [4]
 # Ahmed et al.'s implementation of VB using a customized cluster implementation [5]
 
 To the best of our knowledge, 3. was the fastest single-machine implementation of LDA other than BIDMach, and 4. was the fastest cluster implementation. All systems were trained to convergence for that algorithm. Not all reached the same level of perplexity, and cooled GS reached the highest perplexity score [6]. 
