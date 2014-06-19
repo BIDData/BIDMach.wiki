@@ -371,47 +371,54 @@ This is a larger problem, and so the overhead of distributed reduces in Spark an
 # Yan et al.'s implementation of online VB with GPU acceleration [4]
 # Ahmed et al.'s implementation of VB using a customized cluster implementation [5]
 
-To the best of our knowledge, 3. was the fastest single-machine implementation of LDA other than BIDMach, and 4. was the fastest cluster implementation. 
+To the best of our knowledge, 3. was the fastest single-machine implementation of LDA other than BIDMach, and 4. was the fastest cluster implementation. All systems were trained to convergence for that algorithm. Not all reached the same level of perplexity, and cooled GS reached the highest perplexity score [6]. 
 
 {|
 |System
 |Time
+|Iterations
 |Data Throughput
 |Gflops
 |Mflops/W
 |-
 |BIDMach online VB
 |40 secs
+|2
 |40 MB/s
 |25
 |250
 |-
 |BIDMach Cooled GS
 |90 secs
+|3
 |20 MB/s
 |30
 |300
 |-
 |BIDMach batch VB
 |400 secs
+|20
 |50 MB/s
 |25
 |250
 |-
 |Yan GPU Collapsed GS
 |5400 secs
+|1000
 |100 MB/s
 |0.4 (est.)
 |4
 |-
 |Blei batch VB
 |252000 secs
+|20
 |0.1 MB/s
 |0.05 (est.)
 |0.5
 |-
 |Griffiths Collapsed GS
 |225000 secs
+|1000
 |2 MB/s
 |8 Mflops (est.)
 |0.08
