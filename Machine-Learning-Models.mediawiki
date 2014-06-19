@@ -226,9 +226,9 @@ alpha(0.001f): Dirichlet document-topic prior
 beta(0.0001f): Dirichlet word-topic prior
 
 * Other key parameters inherited from the learner, datasource and updater:
-blockSize: the number of samples processed in a block
+batchSize: the number of samples processed in a minibatch
 power(0.3f): the exponent of the moving average of online learning
-npasses(10): number of complete passes over the dataset
+npasses(2): number of complete passes over the dataset
 </pre>
 
 Specialized parameters for <code>LDA</code>
