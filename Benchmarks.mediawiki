@@ -487,7 +487,7 @@ NIPS, volume 9, pages 2134–2142, 2009.
 [5] A. Ahmed, M. Aly, J. Gonzalez, S. Narayanamurthy, and A. J. Smola. Scalable inference in latent variable
 models. In Proceedings of the fifth ACM international conference on Web search and data mining, pages 123–132. ACM, 2012.
 
-[6] Zhao, H. and Canny, J. Cooled Gibbs Parameter Estimation, (under review) 2014. 
+[6] H. Zhao, and J. Canny, Cooled Gibbs Parameter Estimation, (under review) 2014. 
 
 '''Latent Dirichlet Allocation (sparse) on 276k x 100000 block of RCV1, 256 dimensions, minibatch=1024, 3 passes''' This is a smaller-scale experiment with some other systems, which also measures the GPU version of BIDMach against the no-GPU version. 
 
