@@ -398,14 +398,23 @@ To the best of our knowledge, 3. was the fastest single-machine implementation o
 |25
 |250
 |-
-|Yan GPU online VB
-|
+|Yan GPU Collapsed GS
+|5400
+|100 MB/s
+|0.4 (est.)
+|4
 |-
 |Blei batch VB
 |252000
+|0.1 MB/s
+|0.05 (est.)
+|0.5
 |-
-|Hoffman Collapsed GS
+|Griffiths Collapsed GS
 |225000
+|2 MB/s
+|8 Mflops (est.)
+|0.08
 |}
 
 [1] D. M. Blei, A. Y. Ng, and M. I. Jordan. Latent dirichlet allocation. the Journal of machine Learning
