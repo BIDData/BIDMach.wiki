@@ -287,7 +287,9 @@ KMeans is currently a simple implementation that runs for a fixed number of iter
 opts.npasses
 </pre>
 
+<!--
 ===PAM Clustering===
+-->
 
 ==Tips==
 
