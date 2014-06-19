@@ -582,7 +582,7 @@ The second benchmark is for the Yahoo Altavista Web crawl, a Power-law graph wit
 |1000
 |}
 
-BIDMach with Kylix is 3-7x faster than the next-fastest system for this problem, PowerGraph. This gap should grow on larger size clusters thanks to the better asymptotic performance of butterflys. 
+BIDMach with Kylix is 3-7x faster than the next-fastest system for this problem, PowerGraph, on a 64-node cluster. This gap should grow on larger clusters thanks to the better asymptotic performance of butterflys. 
 
 [1] Huasha Zhao and John Canny, Butterfly Mixing: Accelerating Incremental-Update Algorithms on Clusters, Proc. 2013 SIAM International Conference on Data Mining (SDM 2013)
 
