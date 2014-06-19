@@ -237,7 +237,7 @@ beta(0.0001f): Dirichlet word-topic prior
 m(100): number of samples (per word) taken for each pass through the data
 </pre>
 
-===SFA: Sparse Factor Analysis (similar to ALS)===
+===SFA: Sparse Factor Analysis (equivalent to ALS)===
 Sparse Factor Analysis is a popular model for collaborative filtering. It is often referred to as ALS (Alternating Least Squares) which is an algorithm rather than a model. ALS is actually a very slow way to implement SFA. We use instead a gradient method with CG solver (should be preconditioned CG soon). 
 Construction of SFA models is similar to <a href="#Latent_Dirichlet_Allocation_LDA">LDA</a>. For example, you can create a SFA learner with
 <pre>
