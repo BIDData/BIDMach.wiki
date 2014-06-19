@@ -489,7 +489,7 @@ models. In Proceedings of the fifth ACM international conference on Web search a
 
 [6] Zhao, H. and Canny, J. Cooled Gibbs Parameter Estimation, (under review) 2014. 
 
-'''Latent Dirichlet Allocation (sparse) on 276k x 100000 block of RCV1, 256 dimensions, minibatch=1024, 3 passes'''
+'''Latent Dirichlet Allocation (sparse) on 276k x 100000 block of RCV1, 256 dimensions, minibatch=1024, 3 passes''' This is a smaller-scale experiment with some other systems, which also measures the GPU version of BIDMach against the no-GPU version. 
 
 {|
 |System
