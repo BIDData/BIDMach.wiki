@@ -562,7 +562,7 @@ The table below shows the performance of BIDMach running on a cluster of 64 node
 |PowerGraph (64 nodes)
 |3.6 secs 
 |-
-|Hadoop (64 nodes)
+|Hadoop (90 nodes)
 |250
 |}
 
@@ -578,7 +578,7 @@ The second benchmark is for the Yahoo Altavista Web crawl, a Power-law graph wit
 |PowerGraph (64 nodes)
 |7 secs
 |-
-|Hadoop (64 nodes)
+|Hadoop (90 nodes)
 |1000
 |}
 
