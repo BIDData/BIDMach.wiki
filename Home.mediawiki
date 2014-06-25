@@ -24,9 +24,9 @@ BIDMach is built on a sister library called [https://github.com/BIDData/BIDMat B
 
 [[Updaters]]
 
+<!--
 [[Rolling Your Own Models]]
 
-<!-- 
 [[Butterfly Mixing]]
 
 [[Sparse Allreduce]]
