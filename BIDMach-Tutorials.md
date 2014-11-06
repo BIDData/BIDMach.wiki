@@ -10,3 +10,5 @@ which brings up an IScala notebook with a directory of the tutorials. Click on o
 
 [Introduction to BIDMach](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/BIDMach_intro.ipynb)
 
+[Basic Algorithms in BIDMach](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/BIDMach_basic_algorithms.ipynb)
+
