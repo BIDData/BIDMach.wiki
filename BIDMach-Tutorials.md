@@ -12,3 +12,5 @@ which brings up an IScala notebook with a directory of the tutorials. Click on o
 
 [Basic Algorithms in BIDMach](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/BIDMach_basic_algorithms.ipynb)
 
+[Naive Bayes and Logistic Regression](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/NBandLR.ipynb)
+
