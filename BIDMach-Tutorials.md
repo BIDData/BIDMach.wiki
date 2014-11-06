@@ -7,3 +7,6 @@ which brings up an IScala notebook with a directory of the tutorials. Click on o
 ## View Tutorials with NBViewer
 
 [Introduction to Scala](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/Scala_intro.ipynb)
+
+[Introduction to BIDMach](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/BIDMach_intro.ipynb)
+
