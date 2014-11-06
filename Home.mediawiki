@@ -1,5 +1,5 @@
 =BIDMach Library Documentation=
-==*New* Tutorials in IScala==
+==New: Tutorials in IScala==
 [[BIDMach Tutorials]]
 
 ==Overview==
