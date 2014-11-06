@@ -14,3 +14,5 @@ which brings up an IScala notebook with a directory of the tutorials. Click on o
 
 [Naive Bayes and Logistic Regression](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/NBandLR.ipynb)
 
+[Machine Learning at Scale, part I](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/MLscalePart1.ipynb)
+
