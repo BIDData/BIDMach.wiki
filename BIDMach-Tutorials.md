@@ -1,4 +1,6 @@
-These tutorials are included in the BIDMach distribution under BIDMach/tutorials. To run them, cd to the tutorials directory and type:
+These tutorials are included in the BIDMach distribution under BIDMach/tutorials. They use datasets that should be installed in BIDMach/data by scripts in BIDMach/scripts. e.g. to install and preprocess pubmed data, call BIDMach/scripts/getpubmed.sh
+
+To run the notebooks, cd to BIDMach/tutorials and type:
 <pre>
 bidmach notebook
 </pre>
