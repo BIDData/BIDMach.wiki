@@ -1,4 +1,4 @@
-These tutorials are included in the BIDMach distribution under BIDMach/tutorials. They use datasets that should be installed in BIDMach/data by scripts in BIDMach/scripts. e.g. to install and preprocess pubmed data, call BIDMach/scripts/getpubmed.sh
+These tutorials are included in the BIDMach distribution under BIDMach/tutorials. They use datasets that can be installed in BIDMach/data by scripts in BIDMach/scripts. e.g. to install and preprocess pubmed data, call BIDMach/scripts/getpubmed.sh
 
 The tutorials use [IScala](https://github.com/mattpap/IScala), which is a scala kernel that runs under IPython. You need to install [IPython](http://ipython.org/) first. An IScala jar is included with BIDMach, so you dont need to install it separately. 
 
