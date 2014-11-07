@@ -1,11 +1,11 @@
 ==Prerequisites==
 
 The executable bundles for BIDMach are available from the main project Blog site
-[http://bid2.berkeley.edu/bid-data-project/download/ here]. The only prerequisites for the full bundles are a Java 7 runtime. The "thin" bundles also require an installation of Scala and of the CUDA SDK.
+[http://bid2.berkeley.edu/bid-data-project/download/ here]. The only prerequisites for the full bundles are a Java 7 runtime. The "thin" bundles also require an installation of the CUDA SDK for GPU use.
 
 To benefit from the native libraries you need a compatible CPU/OS and GPU. CPU native libraries were built for 64-bit IA (Intel Architecture) machines using the Intel Compiler on Windows, Linux and Mac. To use GPU acceleration you need an NVIDIA Fermi or later architecture (GTX 500 or higher) that supports CUDA. A number of advanced kernels only run on Kepler (GTX 600 or higher). We have tested BIDMach on 
 * Windows 7, 8 and 8.1 64-bit
-* Linux Redhat Enterprise 6.2 and Amazon Linux
+* Linux Redhat Enterprise 6.2, Amazon Linux and Ubuntu
 * Mac OS 10.5 - 10.9
 
 To install, unzip the bundle (on windows) or unpack on Linux (use tar xvzf &lt;from_file&gt;). The main directory contains an executable called "bidmach", which can be run from either a native shell on linux, or a cygwin shell on windows. If you dont have cygwin installed, you can still call ".\bidmach" from a windows command shell and it will invoke a windows command script: bidmach.cmd.
