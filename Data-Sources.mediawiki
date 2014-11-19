@@ -77,17 +77,17 @@ encodeDate(year:Int, month:Int, day:Int, hour:Int)
 to support sequential access to files organized by date/time. Note that these functions to not attempt to map real calendar dates to consecutive integers, and will have gaps. 
 
 ==SFiles Data Sources==
-The SFiles Data Source extends FilesDS with features to support dynamic featurization of sparse input data. <code>SFilesDS</code> outputs SMat blocks but the data are stored on disk as 3-column tuples of <code>row,column,value</code>. When using multiple file sequences, SFilesDS stacks blocks from those sequences vertically into a single SMat instead of returning separate matrices like FilesDS. So e.g., you can combine unigram, bigram and trigram features dynamically in blocks of various sizes with FilesDS. SfilesDS has the options above for FilesDS, plus:
+The SFiles Data Source extends FilesDS with features to support dynamic featurization of sparse input data. <code>SFilesDS</code> outputs SMat blocks and the data are stored on disk as SMat files. When using multiple file sequences, SFilesDS stacks blocks from those sequences vertically into a single SMat instead of returning separate matrices like FilesDS. So e.g., you can combine unigram, bigram and trigram features dynamically in blocks of various sizes with FilesDS. SfilesDS has the options above for FilesDS, plus:
 
 <pre>
 fcounts(null): an IMat containing the sizes of the blocks to stack vertically. 
-eltsPerSample: number of non-zeros per input sample. 
+eltsPerSample: upper bound on the number of non-zeros per input sample. 
                Helps the system size the SMat output arrays. 
 </pre>
 
 ===Example===
 
-This example creates an SFilesDS from raw (3-column IMat) files containing unigram, bigram and trigram data. The sizes (number of rows) for each feature group will be 50,000, 100,000 and 200,000 respectively. The output of <code>next</code> will be SMat blocks with 350,000 rows containing all the above features. 
+This example creates an SFilesDS from raw files containing unigram, bigram and trigram data. The sizes (number of rows) for each feature group will be 50,000, 100,000 and 200,000 respectively. The output of <code>next</code> will be SMat blocks with 350,000 rows containing all the above features. 
 Typically featurization using BIDMach sorts features in decreasing order of frequency. So setting the feature counts to k above catches the most frequent k features of each type. This is one of the most common and effective ways to do feature selection. 
 The typical size of a tweet is about 9 words (and similar for the number of bigrams and trigrams per tweet), so the eltsPerSample value is set conservatively at 40. 
 <pre>
@@ -101,9 +101,9 @@ def twitterNgrams(
   ntri:Int = 200) = {
     val opts = new SFilesDS.Options {  
       override def fnames:List[(Int)=>String] = List(
-        FilesDS.sampleFun(twitterFeatureDir + "unifeats%02d.lz4", n, i),
-        FilesDS.sampleFun(twitterFeatureDir + "bifeats%02d.lz4", n, i),
-        FilesDS.sampleFun(twitterFeatureDir + "trifeats%02d.lz4", n, i)
+        FilesDS.sampleFun(twitterFeatureDir + "unifeats%02d.smat.lz4", n, i),
+        FilesDS.sampleFun(twitterFeatureDir + "bifeats%02d.smat.lz4", n, i),
+        FilesDS.sampleFun(twitterFeatureDir + "trifeats%02d.smat.lz4", n, i)
       )
       fcounts = icol(nuni*1000,nbi*1000,ntri*1000)
       nstart = nstart0/n
