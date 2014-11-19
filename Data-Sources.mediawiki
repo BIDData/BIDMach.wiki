@@ -52,16 +52,18 @@ putBack is a scalable approach to prediction and factor models. The size of a ma
 
 Files data sources support much larger datasets, up to the capacity of the file system. A files datasource is implemented with a collection of files on disk, with each file holding a matrix of source data or e.g. class labels. <code>FilesDS</code> abstracts the location and size of these files. The size of the matrix blocks returned by <code>next</code> can be smaller or larger than the size of these matrices on disk. Several types of matrix can be streamed at the same time. e.g. a FilesDS can front a collection of sparse data and dense label matrices, with one of each returned by <code>next</code>.
 
-To create a FilesDS, you need to define a function <code>fnames:List[(Int)=>String]</code> that contains  a list of functions mapping integers to names of files. Each element of this list points to matrices of the same time. And the i^th function in this list control the i^th matrix that is returned by <code>next</code>.
+To create a FilesDS, you need at a miniumum to define the option <code>opts.fnames:List[(Int)=>String]</code> that contains  a list of functions mapping integers to names of files. Each element of this list points to matrices of the same type. And the i^th function in this list control the i^th matrix that is returned by <code>next</code>.
 FilesDS includes the options for a general DataSource, plus other parameters which are:
 <pre>
-lookahead(8): the number of files to prefetch, and the number of threads to use. 
+lookahead(4): the number of files to prefetch, and the number of threads to use. 
 sampleFiles(1f): randomly sample this fraction of columns.
 nstart(0): the starting file index.
 nend(0): the ending file index.
 dorows(false): output blocks of rows (if true) or columns.
 order(1): randomize the file read order if (1), don't otherwise. 
 </pre>
+
+You can omit <code>nstart</code> and <code>nend</code> in which case the datasource will search for the longest contiguous sequence of (k) files starting with number 0, and assign the results <code>nstart=0</code>, <code>nend=k</code>.
 
 Files data sources work very well with non-RAID disk arrays, and generally give higher throughput. We recorded a throughput of 1.5 GB/s on an array of 16 commodity 2TB disks. You should lower the lookahead count on smaller arrays. 
 
