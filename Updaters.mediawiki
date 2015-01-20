@@ -35,7 +35,7 @@ mask:FMat = null: a mask to stop updates to some values (e.g. constants in the m
 
 Updates using the gradient updater follow this scheme:
 
-<math>M+t = \alpha U_t + M_{t-1} </math>
+<math>M_t = \alpha U_t + M_{t-1} </math>
 
 where <math>\alpha</math> is defined as 
 
