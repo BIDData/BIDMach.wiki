@@ -68,7 +68,7 @@ All the systems were run as OAA classifiers (multiclass) except Spark. As of Spa
 
 '''Logistic Regression on Criteo Dataset'''
 
-Criteo released a medium-sized (12 GB) dataset with a single target (click, no click) with a very sparse set of features. This is representative of many click prediction tasks in industry. The input features are typically hashed to 
+Criteo released a medium-sized (12 GB) dataset with a single target (click, no click) with a very sparse set of features. This is representative of many click prediction tasks in industry. 
 
 {|
 |System
