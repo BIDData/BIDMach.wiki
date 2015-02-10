@@ -154,6 +154,14 @@ The MNIST dataset is a collection of images of handwritten digits.
 |1100
 |$9.00
 |22000
+|-
+|BIDMach
+|1
+|4096
+|0.995e13
+|735
+|$0.12
+|140
 |}
 
 
