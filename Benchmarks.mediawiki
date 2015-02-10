@@ -32,7 +32,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |18/72
 |1
 |0.93
-|30 secs
+|30s
 |$0.07
 |120
 |-
@@ -40,7 +40,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |1
 |103 
 |0.96 
-|14 secs
+|14s
 |$0.002
 |3
 |-
@@ -48,7 +48,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |1/8
 |103 
 |0.96
-|130 secs
+|130s
 |$0.02
 |30
 |-
@@ -56,7 +56,7 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |1/8
 |103
 |0.96
-|576
+|576s
 |$0.08
 |120
 |-
