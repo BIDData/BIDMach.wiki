@@ -1,4 +1,4 @@
-<div style="font-size: 500%;">'''Updated 2/9/15'''</div>
+'''Updated 2/9/15'''
 
 ==Logistic Regression==
 This benchmark studies performance on classification tasks using logistic regression, one of the most common data analysis tasks. We concentrate on multi-model regression (computing many independent classifiers) which is probably the most common use of classification, at least in the a significant chunk of industry (e.g. ad targeting systems, message classifiers, demographic classifiers). And also because single-target classifiers are inevitably I/O bound, and single-target performance isnt a good predictor on larger scale problems.
