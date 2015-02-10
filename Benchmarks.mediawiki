@@ -64,7 +64,7 @@ BIDMach was run on a single Amazon g2.xlarge instance, while Spark was run on a 
 
 VW = Vowpal Wabbit
 
-Accuracy (AUC) is quoted only for topic 6, which is roughly balanced in +/- instances. The accuracy across all classes is somewhat higher, but tracks the topic 6 accuracy. 
+Accuracy (AUC - higher is better) is quoted only for topic 6, which is roughly balanced in +/- instances. The accuracy across all classes is somewhat higher, but tracks the topic 6 accuracy. 
 
 BIDMach on one GPU-accelerated node was slightly faster than Spark on the 100-node cluster, while training 103x as many models. BIDMach was faster when only training a single model, this time about 4x faster than Spark on the cluster.
 
@@ -116,7 +116,7 @@ Criteo released a medium-sized (12 GB) dataset with a single target (click, no c
 |60
 |}
 
-BIDMach was run as before on a single Amazon g2.xlarge instance, while Spark was run on a cluster of m3.2xlarge high-memory instances. Once again Spark SGD did not seem to perform well, and running more iterations did not improve it. BIDMach was around 10x faster on a per-node basis. Single-target logistic regression is a worst-case for GPU acceleration, but still BIDMach had much higher throughput. 
+BIDMach was run as before on a single Amazon g2.xlarge instance, while Spark was run on a cluster of m3.2xlarge high-memory instances. Once again Spark SGD did not seem to perform well, and running more iterations did not improve it. Random guessing yields an AUC of 0.5, so BIDMach's score (0.72) represents about twice the lift of Spark (0.62). BIDMach was around 10x faster on a per-node basis. Single-target logistic regression is a worst-case for GPU acceleration, but BIDMach's numbers are quite respectable. 
 
 ==K-Means==
 '''K-Means clustering (sparse) on Reuters-21578, 256 dimensions, 5 passes, single machine'''
