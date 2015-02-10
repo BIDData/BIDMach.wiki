@@ -1,6 +1,6 @@
 ==Overview (Updated 2/9/15)==
-We recently ran some fresh benchmarks on Spark and Graphlab clusters, and included some updated numbers from other recent published benchmarks. 
- 
+We recently ran some fresh benchmarks on Spark and Graphlab clusters, and included some updated numbers from other recent published benchmarks.
+
 The algorithms and datasets are listed below.
 
 * Logistic Regression for text classification (RCV1)
