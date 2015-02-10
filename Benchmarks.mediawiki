@@ -15,7 +15,7 @@ The algorithms and datasets are listed below.
 ==Logistic Regression==
 RCV1 benchmarks are for OAA (One Against All) classification, since RCV1 which has 103 topic labels. RCV1 is a small dataset (0.5 GB). 
 
-BIDMach was run on a single Amazon g2.xlarge instance, while Spark was run on a cluster of m3.2xlarge high-memory instance. The other systems were run on an 8-code Intel E-2660 system. All the systems here that had support for MKL were compiled with MKL support linked in. 
+BIDMach was run on a single Amazon g2.xlarge instance, while Spark was run on a cluster of m3.2xlarge high-memory instances. The other systems were run on an 8-code Intel E-2660 system. All the systems here that had support for Intel MKL were compiled with MKL support linked in. 
 
 '''Logistic Regression (sparse) on RCV1'''
 
