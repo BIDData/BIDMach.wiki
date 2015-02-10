@@ -131,7 +131,13 @@ The MNIST dataset is a collection of images of handwritten digits.
 |Cost
 |Energy(KJ)
 |-
-|Spark|32/128|256|1.5e13|180s|$0.45|1150
+|Spark
+|32/128
+|256
+|1.5e13
+|180s
+|$0.45
+|1150
 |}
 
 
