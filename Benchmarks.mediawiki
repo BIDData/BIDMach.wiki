@@ -13,7 +13,7 @@ The algorithms and datasets are listed below.
 * PageRank on a web graph (AltaVista crawl)
 
 ==Logistic Regression==
-RCV1 benchmarks are for OAA (One Against All) classification, since RCV1 has 103 independent topic labels. RCV1 is a small dataset (0.5 GB). 
+RCV1-v2 (Reuters news data, LYR2004 distribution) benchmarks are for OAA (One Against All) classification, since RCV1-v2 has 103 independent topic labels. RCV1-v2 is a small dataset (0.5 GB). 
 
 BIDMach was run on a single Amazon g2.xlarge instance, while Spark was run on a cluster of m3.2xlarge high-memory instances. The other systems were run on an 8-code Intel E-2660 system. All the systems here that had support for Intel MKL were compiled with MKL support linked in. 
 
@@ -69,6 +69,10 @@ Accuracy (AUC - higher is better) is quoted only for topic 6, which is roughly b
 BIDMach on one GPU-accelerated node was faster than Spark on the 18-node cluster, while training 103x as many models. BIDMach was faster when only training a single model, this time about 4x faster than Spark on the cluster.
 
 All the systems were run as OAA classifiers (multiclass) except Spark. As of Spark 1.2, there is no support yet for multi-class classification. Spark accuracy was lower than the other systems after 3 passes over the dataset, perhaps due to Spark's SGD implementation, which does only a single SGD update for each pass over the dataset. The other systems make one update per minibatch. 
+
+The reference for RCV1-v2 is:
+
+Lewis, D. D.; Yang, Y.; Rose, T.; and Li, F. RCV1: A New Benchmark Collection for Text Categorization Research. Journal of Machine Learning Research, 5:361-397, 2004. http://www.jmlr.org/papers/volume5/lewis04a/lewis04a.pdf. 
 
 '''Logistic Regression on Criteo Dataset'''
 
