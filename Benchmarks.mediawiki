@@ -13,6 +13,7 @@ The algorithms and datasets are listed below.
 * PageRank on a web graph (AltaVista crawl)
 
 ==Logistic Regression==
+===Reuters Data===
 RCV1-v2 (Reuters news data, LYR2004 distribution) benchmarks are for OAA (One Against All) classification, since RCV1-v2 has 103 independent topic labels. RCV1-v2 is a small dataset (0.5 GB). 
 
 BIDMach was run on a single Amazon g2.xlarge instance, while Spark was run on a cluster of m3.2xlarge high-memory instances. The other systems were run on an 8-code Intel E-2660 system. All the systems here that had support for Intel MKL were compiled with MKL support linked in. 
@@ -74,7 +75,7 @@ The reference for RCV1-v2 is:
 
 Lewis, D. D.; Yang, Y.; Rose, T.; and Li, F. RCV1: A New Benchmark Collection for Text Categorization Research. Journal of Machine Learning Research, 5:361-397, 2004. http://www.jmlr.org/papers/volume5/lewis04a/lewis04a.pdf. 
 
-'''Logistic Regression on Criteo Dataset'''
+===Criteo Dataset===
 
 Criteo released a medium-sized (12 GB) dataset with a single target (click, no click) with a very sparse set of features. This is representative of many click prediction tasks in industry. 
 
