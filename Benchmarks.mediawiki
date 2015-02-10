@@ -73,7 +73,7 @@ Criteo released a medium-sized (12 GB) dataset with a single target (click, no c
 {|
 |System
 |Nodes/Cores
-|nclasses
+|npasses
 |AUC
 |Time
 |Cost
@@ -94,6 +94,22 @@ Criteo released a medium-sized (12 GB) dataset with a single target (click, no c
 |400
 |$1.00
 |2500
+|-
+|BIDMach
+|1
+|1
+|0.66
+|81
+|$0.01
+|6
+|-
+|BIDMach
+|1
+|10
+|0.72
+|805
+|$0.13
+|60
 |}
 
 Notes<br/>
