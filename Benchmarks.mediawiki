@@ -116,9 +116,8 @@ Criteo released a medium-sized (12 GB) dataset with a single target (click, no c
 |60
 |}
 
-BIDMach was run on a single Amazon g2.xlarge instance, while Spark was run on a cluster of m3.2xlarge high-memory instances.
- 
-
+BIDMach was run as before on a single Amazon g2.xlarge instance, while Spark was run on a cluster of m3.2xlarge high-memory instances. Once again Spark SGD did not perform well, and running more iterations 
+did not improve it.
 
 ==K-Means==
 '''K-Means clustering (sparse) on Reuters-21578, 256 dimensions, 5 passes, single machine'''
