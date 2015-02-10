@@ -116,8 +116,7 @@ Criteo released a medium-sized (12 GB) dataset with a single target (click, no c
 |60
 |}
 
-BIDMach was run as before on a single Amazon g2.xlarge instance, while Spark was run on a cluster of m3.2xlarge high-memory instances. Once again Spark SGD did not perform well, and running more iterations 
-did not improve it.
+BIDMach was run as before on a single Amazon g2.xlarge instance, while Spark was run on a cluster of m3.2xlarge high-memory instances. Once again Spark SGD did not seem to perform well, and running more iterations did not improve it. BIDMach was around 10x faster on a per-node basis. Single-target logistic regression is a worst-case for GPU acceleration, but still BIDMach had much higher throughput. 
 
 ==K-Means==
 '''K-Means clustering (sparse) on Reuters-21578, 256 dimensions, 5 passes, single machine'''
