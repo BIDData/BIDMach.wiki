@@ -64,77 +64,36 @@ BIDMach was run on a single Amazon g2.xlarge instance, while Spark was run on a 
 
 VW = Vowpal Wabbit
 
+All the systems were run as OAA classifiers (multiclass) except Spark. As of Spark 1.2, there is no support yet for multi-class classification. Spark accuracy was lower than the other systems after 3 passes over the dataset, perhaps due to Spark's SGD implementation, which does only a single SGD update for each pass over the dataset. The other systems make one update per minibatch. 
 
-For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster than Scikit learn, and two orders of magnitude faster than Vowpal Wabbit, the next-fastest system. Note that performance is very sensitive to minibatch size. But for this dataset at least, BIDMach gave full accuracy at minibatch=10000. 
+'''Logistic Regression on Criteo Dataset'''
 
-'''Logistic Regression (dense) on 1000 x 100000 block of RCV1, single machine'''
-
-This is another single-machine benchmark, this time with dense input data. Here there were more systems that could handle this form of input, so we took a look at convergence as well as running time. 
+Criteo released a medium-sized (12 GB) dataset with a single target (click, no click) with a very sparse set of features. This is representative of many click prediction tasks in industry. The input features are typically hashed to 
 
 {|
 |System
-|Num Targets
+|Nodes/Cores
+|nclasses
+|AUC
 |Time
-|Num Passes
-|Data Throughput
-|Gflops
-|Accuracy
+|Cost
+|Energy(KJ)
 |-
-|BIDMach, (680 GPU):
-|103 targets (OAA): 
-|0.3 secs
-|1 pass
-|1300 MB/s
-|100 gflops
-|0.891^2
+|Spark
+|8/32
+|10
+|0.62
+|964s
+|$0.64
+|1500
 |-
-|BIDMach, (MKL only): 
-|103 targets (OAA): 
-|2.4 secs
-|1 pass
-|160 MB/s
-|16 gflops
-|0.891^2
-|-
-|VW: 
-|103 targets (OAA): 
-|30 secs
-|1 pass
-|13 MB/s
-|??
-|0.890
-|-
-|Scikit-Learn
-|103 targets (OAA): 
-|84 secs
-|? passes
-|? 
-|?
-|0.878
-|-
-|Spark/MLLib 0.9: 
-|1 target:
-|20 secs
-|1 pass
-|20 MB/s
-|15 mflops
-|0.850^3
-|-
-|Spark/MLLib 0.9: 
-|1 target: 
-|210 secs
-|10 passes
-|20 MB/s
-|15 mflops
-|0.885^3
-|-
-|Mahout: 
-|1 target: 
-|55 secs
-|1 pass
-|8 MB/s
-|6 mflops
-|0.85^4
+|Spark
+|32/128
+|10
+|0.62
+|400
+|$1.00
+|2500
 |}
 
 Notes<br/>
