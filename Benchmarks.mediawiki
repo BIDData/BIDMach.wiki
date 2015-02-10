@@ -21,11 +21,10 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 
 {|
 |System
-|Nodes/Cores
+|Nodes/ Cores
 |# classes
 |AUC
 |Time
-|Num Passes
 |Cost
 |Energy(KJ)
 |-
@@ -41,19 +40,25 @@ We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX
 |1
 |103 
 |0.96 
-|14
+|14 secs
 |$0.002
 |3
 |-
-|VW^3:
+|VW
+|1/8
 |103 
 |0.96
-|130
+|130 secs
 |$0.02
 |30
 |-
 |Scikit-Learn 
+|1/8
 |103
+|0.96
+|576
+|$0.08
+|120
 |-
 |}
 
