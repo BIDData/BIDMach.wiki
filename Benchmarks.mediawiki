@@ -164,6 +164,7 @@ The MNIST dataset is a collection of images of handwritten digits.
 |140
 |}
 
+==Matrix Factorization (Netflix Dataset)==
 
 ==Latent Dirichlet Allocation (LDA)==
 
