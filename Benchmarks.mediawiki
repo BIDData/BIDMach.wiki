@@ -178,6 +178,65 @@ The reference for the dataset is:
 Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner. "Gradient-based learning applied to document recognition." Proceedings of the IEEE, 86(11):2278-2324, November 1998.
 
 ==Matrix Factorization==
+===Full Netflix Dataset===
+The dataset is the full Netflix dataset (about 4GB) with reviews from 0.5 million users on 17770 movies. Sparse matrix factorization was used, either a batch version (also known as Alternating Least Squares) and an SGD implementation. 
+
+{|
+|Nodes/cores
+|Dim
+|RMSE
+|Time
+|Cost
+|Energy (KJ)
+|-
+|Graphlab
+|18/576
+|100
+|
+|376
+|$3.50
+|10,000
+|-
+|Spark
+|32/128
+|100
+|0.82
+|146
+|$0.40
+|1000
+|-
+|BIDMach
+|1
+|100
+|0.83
+|90
+|$0.015
+|20
+|-
+|Spark
+|32/128
+|200
+|0.82
+|544
+|$1.45
+|3500
+|-
+|BIDMach
+|1
+|200
+|0.83
+|129
+|$0.02
+|30
+|-
+|BIDMach
+|1
+|500
+|0.83
+|600
+|$0.10
+|150
+|}
 
 ==Latent Dirichlet Allocation (LDA)==
 
