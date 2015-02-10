@@ -116,155 +116,23 @@ Criteo released a medium-sized (12 GB) dataset with a single target (click, no c
 |60
 |}
 
-BIDMach was run as before on a single Amazon g2.xlarge instance, while Spark was run on a cluster of m3.2xlarge high-memory instances. Once again Spark SGD did not seem to perform well, and running more iterations did not improve it. Random guessing yields an AUC of 0.5, so BIDMach's score (0.72) represents about twice the lift of Spark (0.62). BIDMach was around 10x faster on a per-node basis. Single-target logistic regression is a worst-case for GPU acceleration, but BIDMach's numbers are quite respectable. 
+BIDMach was run as before on a single Amazon g2.xlarge instance, while Spark 1.1 was run on a cluster of m3.2xlarge high-memory instances. Once again Spark SGD did not seem to perform well, and running more iterations did not improve it. Random guessing yields an AUC of 0.5, so BIDMach's score (0.72) represents about twice the lift of Spark (0.62). BIDMach was around 10x faster on a per-node basis. Single-target logistic regression is a worst-case for GPU acceleration, but BIDMach's numbers were quite respectable on this problem. 
 
 ==K-Means==
-'''K-Means clustering (sparse) on Reuters-21578, 256 dimensions, 5 passes, single machine'''
-This example uses the dataset in Mahout's examples directory, which is a sparse dataset. 
+'''K-Means clustering (sparse) on MNIST-8M dataset'''
+The MNIST dataset is a collection of images of handwritten digits.  
 
 {|
 |System
+|nodes/cores
+|nclusters
+|SumSq
 |Time
-|Data Throughput
-|Gflops
-|Mflops/W
+|Cost
+|Energy(KJ)
 |-
-|BIDMach: (680 GPU) 
-|1 secs
-|80 MB/s
-|8
-|80 
-|-
-|BIDMach: (MKL only) 
-|6 secs
-|13 MB/s 
-|1.3
-|13
-|-
-|Scikit-Learn
-|22 secs
-|4 MB/s
-|0.4
-|4
-|-
-|Mahout:
-|120 secs
-|0.6 MB/s
-|0.06 
-|0.6
+|Spark|32/128|256|1.5e13|180s|$0.45|1150
 |}
-
-On a single GPU-accelerated machine, BIDMach is 100x faster than Mahout for this problem. 
-
-'''K-Means clustering (dense) on 1k x 100k block of RCV1, 256 dimensions, 20 passes, single machine'''
-This is another single-machine benchmark, this time using dense data. 
-
-{|
-|System
-|Time
-|Data Throughput
-|Gflops
-|Mflops/W
-|-
-|BIDMach: (680 GPU) 
-|7 secs
-|180 MB/s
-|280
-|3000
-|-
-|BIDMach: (MKL only) 
-|47 secs
-|25 MB/s 
-|50
-|500
-|-
-|Scikit-Learn
-|130 secs
-|10 MB/s
-|20
-|200
-|-
-|MLLib:
-|315 secs
-|3 MB/s
-|6
-|60 
-|}
-
-
-'''K-Means distributed clustering (dense) on 10M x 13-element random vectors, 10 clusters, 10 passes'''
-This experiment was reported in [2] below for Mahout and Spark, using some randomly-generated data on a 40-node cluster. We recreated the data, and ran the same experiment on a single node. 
-{|
-|System/config
-|Time
-|Throughput
-|Gflops
-|Mflops/W
-|-
-|BIDMach:  (1 mach, 680 GPU)
-|6 secs
-|2.5 GB/s
-|9
-|90
-|-
-|BIDMach: (1 mach, MKL only)  
-|53 secs
-|250 MB/s
-|1
-|10
-|-
-|Spark/MLLib  (40 machines)
-|138 secs
-|100 MB/s
-|0.4
-|0.1
-|-
-|Mahout       (40 machines)   
-|602 secs
-|20 MB/s
-|0.09
-|0.02
-|}
-
-Spark/MLLib was about 5x faster than Mahout, but BIDMach was 70x faster than Spark when run on a GPU node. Measured in terms of Mflops/W, the performance gap is 1000x for BIDMach/Spark and 5000x for BIDMach/Mahout.
-
-'''K-Means distributed clustering (dense) on 100M x 13-element random vectors, 10 clusters, 10 passes'''
-Another experiment reported in [2] below for Mahout and Spark, on a 40-node cluster. The dataset is larger this time, and the distributed system performance is better. 
-{|
-|System/config
-|Time
-|Throughput
-|Gflops
-|Mflops/W
-|-
-|BIDMach:  (1 mach, 680 GPU)
-|61 secs
-|2.5 GB/s
-|9
-|90
-|-
-|BIDMach: (1 mach, MKL only)
-|520 secs
-|250 MB/s
-|1
-|10 
-|-
-|Spark/MLLib  (40 machines)
-|1200 secs
-|100 MB/s
-|0.4 
-|0.12
-|-
-|Mahout       (40 machines)
-|2200 secs
-|50 MB/s
-|0.2
-|0.05
-|}
-
-This is a larger problem, and so the overhead of distributed reduces in Spark and Mahout is reduced. Spark is about 2x faster than Mahout on this problem, while BIDMach on a GPU node is 20x faster than Spark on the cluster. In terms of Mflops/W, the performance gap is 1000x for Spark/BIDMach and 2000x for Mahout/BIDMach.
-
-[2] <code>http://apache-spark-user-list.1001560.n3.nabble.com/K-means-faster-on-Mahout-then-on-Spark-td3195.html</code>
 
 
 ==Latent Dirichlet Allocation (LDA)==
