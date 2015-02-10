@@ -91,7 +91,7 @@ Criteo released a medium-sized (12 GB) dataset with a single target (click, no c
 |32/128
 |10
 |0.62
-|400
+|400s
 |$1.00
 |2500
 |-
@@ -99,7 +99,7 @@ Criteo released a medium-sized (12 GB) dataset with a single target (click, no c
 |1
 |1
 |0.66
-|81
+|81s
 |$0.01
 |6
 |-
@@ -107,7 +107,7 @@ Criteo released a medium-sized (12 GB) dataset with a single target (click, no c
 |1
 |10
 |0.72
-|805
+|805s
 |$0.13
 |60
 |}
