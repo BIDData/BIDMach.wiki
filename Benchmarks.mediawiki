@@ -13,84 +13,52 @@ The algorithms and datasets are listed below.
 * PageRank on a web graph (AltaVista crawl)
 
 ==Logistic Regression==
-These benchmarks are for OAA (One Against All) classification for RCV1, which has 103 topic labels. 
+RCV1 benchmarks are for OAA (One Against All) classification, since RCV1 which has 103 topic labels. RCV1 is a small dataset (0.5 GB). 
 
 We start with single-machine benchmarks on a single-CPU PC with E5-2660 CPU, GTX-680 GPU, 64GB RAM, Redhat Enterprise Linux 6. This benchmark is for sparse data, which represents text, web, click, social media links etc. All the systems here that had support for MKL were compiled with MKL support linked in. 
 
-'''Logistic Regression (sparse) on 276k x 100000 block of RCV1, single machine'''
+'''Logistic Regression (sparse) on RCV1'''
 
 {|
 |System
-|Num Targets
+|Nodes/Cores
+|# classes
+|AUC
 |Time
 |Num Passes
-|Data Throughput
-|Gflops
-|Mflops/W
+|Cost
+|Energy(KJ)
 |-
-|BIDMach^1, (680 GPU):
-|103 targets (OAA): 
-|5 secs 
-|1 pass
-|20 MB/s
-|10
-|100
+|Spark 
+|18/72
+|1
+|0.93
+|30 secs
+|$0.07
+|120
 |-
-|BIDMach^2, (680 GPU)
-|103 targets (OAA): 
-|0.7 secs
-|1 pass
-|150 MB/s
-|11
-|100
-|-
-|BIDMach^1 (MKL only): 
-|103 targets (OAA): 
-|19 secs
-|1 pass
-|5 MB/s
-|0.4 (measured)
-|4
+|BIDMach
+|1
+|103 
+|0.96 
+|14
+|$0.002
+|3
 |-
 |VW^3:
-|103 targets (OAA): 
-|44 secs, 
-|1 pass, 
-|2 MB/s
-|0.15
-|1 (est.)
+|103 
+|0.96
+|130
+|$0.02
+|30
 |-
 |Scikit-Learn 
-|103 targets (OAA): 
-|576 secs
-|? passes
-|
-|
-|
+|103
 |-
-|Mahout: 
-|20 targets
-|1560 secs
-|? passes
-|
-|
-|
-|-
-|Spark/MLLib: 
-|NI 
-|
-|
-|
-|
-|
 |}
 
-NI = Not Implemented.
 VW = Vowpal Wabbit
 
-Notes
-# minibatch size 1000
-# minibatch size 10000
 
 For this problem, BIDMach on a GPU-node is about 3 orders of magnitude faster than Scikit learn, and two orders of magnitude faster than Vowpal Wabbit, the next-fastest system. Note that performance is very sensitive to minibatch size. But for this dataset at least, BIDMach gave full accuracy at minibatch=10000. 
 
