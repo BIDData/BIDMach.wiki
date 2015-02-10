@@ -182,6 +182,7 @@ Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner. "Gradient-based learning applied
 The dataset is the full Netflix dataset (about 4GB) with reviews from 0.5 million users on 17770 movies. Sparse matrix factorization was used, either a batch version (also known as Alternating Least Squares) and an SGD implementation. 
 
 {|
+|System
 |Nodes/cores
 |Dim
 |RMSE
