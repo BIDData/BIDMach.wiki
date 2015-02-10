@@ -1,10 +1,14 @@
 ==Overview (Updated 2/9/15)==
-We recently ran some fresh benchmarks on Spark and Graphlab clusters. The algorithms and datasets are listed below.
+We recently ran some fresh benchmarks on Spark and Graphlab clusters, and included some updated numbers from other recent published benchmarks. 
+ 
+The algorithms and datasets are listed below.
 
 * Logistic Regression for text classification (RCV1)
 * Logistic Regression for click prediction (Criteo)
-
-
+* K-means (MNIST 8M digit recognition)
+* Matrix Factorization (Netflix dataset)
+* Topic Modeling (NYTimes dataset)
+* Random Forests (Year Prediction dataset)
 
 ==Logistic Regression==
 This benchmark studies performance on classification tasks using logistic regression, one of the most common data analysis tasks. We concentrate on multi-model regression (computing many independent classifiers) which is probably the most common use of classification, at least in the a significant chunk of industry (e.g. ad targeting systems, message classifiers, demographic classifiers). And also because single-target classifiers are inevitably I/O bound, and single-target performance isnt a good predictor on larger scale problems.
