@@ -128,8 +128,8 @@ The dataset is available here:
 http://labs.criteo.com/downloads/2014-kaggle-display-advertising-challenge-dataset/
 
 ==K-Means==
-'''K-Means clustering (sparse) on MNIST-8M dataset'''
-The MNIST dataset is a collection of images of handwritten digits.  
+'''K-Means clustering (dense) on MNIST-8M dataset'''
+The MNIST dataset is a collection of images of handwritten digits. The dataset has 8 million 28x28 images labeled 0-9. K-means was run for 20 iterations. 
 
 {|
 |System
