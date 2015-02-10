@@ -292,63 +292,6 @@ models. In Proceedings of the fifth ACM international conference on Web search a
 
 [6] H. Zhao, and J. Canny, Cooled Gibbs Parameter Estimation, (under review) 2014. 
 
-'''Latent Dirichlet Allocation (sparse) on 276k x 100000 block of RCV1, 256 dimensions, minibatch=1024, 3 passes''' This is a smaller-scale experiment with some other systems, which also measures the GPU version of BIDMach against the no-GPU version. 
-
-{|
-|System
-|Time
-|Data Throughput
-|Gflops
-|Mflops/W
-|-
-|BIDMach: (680 GPU)
-| 23 secs
-|13 MB/s 
-|9
-|100
-|-
-|BIDMach: (MKL only) 
-|320 secs
-|1 MB/s
-|1
-|10
-|-
-|VW: 
-|330 secs
-|1 MB/s
-|1
-|10
-|-
-|Mahout
-|10600 s
-|0.03 MB/s
-|0.03
-|0.3
-|}
-
-<!--
-'''Latent Dirichlet Allocation (dense) on 1k x 100k block of RCV1, 256 dimensions, minibatch=1024, 3 passes'''
-
-{|
-|System
-|Time
-|Data Throughput
-|Gflops
-|Mflops/W
-|-
-|BIDMach: (680 GPU)
-|3.6 secs
-|50 MB/s
-|530
-|5000
-|-
-|BIDMach: (MKL only) 
-|20 secs
-|9 MB/s
-|93
-|1000
-|-
--->
 
 ==PageRank==
 The benchmarks so far have been on problems that involve "small" models in the Megabyte range. Many other problems are naturally "graph" problems that don't decompose into minibatches. These problems typically decompose into a Map operation and an Allreduce (a special kind of allreduce where data is redistributed^(1)). Most data frameworks (Hadoop, Spark, Graphlab) use a reduce operation which isnt scalable [2]. In these systems, messages are exchanged all-to-all in a network with N nodes, and message size shrinks as O(1/N) (fixed amount of data per node) or O(1/N^2) (fixed total dataset size). Eventually messages become too small to be sent efficiently. Butterfly Allreduce primitives overcome this problem [1], [2], and provide benefits of error-tolerance and speed. 
