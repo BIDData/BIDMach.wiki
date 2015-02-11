@@ -74,13 +74,13 @@ VW = Vowpal Wabbit
 
 Accuracy (AUC - higher is better) is quoted only for topic 6, which is roughly balanced in +/- instances. The accuracy across all classes is somewhat higher, but tracks the topic 6 accuracy. 
 
-BIDMach on one GPU-accelerated node was faster than Spark on the 18-node cluster, while training 103x as many models. BIDMach was faster when only training a single model, this time about 4x faster than Spark on the cluster.
-
 All the systems were run as OAA classifiers (multiclass) except Spark and Liblinear. Neither of these systems supports multi-label classification directly. Liblinear was trained separately for each topic. 
 
 Spark accuracy was lower than the other systems after 3 passes over the dataset, perhaps due to Spark's SGD implementation, which does only a single SGD update for each pass over the dataset. The other systems make one update per minibatch. 
 
-VW has a fast SGD implementation and uses hardware acceleration (Intel intrinsics) and is probably the fastest single-machine system in use today. BIDMach with GPU is an order of magnitude faster. 
+VW has a fast SGD implementation and uses hardware acceleration (Intel intrinsics) and is probably the fastest single-machine system in use today. See e.g.
+http://fastml.com/vowpal-wabbit-liblinear-sbm-and-streamsvm-compared/
+BIDMach with GPU is an order of magnitude faster than any of the single-machine systems, and outperforms Spark on a 30-node cluster while training 103x as many models. 
 
 The reference for RCV1-v2 is:
 
