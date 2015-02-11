@@ -82,7 +82,7 @@ VW has a fast SGD implementation and uses hardware acceleration (Intel intrinsic
 
 http://fastml.com/vowpal-wabbit-liblinear-sbm-and-streamsvm-compared/
 
-BIDMach with GPU is an order of magnitude faster than any of the single-machine systems, and outperforms Spark on a 30-node cluster while training 103x as many models. 
+BIDMach with GPU is an order of magnitude faster than any of the single-machine systems, and outperforms Spark on a 28-node cluster while training 103x as many models. 
 
 The reference for RCV1-v2 is:
 
