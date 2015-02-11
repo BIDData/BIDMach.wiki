@@ -61,6 +61,13 @@ BIDMach was run on a single Amazon g2.xlarge instance, while Spark was run on a 
 |$0.08
 |120
 |-
+|Liblinear
+|1/8
+|103
+|0.96
+|250s
+|$0.04
+|60
 |}
 
 VW = Vowpal Wabbit
