@@ -147,7 +147,7 @@ The MNIST dataset is a medium-sized (25 GB) collection of images of handwritten 
 {|
 |System
 |nodes/cores
-|nclusters
+|nclust
 |SumSq
 |Time
 |Cost
