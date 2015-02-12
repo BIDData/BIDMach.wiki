@@ -270,6 +270,48 @@ npasses(2): number of complete passes over the dataset
 </pre>
 
 
+===Independent Component Analysis (ICA)===
+The goal of Independent Component Analysis (ICA) is to find a linear representation of non-Gaussian data where the underlying components are as independent as possible. Let S be an n x k matrix, where each column is an n-dimensional vector that represents the joint measurement of n mixtures at a certain time index. Then, we assume we can represent the "data mixing" process with an n x n, invertible mixing matrix A, so that we observe X = AS. Thus, the input to the model should be an n x k matrix X, and the ICA model should recover W = A^{-1} so that the original sources can be recovered by left-multiplying to the input, i.e., WX = WAS = S.
+
+Rather surprisingly, it turns out that so long as at most one of the sources follows a Gaussian distribution, it is possible to recover the sources subject to ambiguity among permutations and scale, which for many datasets is not an issue.
+
+BIDMach includes an implementation of FastICA, which is the current state of the art algorithm to solve ICA. To use ICA, we need an input matrix X. (See below for important facts regarding zero-mean and whitened data.) If X is an n x k matrix, then its dimension is n (so set opts.dim = n). This is important, since the dimension is built-in with the data and it does not make sense to have a fixed default unlike, for instance, LDA.
+
+Here is some sample usage with a single matrix as input. In reality, large-scale data may require a FilesDS.
+
+<pre>
+class xopts extends Learner.Options with MatDS.Opts with ICA.Opts with ADAGrad.Opts
+val opts = new xopts
+opts.dim = n // The number of rows of x
+val output = loadFMat("ica_output.txt") // A file containing our output
+val nn = new Learner(new MatDS(Array(output), opts), new ICA(opts), null, new ADAGrad(opts), opts);
+nn.train
+</pre>
+
+Our current model returns the following:
+
+<pre>
+modelmats(0) \\ Our estimated W = A^{-1}
+modelmats(1) \\ Our calculated data mean vector
+</pre>
+
+Thus, our predicted source can be computed by
+
+<pre>
+modelmats(0) * (output - modelmats(1))
+</pre>
+
+Even if the output (note: this is the DATA, or the INPUT to the ICA model, a bit confusing but output makes sense because it's (mixing matrix) * (source matrix) = output matrix) is already zero-mean, we are okay because modelmats(1) should become the zero vector.
+
+Right now, our version does not support efficient whitening. It is best if the data is already pre-whitened somehow. If not, one can use eigendecompositions, but this is an expensive operation.
+
+We are currently extending ICA to include a faster and more reliable whitening procedure.
+
+For an excellent survey of ICA, read the following reference:
+
+Independent Component Analysis: A Tutorial Neural Networks, Vol. 13, No. 4-5. (2000), pp. 411-430 by Aapo Hyvärinen, Erkki Oja
+
+
 ==Random Forests==
 Coming Soon
 
