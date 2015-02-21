@@ -392,7 +392,28 @@ models. In Proceedings of the fifth ACM international conference on Web search a
 
 ==Random Forests==
 For this test, we used the UCI Year Prediction dataset that was used in a recent Spark v1.2 benchmark:
-https://databricks.com/blog/2015/01/21/random-forests-and-boosting-in-mllib.html (about 0.2 GB). We ran Forests with 100 trees at depth 10 (you really need depth ~ 20 to get good accuracy) to match the benchmark reported in that blog. 
+https://databricks.com/blog/2015/01/21/random-forests-and-boosting-in-mllib.html (about 0.2 GB). We ran Forests with 100 trees at depth 10 (you really need depth ~ 20 to get good accuracy, but we dont have those times for Spark) to match the benchmark reported in that blog. Spark was run on 16 EC2 workers, which were r3.2xlarge.
+
+Here are the times:
+
+{|
+|System
+|Time(s)
+|Cost($)
+|Energy(KJ)
+|-
+|Spark-16W
+|150
+|0.50
+|500
+|-
+|BIDMach
+|300
+|0.06
+|60
+|}
+
+
 
 ==PageRank==
 It turns out that most data frameworks (Hadoop, Spark, Graphlab) use a reduce operation which isnt scalable [2]. In these systems, messages are exchanged all-to-all in a network with N nodes, and message size shrinks as O(1/N) (fixed amount of data per node) or O(1/N^2) (fixed total dataset size). Eventually messages become too small to be sent efficiently. Butterfly Allreduce primitives overcome this problem [1], [2], and provide benefits of error-tolerance and speed. 
