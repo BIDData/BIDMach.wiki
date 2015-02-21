@@ -194,6 +194,8 @@ The MNIST dataset is a medium-sized (25 GB) collection of images of handwritten 
 |140
 |}
 
+BIDMach was competitive with a small Spark cluster (32 nodes) on small problems (dim 256) but outperformed a ~100-node cluster on a large problem (dim 4096). This is typical for compute-intensive problems where BIDMach gets full leverage from GPU matrix kernels. 
+
 The reference for the dataset is:
 
 Y. LeCun, L. Bottou, Y. Bengio, and P. Haffner. "Gradient-based learning applied to document recognition." Proceedings of the IEEE, 86(11):2278-2324, November 1998.
