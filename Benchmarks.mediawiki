@@ -392,7 +392,7 @@ models. In Proceedings of the fifth ACM international conference on Web search a
 
 ==Random Forests==
 For this test, we used the UCI Year Prediction dataset that was used in a recent Spark v1.2 benchmark:
-https://databricks.com/blog/2015/01/21/random-forests-and-boosting-in-mllib.html (about 0.2 GB). We ran Forests with 100 trees at depth 10 (you really need depth ~ 20 to get good accuracy, but we dont have those times for Spark) to match the benchmark reported in that blog. Spark was run on 16 EC2 workers, which were r3.2xlarge.
+https://databricks.com/blog/2015/01/21/random-forests-and-boosting-in-mllib.html (about 0.2 GB). We ran Forests with 100 trees at depth 10 (you really need depth ~ 20 to get good accuracy, but we dont have those times for Spark) to match the benchmark reported in that blog. Spark was run on 16 EC2 workers, which were r3.2xlarge. BIDMach was run on a single g2.2xlarge. 
 
 Here are the times:
 
@@ -413,7 +413,8 @@ Here are the times:
 |60
 |}
 
-
+Its fair to ask whether the comparison is meaningful since Spark is a cluster implementation and in theory can do much larger datasets. There are other RF implementations that are faster per-machine (Wise-IO and the most recent Scikit-Learn implementation is very good). 
+We think the comparison is appropriate because BIDMach's RF implementation is scalable (unlike the other single-machine systems). Its an out-of-memory implementation that pulls the data repeatedly off disk. We've computed Forests on 100 GB datasets, and it should be possible to go at least an order of magnitude beyond that, still on one machine. 
 
 ==PageRank==
 It turns out that most data frameworks (Hadoop, Spark, Graphlab) use a reduce operation which isnt scalable [2]. In these systems, messages are exchanged all-to-all in a network with N nodes, and message size shrinks as O(1/N) (fixed amount of data per node) or O(1/N^2) (fixed total dataset size). Eventually messages become too small to be sent efficiently. Butterfly Allreduce primitives overcome this problem [1], [2], and provide benefits of error-tolerance and speed. 
