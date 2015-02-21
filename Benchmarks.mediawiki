@@ -1,4 +1,4 @@
-==Overview (Updated 2/9/15)==
+==Overview (Updated 2/20/15)==
 We recently ran some fresh benchmarks for Spark v1.1 and v1.2 and Graphlab clusters, and included some updated numbers from other recent published benchmarks.
 
 The algorithms and datasets are listed below.
