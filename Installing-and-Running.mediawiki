@@ -10,7 +10,7 @@ To benefit from the native libraries you need a compatible CPU/OS and GPU. CPU n
 
 To install, unzip the bundle (on windows) or unpack on Linux (use tar xvzf &lt;from_file&gt;). The main directory contains an executable called "bidmach", which can be run from either a native shell on linux, or a cygwin shell on windows. If you dont have cygwin installed, you can still call ".\bidmach" from a windows command shell and it will invoke a windows command script: bidmach.cmd.
 
-<h3>NOTE for Running on Windows</h3> To run on windows, its necessary to insert the BIDMach/lib directory into your PC's global path. This is needed so that the BIDMach native libraries can find a dependent library, libiomp5md.dll. 
+<h4>NOTE for Running on Windows</h4> To run on windows, its necessary to insert the BIDMach/lib directory into your PC's global path. This is needed so that the BIDMach native libraries can find a dependent library, libiomp5md.dll. 
 
 ==Using (or Disabling) Multiple GPUs==
 BIDMach is designed to use coarse parallelism over multiple GPUs when they are available. The various flavors of the "learnPar" method in the BIDMach.Learner class take care of the book-keeping. You can also control which GPU is used by default to run non-parallel routines with 
