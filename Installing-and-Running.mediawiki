@@ -23,6 +23,8 @@ export CUDA_VISIBLE_DEVICES=1,2
 </pre>
 which specifies that CUDA should only use GPU numbers 1 and 2 (not zero). Do this before you start BIDMach. You will have to determine which GPU is which. If you have an up-to-date NVIDIA driver installed, you can query the devices with the &lt;NVIDIA_DRIVER_DIR&gt;\NVSMI\nvidia-smi command (Windows) or nvida-smi (should be in /usr/bin in Linux). UPDATE: nvidia-smi seems to give inconsistent numbers. You may have to check the GPU identity from within BIDmach. Calling "GPUmem" will tell you the amount of memory for the current GPU which is usually a giveaway to what model it is. 
 
+<b>NOTE for Running on Windows</b> To run on windows, its necessary to insert the BIDMach/lib directory into your PC's global path. This is needed so that the BIDMach native libraries can find a dependent library, libiomp5md.dll. 
+
 ==Running Remotely in Windows==
 
 CUDA works seamlessly from remote machines in Linux. Using CUDA remotely with Windows can be more challenging. High-end GPUs (Tesla series) run in "TCC" mode in windows, which means that they are running outside the graphics system. Other GPUs can only run in "WDM" mode, which means that are using graphics
