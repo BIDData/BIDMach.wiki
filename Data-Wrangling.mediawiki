@@ -87,6 +87,8 @@ c:/data/nytimes.cols.imat.gz
 c:/data/nytimes.values.fmat.gz
 </pre>
 
+To parse comma separated data, add the option -d ',' to change the separator from the default. In general, the -d flag changes the column delimiter to a value of your choice.  
+
 Both the compressed and uncompressed files are in BIDMat's binary format and can be loaded with "loadIMat" and "loadFMat". These loads are much faster (at least an order of magnitude) than loading the ascii data.
 
 ===Word Fields===
@@ -246,4 +248,3 @@ Categorical data include many types of unordered labels, e.g. document topic lab
 </pre>
 
 where cat2sparse accepts the matrix to convert and an integer which specifies how many rows to use for the output. 
-
