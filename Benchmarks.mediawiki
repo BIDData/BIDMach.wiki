@@ -142,7 +142,7 @@ http://labs.criteo.com/downloads/2014-kaggle-display-advertising-challenge-datas
 
 ==K-Means==
 ===MNIST-8M dataset===
-The MNIST dataset is a medium-sized (25 GB) collection of images of handwritten digits. The dataset has 8 million 28x28 images labeled 0-9. K-means was run for 20 iterations. 
+The MNIST dataset is a medium-sized (25 GB) collection of images of handwritten digits. The dataset has 8 million 28x28 images labeled 0-9. K-means was run for 20 iterations. The BIDMach numbers are for a Titan-X GPU. 
 
 {|
 |System
@@ -165,9 +165,9 @@ The MNIST dataset is a medium-sized (25 GB) collection of images of handwritten 
 |1
 |256
 |1.44e13
-|220s
-|$0.04
-|60
+|320s
+|$0.06
+|90
 |-
 |Scikit-Learn
 |1/8
