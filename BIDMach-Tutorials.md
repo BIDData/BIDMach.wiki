@@ -12,7 +12,7 @@ which brings up an IScala notebook with a directory of the tutorials. Click on o
 
 [Introduction to BIDMat](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/BIDMat_intro.ipynb)
 
-[BIDMach Basic Classification](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/BIDMach_basic_classifcation.ipynb)
+[BIDMach Basic Classification](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/BIDMach_basic_classification.ipynb)
 
 [Naive Bayes and Logistic Regression](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/NBandLR.ipynb)
 
