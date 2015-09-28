@@ -20,7 +20,6 @@ which brings up an IScala notebook with a directory of the tutorials. Click on o
 
 [Machine Learning at Scale, part II](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/MLscalePart2.ipynb)
 
-[Machine Learning at Scale, part III](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/MLscalePart3.ipynb)
+[HyperParameter Tuning](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/BIDMach_parameter_tuning.ipynb)
 
-[Machine Learning at Scale, part IV](http://nbviewer.ipython.org/github/biddata/bidmach/blob/master/tutorials/MLscalePart4.ipynb)
 
