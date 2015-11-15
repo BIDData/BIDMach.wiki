@@ -149,32 +149,33 @@ data.text.imat
 data.text.sbmat
 </pre>
 
-where the data file is now a two-column imat. The first column of this imat contains the row index from the input file, and each entry in the second column is a word_id from that row.  The word_id is the dictionary position of that token, <b>as a one-based index</b>. This is so we can use the zero value as the absence of a token to keep the matrix sparse. Thus if we do:
+where the data file is now a two-column imat. The first column of this imat contains the row index from the input file, and each entry in the second column is a word_id from that row.  The word_id is the dictionary position of that token, <b>as a zero-based index (pre-1.0.4 versions of BIDMach one-based index)</b>. Thus if we do:
 
 <pre>
-> val a=loadSMat("data.text.smat")
+> val a=loadSMat("data.text.imat")
 > val b=loadSBMat("data.text.sbmat")
-> full(a)
-1 1 3
-0 2 0
+> a
+0 0
+1 0
+2 0
+2 1
+3 2
 > b
 hot,or,not
 </pre>
 
-from which we can see that column 0 contains token "hot", col 1 contains tokens "hot" and "or", and column 2 contains "not". It follows that the number of rows in a is the maximum length of any of the strings. 
+from which we can see that column 0 contains 4 string ids. Most of these contain a single token (column 2), but string 2 contains two wordids for "hot" and "or".
 
-If we want to reconstruct the input, we can't directly use SBMat, which can only represent a linear array of strings (since rows encode chars within strings). But there is a related type called CSMat (C-string matrix) which can hold 2D arrays with string values. If we construct a CSMat from b, prefaced by an empty value "", the indices of a will directly index it, with zeros indexing a null string. In other words
+If we want to reconstruct the input, we can't directly use SBMat, which can only represent a linear array of strings (since rows encode chars within strings). But there is a related type called CSMat (C-string matrix) which can hold 2D arrays with string values. If we construct a CSMat from b, the indices of a will directly index it, with zeros indexing a null string. In other words
 
 <pre>
-> val cs = csrow("") \ CSMat(b)
-,hot,or,not
-> cs(full(a)).t
-hot
-hot    or
-not
+> val cs = CSMat(b)
+hot,or,not
+> cs(a(?,1)).t
+hot, hot, hot, or, not
 </pre>
 
-Why is string data stored in this apparently-transposed format? It goes back to the difference between databases and scientific computing. The former typically stores instances as rows while the latter has mostly used compressed sparse column CSC format (or at least Matlab and many numerical libraries have). With CSC format, one can easily access an instance (a single column), or range of instances if the instances are stored as columns. But there is no way to access a row or range of rows without scanning the entire array. For the same reason, SBMat stores the letters of a token as a column which allows fast lookup. 
+Why is string data stored in this apparently-transposed format in SBMats? It goes back to the difference between databases and scientific computing. The former typically stores instances as rows while the latter has mostly used compressed sparse column CSC format (or at least Matlab and many numerical libraries have). With CSC format, one can easily access an instance (a single column), or range of instances if the instances are stored as columns. But there is no way to access a row or range of rows without scanning the entire array. For the same reason, SBMat stores the letters of a token as a column which allows fast lookup. 
 
 ==Flex Tokenizer==
 
