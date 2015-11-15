@@ -216,6 +216,25 @@ If we load
 </pre>
 
 we see that all the positive indices are one-based indices into the dictionary, and that negative entities directly hold values that can be extracted with some bit-fiddling. The floating point values have to be extracted from the integer fields by masking and right shifting, which can be done in Java. To convert to floats, you need to "cast" them which is possible but difficult in Java. The routine edu.berkeley.bid.UTILS.memcpy(len, ptr1, off1, ptr2, off2) copies and casts an Array[Int] ptr1 with a word offset of off1 into an Array[Float] ptr2 with a word offset of off2. 
+==Converting to Bag-of-Words representation==
+The most common representation of data for BIDMach is as a sparse matrix representing the bag of words for a sentence or string. The parsers above produce integer data with word ids. To convert to BoW, the first step is to partition the word ids into input samples, i.e. sentences or paragraphs. For tparse, this has already been done. i.e. if the IMat "parsed" contains the data for a given input file, then do 
+<pre> 
+words = parsed(?,1)
+samples = parsed(?,0)
+</pre>
+For the XML tokenizers, some user logic is needed to set the appropriate sample id. e.g. if the data "parsed" has a &lt;status&gt; tag at the start of each sample, you can produce a vector of sample ids like this:
+<pre>
+val d = Dict(loadSBMat("<the dictionary file>"))
+words = parsed
+samples = cumsum(parsed == d("<status>"))
+</pre>
+This code finds all the occurrences of the wordid of "&lt;status&gt;", and then increments a moving count (cumsum) there. Now to construct a BoW SMat for this data do:
+
+<pre>
+val m = sparse(words, samples, ones(words.length,1), nwords, nsamples);
+</pre>
+where "nwords" is the number of distinct words, and "nsamples" is the number of distinct samples.
+ 
 
 ==Variable Types: Continuous, Discrete, Categorical==
 
