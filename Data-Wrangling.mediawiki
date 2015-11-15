@@ -259,7 +259,17 @@ The encoding is a sparse matrix with values:
 2   5   1
     4
 </pre>
-so that the i^th column is the sequence of wordids in the i^th sentence. 
+so that the i^th column is the sequence of wordids in the i^th sentence. To produce this encoding, you can do:
+<pre>
+val a = sparse(null, samples, words, sentlen, nsamples)
+</pre>
+the first argument "null" cause the sparse function to create a sparse matrix with implicit row indices. Implicit row indices start at zero on each column, and increment with each data item. That means a column with k non-zeros has elements only in the first k rows. "sentlen" should be the maximum number of rows, here 3. Then we can examine the full matrix with:
+<pre>
+> full(a)
+2   1   3
+2   5   1
+0   4   0
+</pre>
 
 ==Variable Types: Continuous, Discrete, Categorical==
 
