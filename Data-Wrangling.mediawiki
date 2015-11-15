@@ -250,12 +250,12 @@ Continuous (real-valued) data usually require minimal pre-processing. It may be 
 Discrete data often derive from counts (e.g. word instances in a document), and can benefit from a few transformations. e.g. one of the best transformations for count data used for SVM inference is a square root, which normalizes the relative error of the counts. log transformations, e.g. tfidf, may also help. 
 
 ===Categorical Data===
-Categorical data include many types of unordered labels, e.g. document topic labels. Given a field that encodes a category, the tokenizers will produce an integer index for that field that points to a text representation of the category in a dictionary. This representation cant be used directly in most learning algorithms. Instead we need a binarized version that shows membership (or not) in one of k categories. So to transform the index value i into a vector &#91;0, 0, 0,... 1,...,0, 0&#93;<sup>T</sup> with a 1 in the i<sup>th</sup> position. For a sequence of category indices, we would like to produce a sequence of column vector features that can be combined with other feature types into column-based feature data. There is a utility function cat2sparse for this purpose. You can use it like this:
+Categorical data include many types of unordered labels, e.g. document topic labels. Given a field that encodes a category, the tokenizers will produce an integer index for that field that points to a text representation of the category in a dictionary. This representation can't be used directly in most learning algorithms. Instead we need a binarized version that shows membership (or not) in one of k categories. This is called a one-hot encoding. So to transform the index value i into a vector &#91;0, 0, 0,... 1,...,0, 0&#93;<sup>T</sup> with a 1 in the i<sup>th</sup> position. For a sequence of category indices, we would like to produce a sequence of column vector features that can be combined with other feature types into column-based feature data. There is a utility function oneHot for this purpose. You can use it like this:
 
 <pre> 
 > val a = irow(0, 2, 5, 2, 1, 5, 3)
 0,2,5,2,1,5,3
-> val b = cat2sparse(a, 6)
+> val b = oneHot(a, 6)
 (   0,   0)   1
 (   2,   1)   1
 (   5,   2)   1
@@ -272,4 +272,4 @@ Categorical data include many types of unordered labels, e.g. document topic lab
 0   0   1   0   0   1   0
 </pre>
 
-where cat2sparse accepts the matrix to convert and an integer which specifies how many rows to use for the output. 
+where oneHot accepts the matrix to convert and an integer which specifies how many rows to use for the output. 
