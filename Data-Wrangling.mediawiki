@@ -149,7 +149,7 @@ data.text.imat
 data.text.sbmat
 </pre>
 
-where the data file is now a two-column imat. The first column of this imat contains the row index from the input file, and each entry in the second column is a word_id from that row.  The word_id is the dictionary position of that token, <b>as a zero-based index (pre-1.0.4 versions of BIDMach one-based index)</b>. Thus if we do:
+where the data file is now a two-column imat. The first column of this imat contains the row index from the input file, and each entry in the second column is a word_id from that row.  The word_id is the dictionary position of that token, <b>as a zero-based index (Note: pre-1.0.4 versions of BIDMach use one-based indexing)</b>. Thus if we do:
 
 <pre>
 > val a=loadSMat("data.text.imat")
