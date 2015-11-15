@@ -65,7 +65,7 @@ int cols
 float values
 </pre>
 
-To parse this file, we use the "tparse" binary which will be in BIDMach/bin. tparse is invoked like this:
+To parse this file, we use the "tparse" binary which will be in BIDMach/cbin. tparse is invoked like this:
 
 <pre>
 tparse -i <infile> -f <format_file> -o <output_prefix>
@@ -145,11 +145,11 @@ Where the space is literally a space character. You may need to use a low-level 
 Running tparse on the new schema and the old input file produces two output files: 
 
 <pre>
-data.text.smat
+data.text.imat
 data.text.sbmat
 </pre>
 
-where the data file is now an smat. The columns of this smat correspond to rows of the input file, and each row entry is a token from that row. If you like, this file is a transpose of the input file. The value of each entry is the dictionary position of that token, <b>as a one-based index</b>. This is so we can use the zero value as the absence of a token to keep the matrix sparse. Thus if we do:
+where the data file is now a two-column imat. The first column of this imat contains the row index from the input file, and each entry in the second column is a word_id from that row.  The word_id is the dictionary position of that token, <b>as a one-based index</b>. This is so we can use the zero value as the absence of a token to keep the matrix sparse. Thus if we do:
 
 <pre>
 > val a=loadSMat("data.text.smat")
