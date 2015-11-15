@@ -219,14 +219,14 @@ we see that all the positive indices are one-based indices into the dictionary, 
 ==Converting to Bag-of-Words representation==
 The most common representation of data for BIDMach is as a sparse matrix representing the bag of words for a sentence or string. The parsers above produce integer data with word ids. To convert to BoW, the first step is to partition the word ids into input samples, i.e. sentences or paragraphs. For tparse, this has already been done. i.e. if the IMat "parsed" contains the data for a given input file, then do 
 <pre> 
-words = parsed(?,1)
-samples = parsed(?,0)
+val words = parsed(?,1)
+val samples = parsed(?,0)
 </pre>
 For the XML tokenizers, some user logic is needed to set the appropriate sample id. e.g. if the data "parsed" has a &lt;status&gt; tag at the start of each sample, you can produce a vector of sample ids like this:
 <pre>
 val d = Dict(loadSBMat("<the dictionary file>"))
-words = parsed
-samples = max(0, cumsum(parsed == d("<status>"))-1) // subtract one so sample index is zero-based
+val words = parsed
+val samples = max(0, cumsum(parsed == d("<status>"))-1) // subtract one so sample index is zero-based
 </pre>
 This code finds all the occurrences of the wordid of "&lt;status&gt;", and then increments a moving count (cumsum) there. Now to construct a BoW SMat for this data do:
 
@@ -234,7 +234,12 @@ This code finds all the occurrences of the wordid of "&lt;status&gt;", and then 
 val m = sparse(words, samples, ones(words.length,1), nwords, nsamples);
 </pre>
 where "nwords" is the number of distinct words, and "nsamples" is the number of distinct samples.
- 
+Typically for a single data file:
+<pre>
+val nwords = maxi(words).v + 1;
+val nsamples = maxi(samples).v + 1;
+</pre>
+but if you have multiple data files, nwords should match the dictionary size.
 
 ==Variable Types: Continuous, Discrete, Categorical==
 
