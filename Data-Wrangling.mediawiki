@@ -226,7 +226,7 @@ For the XML tokenizers, some user logic is needed to set the appropriate sample 
 <pre>
 val d = Dict(loadSBMat("<the dictionary file>"))
 words = parsed
-samples = cumsum(parsed == d("<status>"))
+samples = cumsum(parsed == d("<status>")) - 1 // subtract one so sample index is zero-based
 </pre>
 This code finds all the occurrences of the wordid of "&lt;status&gt;", and then increments a moving count (cumsum) there. Now to construct a BoW SMat for this data do:
 
