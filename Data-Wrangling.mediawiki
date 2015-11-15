@@ -270,6 +270,15 @@ the first argument "null" cause the sparse function to create a sparse matrix wi
 2   5   1
 0   4   0
 </pre>
+btw, if you wanted to compute the row indices explicitly, you can do it with:
+<pre> 
+val rowinds = cumsumByKey(iones(a.nrows,1), samples);
+</pre>
+
+===Caveats with Sparse Value Encoding===
+There are several caveats with sparse value encoding:
+* Sparse matrices do not encode "0", so you need to make sure the token with value "0" does not occur in this representation. Add a dummy first token to the dictionary if needed and add one to all the wordids. 
+* Single precision sparse matrices (SMat's) having floating point values so the largest wordid you can represent is 2^24 or about 16 million. If you need more wordids, use SDMat (double precision sparse matrices).
 
 ==Variable Types: Continuous, Discrete, Categorical==
 
