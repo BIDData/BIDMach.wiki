@@ -2,13 +2,13 @@
 A matrix datasource is a class which implements a block iterator over a set of input matrices. The iterator supports <code>next()</code> and <code>hasNext()</code> methods. The input matrices can be dense or sparse. Each call to <code>next()</code> on the datasource returns an array of Mat instance (generic matrices). The length of this array is the same as the number of matrices in the source. For unsupervised learning, the datasource usually holds a single matrix and returns an array of length 1 containing a single matrix on each call to <code>next()</code> (this matrix will contain main instance however). For supervised learning, there is usually a data matrix and a matrix of labels. They should have the same number of columns, since the column index references each input instance. You construct a matrix datasource like this:
 
 <pre>
-> val dopts = new MatDS.Options
-> val m = new MatDS(Array(datamat, labelsmat), dopts)
+> val dopts = new MatSource.Options
+> val m = new MatSource(Array(datamat, labelsmat), dopts)
 </pre>
 
 You can adjust the options even after creating the datasource. They are not used until you call <code>init</code> on the datasource. 
 
-The options to MatDS are:
+The options to MatSource are:
 
 <pre> 
    var batchSize = 10000
@@ -35,7 +35,7 @@ The <code>batchSize</code> is the size of the minibatch (number of instances and
 
 <pre>
 > dopts.putBack = 1                // matrix number 1 is the putback matrix
-> val m = new MatDS(Array(datamat, predsmat), dopts)
+> val m = new MatSource(Array(datamat, predsmat), dopts)
 > m.init
 > val x = m.next                   // X is an array of two matrix blocks
 > val dblock = x(0)
@@ -44,16 +44,16 @@ The <code>batchSize</code> is the size of the minibatch (number of instances and
 > val y = m.next                   // pblock contents are save into "predmat"
 </pre>
 
-putBack is a scalable approach to prediction and factor models. The size of a matrix of predictions grows with the size of the data source that provides the data. For factor models which approximate a data matrix M as X * Y, the number of columns of Y match the columns of M which can be very large. Its natural to support an update method which pushes those values into the datasource from which data instances are being pulled. For matrix data sources, this simply means that the predictions can be taken from the second matrix argument to the MatDS constructor. For File data sources, that means predictions will be saved to the filesystem*. 
+putBack is a scalable approach to prediction and factor models. The size of a matrix of predictions grows with the size of the data source that provides the data. For factor models which approximate a data matrix M as X * Y, the number of columns of Y match the columns of M which can be very large. Its natural to support an update method which pushes those values into the datasource from which data instances are being pulled. For matrix data sources, this simply means that the predictions can be taken from the second matrix argument to the MatSource constructor. For File data sources, that means predictions will be saved to the filesystem*. 
 
 * - putBack to Files DataSources is not yet supported, but coming soon. 
 
 ==Files Data Sources==
 
-Files data sources support much larger datasets, up to the capacity of the file system. A files datasource is implemented with a collection of files on disk, with each file holding a matrix of source data or e.g. class labels. <code>FilesDS</code> abstracts the location and size of these files. The size of the matrix blocks returned by <code>next</code> can be smaller or larger than the size of these matrices on disk. Several types of matrix can be streamed at the same time. e.g. a FilesDS can front a collection of sparse data and dense label matrices, with one of each returned by <code>next</code>.
+Files data sources support much larger datasets, up to the capacity of the file system. A files datasource is implemented with a collection of files on disk, with each file holding a matrix of source data or e.g. class labels. <code>FileSouce</code> abstracts the location and size of these files. The size of the matrix blocks returned by <code>next</code> can be smaller or larger than the size of these matrices on disk. Several types of matrix can be streamed at the same time. e.g. a FileSource can front a collection of sparse data and dense label matrices, with one of each returned by <code>next</code>.
 
-To create a FilesDS, you need at a miniumum to define the option <code>opts.fnames:List[(Int)=>String]</code> that contains  a list of functions mapping integers to names of files. Each element of this list points to matrices of the same type. And the i^th function in this list control the i^th matrix that is returned by <code>next</code>.
-FilesDS includes the options for a general DataSource, plus other parameters which are:
+To create a FileSource, you need at a miniumum to define the option <code>opts.fnames:List[(Int)=>String]</code> that contains  a list of functions mapping integers to names of files. Each element of this list points to matrices of the same type. And the i^th function in this list control the i^th matrix that is returned by <code>next</code>.
+FileSource includes the options for a general DataSource, plus other parameters which are:
 <pre>
 lookahead(4): the number of files to prefetch, and the number of threads to use. 
 sampleFiles(1f): randomly sample this fraction of columns.
@@ -78,8 +78,8 @@ encodeDate(year:Int, month:Int, day:Int, hour:Int)
 
 to support sequential access to files organized by date/time. Note that these functions to not attempt to map real calendar dates to consecutive integers, and will have gaps. 
 
-==SFiles Data Sources==
-The SFiles Data Source extends FilesDS with features to support dynamic featurization of sparse input data. <code>SFilesDS</code> outputs SMat blocks and the data are stored on disk as SMat files. When using multiple file sequences, SFilesDS stacks blocks from those sequences vertically into a single SMat instead of returning separate matrices like FilesDS. So e.g., you can combine unigram, bigram and trigram features dynamically in blocks of various sizes with FilesDS. SfilesDS has the options above for FilesDS, plus:
+==SFile Data Sources==
+The SFiles Data Source extends FileSource with features to support dynamic featurization of sparse input data. <code>SFileSource</code> outputs SMat blocks and the data are stored on disk as SMat files. When using multiple file sequences, SFileSource stacks blocks from those sequences vertically into a single SMat instead of returning separate matrices like FileSource. So e.g., you can combine unigram, bigram and trigram features dynamically in blocks of various sizes with FileSource. SfileSource has the options above for FileSource, plus:
 
 <pre>
 fcounts(null): an IMat containing the sizes of the blocks to stack vertically. 
@@ -89,23 +89,23 @@ eltsPerSample: upper bound on the number of non-zeros per input sample.
 
 ===Example===
 
-This example creates an SFilesDS from raw files containing unigram, bigram and trigram data. The sizes (number of rows) for each feature group will be 50,000, 100,000 and 200,000 respectively. The output of <code>next</code> will be SMat blocks with 350,000 rows containing all the above features. 
+This example creates an SFileSource from raw files containing unigram, bigram and trigram data. The sizes (number of rows) for each feature group will be 50,000, 100,000 and 200,000 respectively. The output of <code>next</code> will be SMat blocks with 350,000 rows containing all the above features. 
 Typically featurization using BIDMach sorts features in decreasing order of frequency. So setting the feature counts to k above catches the most frequent k features of each type. This is one of the most common and effective ways to do feature selection. 
 The typical size of a tweet is about 9 words (and similar for the number of bigrams and trigrams per tweet), so the eltsPerSample value is set conservatively at 40. 
 <pre>
 def twitterNgrams(
-  nstart0:Int = FilesDS.encodeDate(2012,3,1,0), 
-  nend0:Int = FilesDS.encodeDate(2012,12,1,0), 
+  nstart0:Int = FileSource.encodeDate(2012,3,1,0), 
+  nend0:Int = FileSource.encodeDate(2012,12,1,0), 
   n:Int = 1, 
   i:Int = 0, 
   nuni:Int = 50, 
   nbi:Int = 100, 
   ntri:Int = 200) = {
-    val opts = new SFilesDS.Options {  
+    val opts = new SFileSource.Options {  
       fnames = List(
-        FilesDS.sampleFun(twitterFeatureDir + "unifeats%02d.smat.lz4", n, i),
-        FilesDS.sampleFun(twitterFeatureDir + "bifeats%02d.smat.lz4", n, i),
-        FilesDS.sampleFun(twitterFeatureDir + "trifeats%02d.smat.lz4", n, i)
+        FileSource.sampleFun(twitterFeatureDir + "unifeats%02d.smat.lz4", n, i),
+        FileSource.sampleFun(twitterFeatureDir + "bifeats%02d.smat.lz4", n, i),
+        FileSource.sampleFun(twitterFeatureDir + "trifeats%02d.smat.lz4", n, i)
       )
       fcounts = icol(nuni*1000,nbi*1000,ntri*1000)
       nstart = nstart0/n
@@ -115,11 +115,11 @@ def twitterNgrams(
       eltsPerSample = 40
       lookahead = 3
     }
-    new SFilesDS(opts)
+    new SFileSource(opts)
   }
 </pre>
 
-Several more examples of the use of SFilesDS are in BIDMach/Experiments.scala
+Several more examples of the use of SFileSource are in BIDMach/Experiments.scala
 
 ==Blended DataSource==
 
@@ -131,15 +131,15 @@ afrac(0.5f): fraction of output samples from first input DS
 samp1(1f): sampling rate for first input DS 
 samp2(1f): sampling rate for first input DS
 </pre>
-The sampling is random, but in blocks of size bBlock. i.e. at each step, BlendedDS choose a block of size bBlock with probability afrac from source 1, else from source 2. 
+The sampling is random, but in blocks of size bBlock. i.e. at each step, BlendedSource choose a block of size bBlock with probability afrac from source 1, else from source 2. 
 The sampling rates for the two streams allows multiple streams to be roughly synchronized. e.g. Evenly sampling (afrac = 0.5) from streams A and B where size(A) ~ 10x size(B) will cause A to be consumed much faster than B and lead to temporal misalignment. Sampling A at 0.1 will restore approximate synchronization.
 
 ===Example===
 This example blends a stream of general tweets and a stream of tweets containing emoticons. The first stream is approximately 10x larger, and sampling is used to roughly synchronize them. 
 <pre>
 def twitterWordBlend(
-  nstart:Int = FilesDS.encodeDate(2012,3,1,0),
-  nend:Int = FilesDS.encodeDate(2013,7,1,0),
+  nstart:Int = FileSource.encodeDate(2012,3,1,0),
+  nend:Int = FileSource.encodeDate(2013,7,1,0),
   n:Int = 1,
   i:Int = 0,
   nfeats:Int = 10000) = {  
@@ -149,11 +149,11 @@ def twitterWordBlend(
      ds1.opts.lookahead = 2
      ds2.opts.lookahead = 2
   }
-  val opts3 = new BlendedDS.Options
+  val opts3 = new BlendedSource.Options
   opts3.afrac = 0.5f
   opts3.samp1 = 0.1f
   opts3.samp2 = 1f
-  new BlendedDS(ds1, ds2, opts3)
+  new BlendedSource(ds1, ds2, opts3)
 }
 </pre>
 
