@@ -57,8 +57,8 @@ FileSource includes the options for a general DataSource, plus other parameters 
 <pre>
 lookahead(4): the number of files to prefetch, and the number of threads to use. 
 sampleFiles(1f): randomly sample this fraction of columns.
-nstart(0): the starting file index.
-nend(0): the ending file index.
+nstart(0): the starting file index (inclusive).
+nend(0): the ending file index (exclusive).
 dorows(false): output blocks of rows (if true) or columns.
 order(1): randomize the file read order if (1), don't otherwise. 
 </pre>
