@@ -33,6 +33,24 @@ mvn package
 </pre>
 Your settings file should include these settings (normally in ~/.m2/settings.xml) 
 <pre>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                      https://maven.apache.org/xsd/settings-1.0.0.xsd">
+  <profiles>
+    <profile>
+      <id>inject-versions</id>
+      <properties>
+        <cudaVersion>7.5</cudaVersion>
+	<jcudaVersion>0.7.5b</jcudaVersion>
+      </properties>
+    </profile>
+  </profiles>
+ 
+  <activeProfiles>
+    <activeProfile>inject-versions</activeProfile>
+  </activeProfiles>
+</settings>
 </pre>
 and to start an interpreter do:
 <pre> 
