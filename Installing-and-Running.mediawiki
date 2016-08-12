@@ -5,7 +5,7 @@ To benefit from the native libraries you need a compatible CPU/OS and GPU. CPU n
 * Linux Redhat Enterprise 6.2, Amazon Linux and Ubuntu
 * Mac OS 10.5 - 10.10
 
-Make sure a supported version of CUDA is installed on the machine (7.0 or 7.5 now), and that the CUDA runtime libraries are in the library path (LD_LIBRARY_PATH on Linux, DYLD_LIBRARY_PATH on MacOS and %PATH% on Windows). The library paths depend on where the CUDA toolkit was installed, but on Linux they default to /usr/local/cuda-7.0 etc. 
+Make sure a supported version of CUDA is installed on the machine (7.0 or 7.5 now), and that the CUDA runtime libraries are in the library path (LD_LIBRARY_PATH on Linux, DYLD_LIBRARY_PATH on MacOS and %PATH% on Windows). The library paths depend on where the CUDA toolkit was installed, but on Linux they default to /usr/local/cuda-7.0 etc. <br/>
 
 To build the libraries, you also need the CUDA compiler nvcc in your $PATH. $PATH should contain the cuda binary path for the version of CUDA you plan to use, e.g. /usr/local/cuda-7.0/bin. To check this, do 
 <pre>
