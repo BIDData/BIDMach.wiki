@@ -20,7 +20,7 @@ Then
 will start a BIDMach interpreter. 
 If you have Ipython/Jupyter installed, you can also run bidmach inside a notebook by doing: 
 <pre>
-bidmach notebook
+./bidmach notebook
 </pre>
 
 ==Installing a Release Bundle==
