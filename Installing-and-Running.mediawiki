@@ -5,6 +5,8 @@ To benefit from the native libraries you need a compatible CPU/OS and GPU. CPU n
 * Linux Redhat Enterprise 6.2, Amazon Linux and Ubuntu
 * Mac OS 10.5 - 10.10
 
+Make sure a supported version of CUDA is installed on the machine (7.0 or 7.5 now), and that the CUDA runtime libraries are in the library path (LD_LIBRARY_PATH on Linux, DYLD_LIBRARY_PATH on MacOS and %PATH% on Windows).
+
 ==Installing the Latest Snapshot==
 
 You can install the latest snapshot (for CUDA 7.0) by doing:
