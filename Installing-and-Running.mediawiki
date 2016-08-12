@@ -23,13 +23,6 @@ If you have Ipython/Jupyter installed, you can also run bidmach inside a noteboo
 ./bidmach notebook
 </pre>
 
-==Installing a Release Bundle==
-
-The executable bundles for BIDMach are available from the main project Blog site
-[http://bid2.berkeley.edu/bid-data-project/download/ here]. The only prerequisites for the full bundles are a Java 7 or Java 8 runtime. The "thin" bundles also require an installation of the CUDA SDK for GPU use.
-
-To install, unzip the bundle (on windows) or unpack on Linux (use tar xvzf &lt;from_file&gt;). The main directory contains an executable called "bidmach", which can be run from either a native shell on linux, or a cygwin shell on windows. If you dont have cygwin installed, you can still call ".\bidmach" from a windows command shell and it will invoke a windows command script: bidmach.cmd.
-
 ==Installing with Maven==
 You can now install with maven by doing:
 <pre>
@@ -42,6 +35,13 @@ and to start an interpreter do:
 mvn scala:console
 </pre>
 NOTE: There a problems with the Scala Maven plugin and Cygwin, and the last command probably wont work from a Cygwin Terminal. If you're on Windows, open a Windows command shell and run the same command.
+
+==Installing a Release Bundle==
+
+The executable bundles for BIDMach are available from the main project Blog site
+[http://bid2.berkeley.edu/bid-data-project/download/ here]. The only prerequisites for the full bundles are a Java 7 or Java 8 runtime. The "thin" bundles also require an installation of the CUDA SDK for GPU use.
+
+To install, unzip the bundle (on windows) or unpack on Linux (use tar xvzf &lt;from_file&gt;). The main directory contains an executable called "bidmach", which can be run from either a native shell on linux, or a cygwin shell on windows. If you dont have cygwin installed, you can still call ".\bidmach" from a windows command shell and it will invoke a windows command script: bidmach.cmd.
 
 ==Using (or Disabling) Multiple GPUs==
 BIDMach is designed to use coarse parallelism over multiple GPUs when they are available. The various flavors of the "learnPar" method in the BIDMach.Learner class take care of the book-keeping. You can also control which GPU is used by default to run non-parallel routines with 
