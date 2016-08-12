@@ -7,7 +7,7 @@ To benefit from the native libraries you need a compatible CPU/OS and GPU. CPU n
 
 ==Installing the Latest Snapshot==
 
-You can install the latest snapshot by doing:
+You can install the latest snapshot (for CUDA 7.0) by doing:
 <pre>
 git clone http://github.com/BIDData/BIDMach
 cd BIDMach
