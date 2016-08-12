@@ -24,11 +24,15 @@ If you have Ipython/Jupyter installed, you can also run bidmach inside a noteboo
 </pre>
 
 ==Installing with Maven==
-You can now install with maven by doing:
+BIDMach can be built and run with several versions of CUDA under Maven. 
+You can build it for a specific CUDA/JCUDA version using settings or command line args. Using settings (see below), do:
 <pre>
 git clone http://github.com/BIDData/BIDMach
 cd BIDMach
 mvn package
+</pre>
+Your settings file should include these settings (normally in ~/.m2/settings.xml) 
+<pre>
 </pre>
 and to start an interpreter do:
 <pre> 
