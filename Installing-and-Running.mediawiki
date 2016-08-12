@@ -141,7 +141,7 @@ Eclipse has good scala integration and you can download a bundle with Eclipse an
 -Xmx12G
 -Xms128M
 -Dfile.encoding=UTF-8
--Djava.library.path=c:/code/BIDMach/lib;C:/PROGRA~1/NVIDIA~2/CUDA/v5.5/bin
+-Djava.library.path=c:/code/BIDMach/lib;C:/PROGRA~1/NVIDIA~2/CUDA/v7.5/bin
 </pre>
 
 the library path entry should point to both the library subdirectory of BIDMach, and the CUDA shared  library path. 
