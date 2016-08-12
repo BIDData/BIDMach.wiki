@@ -21,7 +21,7 @@ which will print out the CUDA version for the compiler.
 
 ==Installing the Latest Snapshot==
 
-You can install the latest snapshot (for CUDA 7.0) by doing:
+You can install the latest snapshot of BIDMach (for CUDA 7.0 and 7.5) by doing:
 <pre>
 git clone http://github.com/BIDData/BIDMach
 cd BIDMach
