@@ -13,7 +13,7 @@ git clone http://github.com/BIDData/BIDMach
 cd BIDMach
 ./getdevlibs.sh
 </pre>
-from the main BIDMach directory. Then
+Then
 <pre>
 ./bidmach
 </pre> 
