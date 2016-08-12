@@ -31,6 +31,16 @@ git clone http://github.com/BIDData/BIDMach
 cd BIDMach
 mvn package
 </pre>
+If you have defined settings, you have to specify them from the command line:
+<pre>
+mvn -DcudaVersion="7.0" -DjcudaVersion="0.7.0a" package
+</pre>
+The other current versions are "7.5/0.7.5b".
+To start an interpreter do:
+<pre> 
+mvn scala:console
+</pre>
+NOTE: There a problems with the Scala Maven plugin and Cygwin, and the last command probably wont work from a Cygwin Terminal. If you're on Windows, open a Windows command shell and run the same command.
 Your settings file should include these settings (normally in ~/.m2/settings.xml) 
 <pre>
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
@@ -52,11 +62,7 @@ Your settings file should include these settings (normally in ~/.m2/settings.xml
   </activeProfiles>
 </settings>
 </pre>
-and to start an interpreter do:
-<pre> 
-mvn scala:console
-</pre>
-NOTE: There a problems with the Scala Maven plugin and Cygwin, and the last command probably wont work from a Cygwin Terminal. If you're on Windows, open a Windows command shell and run the same command.
+
 
 ==Installing a Release Bundle==
 
