@@ -55,29 +55,6 @@ mvn scala:console
 </pre>
 NOTE: There a problems with the Scala Maven plugin and Cygwin, and the last command probably wont work from a Cygwin Terminal. If you're on Windows, open a Windows command shell and run the same command.
 
-Your settings file should include these settings (normally in ~/.m2/settings.xml) 
-<pre>
-<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
-  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
-                      https://maven.apache.org/xsd/settings-1.0.0.xsd">
-  <profiles>
-    <profile>
-      <id>inject-versions</id>
-      <properties>
-        <cudaVersion>7.0</cudaVersion>
-	<jcudaVersion>0.7.0a</jcudaVersion>
-      </properties>
-    </profile>
-  </profiles>
- 
-  <activeProfiles>
-    <activeProfile>inject-versions</activeProfile>
-  </activeProfiles>
-</settings>
-</pre>
-
-
 ==Installing a Release Bundle==
 
 The executable bundles for BIDMach are available from the main project Blog site
