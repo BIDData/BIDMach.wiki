@@ -78,6 +78,14 @@ You can modify the source code to customize your own version of BIDMach, althoug
     </dependency> 
   </dependencies> 
 </pre>
+
+==Compiling with sbt==
+Maven is the easiest tool to use when working with releases. For current snapshots and for code that will use IScala, its easier to use Scala's sbt (simple build tool). To do this, first download the snapshot libraries for your platform with "getdevlibs.sh". Then from the BIDMach directory, do
+<pre>
+./sbt package
+</pre> 
+this will create "BIDMach.jar" in the current directory which you can start with "./bidmach". 
+
 ==Installing a Release Bundle==
 
 The executable bundles for BIDMach are available from the main project Blog site
