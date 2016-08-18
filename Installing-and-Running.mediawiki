@@ -59,10 +59,6 @@ NOTE: There a problems with the Scala Maven plugin and Cygwin, and the last comm
 You can modify the source code to customize your own version of BIDMach, although of course its better to include an unmodified bidmach dependency in your maven projects. The appropriate dependency code is in bidmach.pom. It will look something like this:
 
 <pre>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <repositories>
     <repository>
       <id>bintray-biddata-BIDData</id>
@@ -81,7 +77,6 @@ You can modify the source code to customize your own version of BIDMach, althoug
       <type>pom</type>
     </dependency> 
   </dependencies> 
-</project>
 </pre>
 ==Installing a Release Bundle==
 
