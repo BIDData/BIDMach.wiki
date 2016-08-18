@@ -56,8 +56,33 @@ mvn scala:console
 NOTE: There a problems with the Scala Maven plugin and Cygwin, and the last command probably wont work from a Cygwin Terminal. If you're on Windows, open a Windows command shell and run the same command.
 
 
-You can modify the source code to customize your own version of BIDMach, although of course its better to include an unmodified bidmach dependency in your maven projects. The appropriate dependency code is in bidmach.pom. 
+You can modify the source code to customize your own version of BIDMach, although of course its better to include an unmodified bidmach dependency in your maven projects. The appropriate dependency code is in bidmach.pom. It will look something like this:
 
+<pre>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <repositories>
+    <repository>
+      <id>bintray-biddata-BIDData</id>
+      <name>bintray</name>
+      <url>http://dl.bintray.com/biddata/BIDData</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+  <dependencies>
+    <dependency>
+      <groupId>BIDMat</groupId>
+      <artifactId>BIDMat</artifactId>
+      <version>1.1.0-cuda7.5</version>
+      <type>pom</type>
+    </dependency> 
+  </dependencies> 
+</project>
+</pre>
 ==Installing a Release Bundle==
 
 The executable bundles for BIDMach are available from the main project Blog site
