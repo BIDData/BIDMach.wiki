@@ -56,7 +56,7 @@ mvn scala:console
 NOTE: There a problems with the Scala Maven plugin and Cygwin, and the last command probably wont work from a Cygwin Terminal. If you're on Windows, open a Windows command shell and run the same command.
 
 
-You can modify the source code to customize your own version of BIDMat, although of course its better to include an unmodified bidmach dependency in your maven projects. The appropriate dependency code is in bidmach.pom. 
+You can modify the source code to customize your own version of BIDMach, although of course its better to include an unmodified bidmach dependency in your maven projects. The appropriate dependency code is in bidmach.pom. 
 
 ==Installing a Release Bundle==
 
