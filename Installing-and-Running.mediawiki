@@ -71,8 +71,8 @@ You can modify the source code to customize your own version of BIDMach, althoug
   </repositories>
   <dependencies>
     <dependency>
-      <groupId>BIDMat</groupId>
-      <artifactId>BIDMat</artifactId>
+      <groupId>BIDMach</groupId>
+      <artifactId>BIDMach</artifactId>
       <version>1.1.0-cuda7.5</version>
       <type>pom</type>
     </dependency> 
