@@ -143,6 +143,24 @@ We can't provide much support for developing your own GPU code, but it is not di
 
 ===Compiling CPU code===
 
+BIDMat includes a number of CPU-accelerated routines that rely on Intel's compiler and the Intel Math Kernel Library (MKL). While it would be great to use free compilers, unfortunately only Intel's build toolchain includes acceleration of matrix operations, transcendental functions, random number generation, sparse matrix operations, and portable threading (opemMP) all of which are critical for performance. You therefore need a version of e.g. Intel's "C++ Composer XE" for your platform. Then do
+
+<pre>
+> ./configure
+> make
+> make installcpulib
+</pre>
+
+<code>make install</code> just copies the libraries into <code>BIDMat/src/main/resources/lib</code>. We rarely add to these, so you'll probably find the pre-compiled libs in the bundles for BIDMat are enough. If you are going to build both CPU and GPU libraries, do:
+
+<pre>
+> ./configure
+> make
+> make install
+</pre>
+
+===Compiling CPU Utilities===
+
 BIDMach includes a few C routines for pre-processing large data files without having to start a Scala instance. C text processing is also typically faster than java/scala, which makes a big difference on large data. The C source files are in <code>BIDMach/src/main/C/newparse</code>. Their use is discussed in the Data Wrangling section of the docs. To compile, you should be able to do:
 
 <pre>
