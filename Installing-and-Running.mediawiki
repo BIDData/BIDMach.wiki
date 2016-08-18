@@ -47,7 +47,7 @@ cp pom-sample.xml pom.xml
 </pre>
 Set the version in pom.xml to "1.1.0-cuda7.0" or "1.1.0-cuda7.5". Then run
 <pre>
-mvn package
+mvn install
 </pre>
 To start an interpreter do:
 <pre> 
@@ -85,7 +85,7 @@ Finally, Commodity NVIDIA GPUs do an energy-saving shutdown if they are not conn
 ==Developing==
 We are moving to Maven as the preferred development/deployment tool. Use the commands under "Installing with Maven" above to set up build directory. 
 
-===Compiling Native Code===
+===Compiling Native Libraries===
 BIDMach includes some native CPU and GPU code in <code>/BIDMach/jni/src</code>. Its integral to Random Forests, Gibbs LDA, GLM and Neural Networks on the GPU. To compile it you will need the matching CUDA SDK (currently 7.0 or 7.5) and a compiler supported by CUDA. These are listed on the CUDA SDK site. There is a simple configure script in that directory, and in most cases you can do:
 
 <pre>
@@ -95,6 +95,16 @@ make install
 </pre>
 
 make install places a shared library in the <code>src/main/resources/lib</code> subdirectory of your BIDMach tree. If this doesnt work, check the configure script for a missing or erroneous shell variable. 
+
+From there, you can include that native code by running either sbt or maven. For sbt, simply do:
+<pre>
+./sbt package
+</pre>
+which will include the native libs in the BIDMach jar that it creates. For maven, you have to indicate with some properties that you want to include local native libs rather than those from the remote repository. 
+<pre>
+mvn -Dcpu -Dgpu install
+</pre>
+There are two native libraries, one for CPU code and one for GPU code. If you only need to build one of them, use only one flag in the command above. 
 
 We can't provide much support for developing your own GPU code, but it is not difficult. You can see from BIDMach's own kernels it involves a CUDA __global__ main C function in a .cu file in <code>BIDMach/jni/src</code>, a JNI wrapper in BIDMACH_CUMACH.cpp, and a native function declaration in Java in <code>BIDMach/src/main/java/edu/berkeley/bid/CUMACH.java</code>. Arrays are passed from Java to C using JCuda's Pointer class. 
 
