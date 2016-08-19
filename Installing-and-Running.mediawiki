@@ -19,7 +19,7 @@ nvcc --version
 </pre>
 which will print out the CUDA version for the compiler. 
 
-Note that you dont need Scala installed on your machine. The "getdevlibs.sh" script below downloads a copy of IScala which is a Scala runtime which supports running in a notebook. Maven installs a copy of scala to match the dependencies in BIDMat's libraries.
+Note that you dont need Scala installed on your machine. The "getdevlibs.sh" script below downloads a copy of IScala which is a Scala runtime which supports running in a notebook. Maven installs a copy of scala to match the dependencies in BIDMach's libraries.
 
 ==Installing the Latest Snapshot==
 
