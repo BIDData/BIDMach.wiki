@@ -29,7 +29,7 @@ git clone http://github.com/BIDData/BIDMach
 cd BIDMach
 ./getdevlibs.sh
 </pre>
-The getdevlibs.sh script will infer your CUDA version by running the command "nvcc --version". Make sure that your $PATH includes the bin directory of the CUDA version you want to use. 
+The getdevlibs.sh script will infer your CUDA version by running the command "nvcc --version". Both the native libraries and the BIDMach jar depend on a specific version of CUDA. Make sure that your $PATH includes the bin directory of the CUDA version you want to use. 
 <pre>
 ./bidmach
 </pre> 
