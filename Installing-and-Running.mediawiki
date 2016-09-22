@@ -57,7 +57,7 @@ To start an interpreter do:
 <pre> 
 mvn scala:console
 </pre>
-NOTE: There a problems with the Scala Maven plugin and Cygwin, and the last command probably wont work from a Cygwin Terminal. If you're on Windows, open a Windows command shell and run the same command.
+NOTE: There are problems with the Scala Maven plugin and Cygwin, and the last command probably wont work from a Cygwin Terminal. If you're on Windows, open a Windows command shell and run the same command.
 
 NOTE: Its possible that the latest BIDMach source snapshot may be incompatible with the last BIDMat release on Bintray which Maven uses, leading to compiler errors above. To fix this, go to a suitable source directory and do
 <pre>
