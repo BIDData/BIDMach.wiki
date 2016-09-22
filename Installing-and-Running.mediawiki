@@ -39,8 +39,8 @@ If you have Ipython/Jupyter installed, you can also run bidmach inside a noteboo
 ./bidmach notebook
 </pre>
 
-==Installing/Compling with Maven==
-BIDMach can be built and run with several versions of CUDA under Maven. Make sure you have a Maven version >=3.0.
+==Compling the main jar with Maven==
+The BIDMach jar can be built and run with several versions of CUDA under Maven. Note that the maven build doesnt compile the native libraries. To get them you need to either use ./getdevlibs.sh (see the Installation section above), or the native build instructions below. Make sure you have a Maven version >=3.0.
 You can build BIDMach for a specific CUDA version by setting those properties inside the pom file. After git clone, there will be a pom-sample.xml file the BIDMach directory. Copy it to pom.xml and edit for the BIDMat and CUDA/JCUDA version you want to use. 
 <pre>
 git clone http://github.com/BIDData/BIDMach
