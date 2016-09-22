@@ -59,7 +59,15 @@ mvn scala:console
 </pre>
 NOTE: There a problems with the Scala Maven plugin and Cygwin, and the last command probably wont work from a Cygwin Terminal. If you're on Windows, open a Windows command shell and run the same command.
 
+NOTE: Its possible that the latest BIDMach source snapshot may be incompatible with the last BIDMat release on Bintray which Maven uses, leading to compiler errors above. To fix this, go to a suitable source directory and do
+<pre>
+git clone http://github.com/BIDData/BIDMat
+cd BIDMat
+mvn install
+</pre>
+which will install an updated copy of the main BIDMat jar in your local maven repository. 
 
+==BIDMach as a Maven Dependency==
 You can modify the source code to customize your own version of BIDMach, although of course its better to include an unmodified bidmach dependency in your maven projects. The appropriate dependency code is in bidmach.pom. It will look something like this:
 
 <pre>
