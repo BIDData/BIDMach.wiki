@@ -181,7 +181,7 @@ BIDMach includes a few C routines for pre-processing large data files without ha
 > make install
 </pre>
 
-If you running Cygwin on a Windows machine, by default configure will prepare for compilation using gcc. To use a visual studio compiler instead, do <code>./configure win</code>. <code>make install</code> just copies the executables into <code>BIDMach/bin</code>.
+If you running Cygwin on a Windows machine, by default configure will prepare for compilation using gcc. To use a visual studio compiler instead, do <code>./configure win</code>. <code>make install</code> just copies the executables into <code>BIDMach/cbin</code>.
 
 ===Using Eclipse===
 Eclipse has good scala integration and you can download a bundle with Eclipse and the scala plugin preinstalled from <a href="http://scala-ide.org/">here</a>. You should receive .project and .classpath files when you fetch BIDMach from github, and these define the main project settings you need for eclipse. But you will also need to connect Eclipse to the native libraries. There are two ways to do this. First you can set the "VM arguments" in your run configuration something like this:
