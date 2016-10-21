@@ -3,9 +3,9 @@
 To benefit from the native libraries you need a compatible CPU/OS and GPU. CPU native libraries were built for 64-bit IA (Intel Architecture) machines using the Intel Compiler on Windows, Linux and Mac. To use GPU acceleration you need an NVIDIA Fermi or later architecture (GTX 500 or higher) that supports CUDA. A number of advanced kernels only run on Kepler (GTX 600 or higher). We have tested BIDMach on 
 * Windows 7, 8 and 8.1 64-bit
 * Linux Redhat Enterprise 6.2, Amazon Linux and Ubuntu
-* Mac OS 10.5 - 10.10
+* Mac OS 10.5 - 10.12
 
-Make sure a supported version of CUDA is installed on the machine (7.0 or 7.5 now), and that the CUDA runtime libraries are in the library path
+Make sure a supported version of CUDA is installed on the machine (7.0 or 7.5 or 8.0 now), and that the CUDA runtime libraries are in the library path
 * LD_LIBRARY_PATH on Linux
 * DYLD_LIBRARY_PATH on MacOS
 * %PATH% on Windows
@@ -19,17 +19,17 @@ nvcc --version
 </pre>
 which will print out the CUDA version for the compiler. 
 
-Note that you dont need Scala installed on your machine. The "getdevlibs.sh" script below downloads a copy of IScala which is a Scala runtime which supports running in a notebook. Maven installs a copy of scala to match the dependencies in BIDMach's libraries.
+Note that you dont need Scala installed on your machine. Maven installs the dependencies in BIDMach's libraries and the bidmach script loads IScala.
 
 ==Installing the Latest Snapshot==
 
-You can install the latest snapshot of BIDMach (for CUDA 7.0 and 7.5) by doing:
+You can install the latest snapshot of BIDMach (for CUDA 7.0 and 7.5 and 8.0) by doing:
 <pre>
 git clone http://github.com/BIDData/BIDMach
 cd BIDMach
-./getdevlibs.sh
+mvn package
 </pre>
-The getdevlibs.sh script will infer your CUDA version by running the command "nvcc --version". Both the native libraries and the BIDMach jar depend on a specific version of CUDA. Make sure that your $PATH includes the bin directory of the CUDA version you want to use. 
+Make sure that your $PATH includes the bin directory of the CUDA version you want to use. Then you can start BIDMach with
 <pre>
 ./bidmach
 </pre> 
@@ -39,21 +39,23 @@ If you have Ipython/Jupyter installed, you can also run bidmach inside a noteboo
 ./bidmach notebook
 </pre>
 
-==Installing/Compling with Maven==
+==Installing a Particular Version with Maven==
 The BIDMach jar can be built and run with several versions of CUDA under Maven. First download the latest native and dependent libraries with 
 <pre>
 git clone http://github.com/BIDData/BIDMach
 cd BIDMach
-./getdevlibs.sh
-cp pom-sample.xml pom.xml
 </pre>
 Make sure you have a Maven version >=3.0.
-You can build BIDMach for a specific CUDA version by setting those properties inside the pom file. After copying the pom.xml file above, edit it for the BIDMat and CUDA/JCUDA version you want to use. 
-Set the version in pom.xml to "1.1.0-cuda7.0" or "1.1.0-cuda7.5". Then run
+You can build BIDMach for a specific CUDA version by setting those properties inside the pom file. Edit it for the BIDMat and CUDA/JCUDA version you want to use. 
+Set the version in pom.xml to "1.1.0-cuda7.0" or "1.1.0-cuda7.5" or "1.1.1-cuda8.0". Then run
 <pre>
 mvn install
 </pre>
-To start an interpreter do:
+To start an interpreter do either:
+<pre>
+./bidmach
+</pre>
+or
 <pre> 
 mvn scala:console
 </pre>
