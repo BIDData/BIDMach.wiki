@@ -95,7 +95,7 @@ You can modify the source code to customize your own version of BIDMach, althoug
 </pre>
 
 ==Compiling with sbt==
-Maven is the easiest tool to use when working with releases. For current snapshots and for code that will use IScala, its easier to use Scala's sbt (simple build tool). To do this, first download the snapshot libraries for your platform with "getdevlibs.sh". Then from the BIDMach directory, do
+Maven is the easiest tool to use when working with releases, and it will correctly wrap native libraries. We include build files for Scala's sbt (simple build tool), but these are not guaranteed to be up-to-date. To use sbt, you should first acquire a set of required libraries by running <code>mvn install</code>. Then from the BIDMach directory, do
 <pre>
 ./sbt package
 </pre> 
