@@ -27,7 +27,7 @@ You can install the latest snapshot of BIDMach (for CUDA 7.0 and 7.5 and 8.0) by
 <pre>
 git clone http://github.com/BIDData/BIDMach
 cd BIDMach
-mvn package
+mvn install
 </pre>
 Make sure that your $PATH includes the bin directory of the CUDA version you want to use. Then you can start BIDMach with
 <pre>
