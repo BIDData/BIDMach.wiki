@@ -29,7 +29,7 @@ git clone http://github.com/BIDData/BIDMach
 cd BIDMach
 mvn clean install
 </pre>
-You can build incrementally with the "clean", but you should include it whenever you pull from the repository since it will remove old jars. 
+You can build incrementally without the "clean", but you should include it whenever you pull from the repository since it will remove old jars. 
 Make sure that your $PATH includes the bin directory of the CUDA version you want to use. Then you can start BIDMach with
 <pre>
 ./bidmach
