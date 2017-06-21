@@ -46,8 +46,8 @@ git clone http://github.com/BIDData/BIDMach
 cd BIDMach
 </pre>
 Make sure you have a Maven version >=3.0.
-You can build BIDMach for a specific CUDA version by setting those properties inside the pom file. Edit it for the BIDMat and CUDA/JCUDA version you want to use. 
-Set the version in pom.xml to "1.1.0-cuda7.0" or "1.1.0-cuda7.5" or "1.1.1-cuda8.0". Then run
+You can build BIDMach for a specific CUDA version by setting those properties inside the pom file. Edit it for the BIDMat and CUDA/JCUDA version you want to use. Use the default value for CUDA 8.0. For older versions, set
+the version in pom.xml to "1.1.0-cuda7.0" or "1.1.0-cuda7.5". Then run
 <pre>
 mvn install
 </pre>
