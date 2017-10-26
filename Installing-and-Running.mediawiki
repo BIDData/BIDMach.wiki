@@ -13,17 +13,19 @@ Make sure a supported version of CUDA is installed on the machine (8.0 now), and
 
 The library paths depend on where the CUDA toolkit was installed, but on Linux the default it /usr/local/cuda/lib etc.
 
-
 To build the libraries, you also need the CUDA compiler nvcc in your $PATH. $PATH should contain the cuda binary path for the version of CUDA you plan to use, e.g. /usr/local/cuda-8.0/bin. To check this, do 
 <pre>
 nvcc --version
 </pre>
 which will print out the CUDA version for the compiler. 
 
-Note that you dont need Scala installed on your machine. Maven installs the dependencies in BIDMach's libraries and the bidmach script loads IScala.
+===CUDNN===
+To use GPU-accelerated deep learning kernels, you should install CUDNN 5.0.
 
 ===Java===
 You will need a version of Java 8 JDK, either the Oracle JDK, or OpenJDK on Linux. 
+
+Note that you dont need Scala installed on your machine. Maven installs the dependencies in BIDMach's libraries and the bidmach script loads IScala.
 
 ===Maven===
 BIDMach is built with maven 3.x
