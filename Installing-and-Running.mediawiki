@@ -111,11 +111,11 @@ You can modify the source code to customize your own version of BIDMach, althoug
 </pre>
 
 ==Compiling with sbt==
-Maven is the easiest tool to use when working with releases, and it will correctly wrap native libraries. We include build files for Scala's sbt (simple build tool), but these are not guaranteed to be up-to-date. To use sbt, you should first acquire a set of required libraries by running <code>mvn install</code>. Then from the BIDMach directory, do
+Maven is the easiest tool to use when working with releases, and it will correctly download the right native libraries for your platform. We include build files for Scala's sbt (simple build tool), but you will first have to compile with maven in order to pull the correct library dependencies. i.e. do <code>mvn clean install</code>. Then from the BIDMach directory, do
 <pre>
 ./sbt package
 </pre> 
-this will create "BIDMach.jar" in the current directory which you can start with "./bidmach". 
+you can then run this package with "./sbt console". 
 
 ==Installing a Release Bundle==
 
