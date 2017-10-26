@@ -104,7 +104,7 @@ You can modify the source code to customize your own version of BIDMach, althoug
     <dependency>
       <groupId>BIDMach</groupId>
       <artifactId>BIDMach</artifactId>
-      <version>1.1.10-cuda8.0</version>
+      <version>2.0.10-cuda8.0beta</version>
       <type>pom</type>
     </dependency> 
   </dependencies> 
