@@ -39,7 +39,7 @@ ln -s /usr/local/cuda/lib ~/Library/Java/Extensions
 
 ==Installing the Latest Snapshot==
 
-You can install the latest snapshot of BIDMach (for CUDA 7.0 and 7.5 and 8.0) by doing:
+You can install the latest snapshot of BIDMach by doing:
 <pre>
 git clone http://github.com/BIDData/BIDMach
 cd BIDMach
