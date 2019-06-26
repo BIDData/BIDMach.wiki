@@ -20,7 +20,7 @@ nvcc --version
 which will print out the CUDA version for the compiler. 
 
 ===CUDNN===
-To use GPU-accelerated deep learning kernels, you should install CUDNN 5.0.
+To use GPU-accelerated deep learning kernels, you should install CUDNN 7.6 for CUDA 9.2.
 
 ===Java===
 You will need a version of Java 8 JDK, either the Oracle JDK, or OpenJDK on Linux. 
